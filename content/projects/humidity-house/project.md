@@ -1,54 +1,60 @@
 ---
 title: "Humidity House"
 year: "2025"
-role: "Product design, electronics, prototyping"
+timeline: "2 weeks, Fall 2025"
+team: "Solo"
+context: "Prototyping for Experience Design class"
 tools: "Fusion 360, Arduino, 3D printing"
-summary: "A house-shaped sensor for a kid's bedroom that turns temperature and humidity into a face that smiles or frowns."
+summary: "A house-shaped sensor for a kid's bedroom that turns the room's humidity into a face that smiles or frowns."
 cover: "images/house-front.jpg"             # shown on the home page and at the top of this page
-order: 2                                    # position on the home page (1 = first)
+hero_position: "50% 30%"                    # the home row shows the whole LED face and the screen
+share_position: "50% 22%"                   # optional: the crop for the link preview (defaults to hero_position): the whole face and roof
+second: "images/house-open-electronics.jpg" # the photo beside the cover on the home page
+order: 4                                    # position on the home page (1 = first)
+system_position: "50% 38%"                   # ?rows=system (5:4) crop of the cover: roof to screen
+system_second_position: "50% 40%"            # ?rows=system (5:4) crop of the second photo
+hero_graded: "images/house-front-graded.jpg" # ?rows=system only: a gently graded copy of the cover; the original is unchanged
+ball: "images/ball.jpg"                     # the square photo in this project's ball on the home page
+# The project in ten seconds, shown beside the photo. Written from Ciaran's voice memo.
+brief:
+  problem: "We learn what room temperature is as kids, but not room humidity, even though it's really important."
+  did: "Designed and 3D printed a wall-hung house. An Arduino reads a sensor and switches an LED face between a smile and a frown."
+  result: "Holding my hand over the sensor pushed the humidity up, and the face frowned."
+hero_alt: "The Humidity House: a white house with a smiling LED face in the roof and a temperature and humidity screen"   # what the top photo shows, for screen readers and link previews
 ---
 
-<!-- DRAFT: written by Claude from Ciaran's class presentation (Nov 2025). Ciaran: check every line is true and sounds like you, then delete this note. -->
+## Healthy or too humid
 
-## Overview
+![The house with a smiling face on its roof](images/status-healthy-crop.jpg "Healthy range")
+![The house with a frowning face on its roof](images/status-unhealthy-crop.jpg "Too humid")
 
-Humidity matters in a bedroom, but most people never think about it. Humidity House makes it something a kid can see. It hangs on the wall like a small house. A screen on the front shows the exact temperature and humidity, and an LED face in the roof smiles when the humidity is in a healthy range and frowns when it isn't.
+## Rethinking the thermostat
 
-![Out of the healthy range: the face frowns](images/status-unhealthy.jpg)
-![Back in range: the face smiles](images/status-healthy.jpg)
+I wanted something like a thermostat that encourages good humidity habits, and gets kids learning about technology too.
 
-## Who it's for
+I designed it around John, an 11-year-old persona. The face does most of the work, and the numbers are there when he gets curious. A frown is mostly a flag for him to think of a fix, like opening a window.
 
-I designed it around John, an 11-year-old who is curious about science and spends a lot of time in his room. John is a persona I made up, not a kid I interviewed.
+![A persona sheet for a child called John](images/persona.png "John, the persona")
+![A flow chart of how John uses and reacts to the house over a day](images/user-journey-flow.png "How John might react to the house over time")
 
-![John, the persona](images/persona.png)
+## A house, so it feels like home
 
-I mapped how John might react to the house over time. The map showed the main risk: if the numbers confused him or the house got boring, he'd walk away and stop looking at it. So the face does most of the work, and the numbers are there for when he gets curious.
+I chose a house so a kid can read it as "this is my home". I tried different enclosures, starting with an open box to fit the electronics, then modeled the final house.
 
-![How John might react to the house over time](images/user-journey-flow.png)
+![A board of early sketches and the first CAD model](images/process-board.jpg "Early sketches, the first container and the Fusion model")
 
-## Process
+## Screen and wiring
 
-I sketched a few shapes, each with a screen, a face and a hook for hanging. I chose the house because it felt friendly and familiar in a kid's bedroom. It also carries the idea behind the project: a house stands for a home, and the face shows what conditions make a happy, healthy one.
+The readings show on a small screen on the front, and a side panel slides off to reach the wiring.
 
-My first container was an open box for testing how the screen and electronics fit. I made the most progress when I made big changes to the container between versions, rather than small tweaks. I then modeled the final house in Fusion 360 and 3D printed it.
+![Close-up of the small screen on the front of the house](images/house-front-close.jpg "Temperature and humidity on the front screen")
+![The house seen from the side](images/house-side.jpg "Side view")
+![The house opened up, showing the wiring and the circuit board](images/house-open-electronics.jpg "The electronics inside")
 
-![Early sketches, the first container and the Fusion model](images/process-board.jpg)
+## Testing
 
-## The build
+I tested a lot to make sure the sensor read correctly. I could push the humidity up, but couldn't easily dry the room out, so the low range is untested.
 
-An Arduino reads a temperature and humidity sensor, shows the readings on an LCD screen, and switches the LED face between a smile and a frown. A side panel slides off to reach the wiring inside.
+## What I’d change
 
-![Temperature and humidity on the front screen](images/house-front-close.jpg)
-![Side view](images/house-side.jpg)
-![The electronics inside](images/house-open-electronics.jpg)
-
-## What I'd change
-
-From in-class feedback and my own reflection:
-
-- **Make it tougher for kids.** Use a bigger hook, or a version that sits on a table, so it's harder to knock down. Make it smaller, with softer, rounded edges.
-- **Make the readings clearer.** The small LCD screen limits how much it can show.
-- **Tidy the electronics** so the house can be more compact.
-- **Give it a more distinctive form.** The house shape is simple.
-- **Test it with real kids.** I haven't yet, so I don't know if the face actually keeps an 11-year-old interested. That's the next thing I'd do.
+I'd start with the housing, with proper spots for the sensors. I'd also make it tougher for kids, make the readings clearer than the small screen allows, and test it with real kids.

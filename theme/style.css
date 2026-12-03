@@ -1,48 +1,80 @@
-/* Portfolio theme.
-   Colors and fonts are defined once here and used everywhere below. */
+/* Portfolio theme: "Studio".
+   White pages with near-black ink and one grey for quieter text. The top of the home page is a light grey "studio"
+   where the project balls play. One typeface (Familjen Grotesk, Ciaran's pick 28 Nov) throughout. */
 
 :root {
   --paper: #ffffff;        /* page background */
-  --ink: #0f0f0f;          /* main text */
-  --graphite: #666666;     /* secondary text, labels */
-  --rule: #e4e4e4;         /* thin divider lines */
-  --tint: #f2f2f0;         /* shows behind photos while they load */
-  --signal: #5a48e0;       /* link hover, keyboard focus */
-  --signal-soft: #e5e0ff;  /* text selection */
+  --ink: #111111;          /* main text, and the dark panels */
+  --grey: #6b6b6b;         /* captions, labels, quieter words (5.3:1 on white) */
+  --line: #e6e6e6;         /* the thin line above each project row */
+  --surface: #f2f2f2;      /* behind photos and videos while they load */
+  --studio: #e7ebeb;       /* the "studio" band behind the home hero, the header and every page top: a light slate (Ciaran's pick, 29 Nov; was #efefed) */
 
-  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: "Familjen Grotesk", "Familjen Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --pad: clamp(20px, 4vw, 48px);
-  --max: 1320px;
+  /* Type scale: one size per job, used everywhere. Weights are 400 (reading), 500 (navigation and the small grey labels
+     above a value) and 600 (titles). */
+  --text: 1.125rem;        /* reading text (18 px; Familjen is narrower, so a touch bigger) */
+  --text-s: 0.9375rem;     /* facts, labels and small links (15 px) */
+  --text-xs: 0.875rem;     /* captions and hints (14 px) */
+  --h3: var(--text);       /* step headings inside a section: the reading size in 600, not a near-equal 19 px */
+  --lead: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);   /* a project's one-line summary, on its row and at the top of its page (20 to 24 px) */
+  --h2: 1.75rem;           /* section headings and project names in lists (28 px) */
+  --title: clamp(2.75rem, 1rem + 4.6vw, 5.25rem);   /* the title at the top of a project page and of About (44 to 84 px) */
+  --measure: 72ch;         /* line length Ciaran asked for on 27 Nov (longer lines, less empty space beside the text) */
+
+  --pad: clamp(16px, 4vw, 56px);
+  --max: 1400px;
   --gutter: clamp(12px, 1.8vw, 24px);
-  --space-m: clamp(32px, 4.5vw, 64px);
-  --space-l: clamp(56px, 8vw, 120px);
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --space-s: clamp(20px, 2.4vw, 32px);
+  --space-m: clamp(40px, 5vw, 72px);
+  --space-l: clamp(72px, 9vw, 144px);
+  /* One motion family. Two curves: --ease-out for things arriving, hover and press (fast start, soft landing);
+     --ease-move for things travelling from one place to another (a photo gliding into a page, the viewer opening).
+     Four durations: xs for press feedback, s for hover and small fades, m for arrivals and cross-fades, l for long glides. */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-move: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease: var(--ease-out);   /* older name, kept so nothing breaks */
+  --dur-xs: 150ms;
+  --dur-s: 250ms;
+  --dur-m: 450ms;
+  --dur-l: 900ms;
 }
-
 /* ---------- Base ---------- */
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; }   /* the page doesn't shift sideways when the photo viewer hides the scrollbar */
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 1.0625rem;
+  font-size: var(--text);
   line-height: 1.6;
+  font-kerning: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  /* The footer always reaches the bottom of the screen, so a short page (like the 404) has no white strip under it. */
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
+main { flex: 1 0 auto; }
+main:has(> .page > .studio-band:only-child) { background: var(--studio); }   /* a page that is only the grey band (the 404) stays grey down to the footer */
 
 img, picture, video { display: block; max-width: 100%; }
 img, video { height: auto; }
 a { color: inherit; }
-::selection { background: var(--signal-soft); }
-:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; border-radius: 2px; }
+::selection { background: var(--ink); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+h1, h2, h3 { font-weight: 600; }
+/* Headings never leave one word alone on their last line; paragraphs avoid a lonely last word too. */
+main :where(h1, h2, h3, dt):not(.hb *) { text-wrap: balance; }
+main :where(p, li, dd, figcaption):not(.hb *) { text-wrap: pretty; }
 
 .wrap {
   width: 100%;
@@ -56,365 +88,916 @@ a { color: inherit; }
   top: -100px;
   left: var(--pad);
   z-index: 10;
-  padding: 8px 14px;
+  padding: 10px 16px;
   background: var(--ink);
   color: var(--paper);
   text-decoration: none;
 }
 .skip-link:focus { top: 12px; }
 
-/* Small uppercase labels (year, client, "Next project", figure numbers) */
-.project-card-meta,
-.project-specs dt,
-.next-project-label,
-.has-caption figcaption::before {
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Plain text links: a thin underline that thickens on hover. */
+.link-line,
+.prose a,
+.site-nav a,
+.footer-links a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-thickness var(--dur-s) var(--ease-out), text-decoration-color var(--dur-s) var(--ease-out);
 }
 
-/* ---------- Header & footer ---------- */
+/* ---------- Header ---------- */
 
-.site-header {
+/* Every page starts on the studio grey: the header and the page's intro sit on one grey band (white below).
+   The header overlaps the band by a pixel, so no white hairline shows where they meet. */
+.site-header { position: relative; z-index: 2; background: var(--studio); margin-bottom: -1px; }
+.studio-band { background: var(--studio); }
+/* On the slate band the quieter grey text is a step darker, so it keeps AA contrast (#5c5c5c is 5.6:1 on #e7ebeb; the
+   usual #6b6b6b would be 4.5:1 and drops below that under the home hover tint). */
+:is(.site-header, .studio-band, .hb, main:has(> .hb-404)) { --grey: #5c5c5c; }
+.site-header-inner {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
-  padding-block: 22px;
+  padding-block: 24px;
 }
+.wordmark { font-size: var(--text); font-weight: 600; line-height: 1; text-decoration: none; }
 
-.wordmark {
-  font-size: 1.0625rem;
-  font-weight: 720;
-  letter-spacing: -0.01em;
-  text-decoration: none;
+.site-nav { display: flex; gap: clamp(20px, 2.6vw, 36px); }
+.site-nav a { font-size: 1rem; font-weight: 500; text-decoration-color: transparent; }
+.site-nav a:hover { text-decoration-color: currentColor; }
+.site-nav a[aria-current="page"] { text-decoration-color: currentColor; text-decoration-thickness: 1.5px; }
+
+/* ---------- Footer ---------- */
+
+.site-footer { background: var(--ink); color: var(--paper); }
+.site-footer :focus-visible { outline-color: var(--paper); }
+.site-footer-inner { padding-block: var(--space-l) 40px; }
+.footer-email {
+  display: inline-block;
+  font-size: clamp(1.25rem, 0.4rem + 4vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.16em;
+  transition: text-decoration-color var(--dur-s) var(--ease-out);
 }
-
-.site-nav { display: flex; gap: clamp(18px, 2.6vw, 34px); }
-
-.site-nav a {
-  font-size: 0.9375rem;
-  color: var(--graphite);
-  text-decoration: none;
-  transition: color 200ms ease;
-}
-.site-nav a:hover,
-.site-nav a[aria-current="page"] { color: var(--ink); }
-.site-nav a[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 7px;
-}
-
-.site-footer {
+.footer-email:hover { text-decoration-color: currentColor; }
+/* "Copy" beside the address: small plain text with a thin underline, a 44 px tall tap target without moving the line. */
+.footer-copy { margin: -12px 0 -12px 16px; padding: 12px 4px; border: 0; background: none; font: inherit; font-size: var(--text-s); color: inherit; text-decoration: underline 1px; text-underline-offset: 0.3em; cursor: pointer; vertical-align: baseline; }
+.footer-copy:hover { text-decoration-thickness: 2px; }
+.footer-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 10px 24px;
-  margin-top: var(--space-l);
-  padding-block: 28px 40px;
-  /* divider line that lines up with the content, not the screen edge */
-  background: linear-gradient(var(--rule), var(--rule)) center top / calc(100% - 2 * var(--pad)) 1px no-repeat;
-  font-size: 0.875rem;
-  color: var(--graphite);
-}
-.site-footer p { margin: 0; }
-.footer-links { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; }
-.footer-links a { text-decoration: none; transition: color 200ms ease; }
-.footer-links a:hover { color: var(--ink); }
-
-/* ---------- Home ---------- */
-
-.intro { padding-block: clamp(28px, 6vw, 88px) clamp(36px, 5vw, 72px); }
-
-.intro p {
-  max-width: 44ch;
-  margin: 0;
-  color: var(--graphite);
-}
-.intro p:first-child {
-  max-width: 23ch;
-  font-size: clamp(1.75rem, 1.05rem + 3.1vw, 3.5rem);
-  font-weight: 640;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  text-wrap: balance;
-}
-.intro p + p { margin-top: clamp(20px, 2.4vw, 32px); }
-
-.project-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 44px var(--gutter);
-  margin: 0;
+  gap: 10px 32px;
+  margin: var(--space-m) 0 0;
   padding: 0;
   list-style: none;
+  font-size: var(--text-s);
 }
-@media (min-width: 640px) {
-  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; }
-}
-@media (min-width: 1000px) {
-  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+.footer-links a { text-decoration-color: transparent; }
+.footer-links a:hover { text-decoration-color: currentColor; }
 
-.project-card a { display: block; text-decoration: none; }
-.project-card a:focus-visible { outline-offset: 8px; }
+/* ---------- Home: editorial spread ---------- */
 
-.project-card-image {
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: var(--tint);
+
+/* One row per project, each starting with a thin line: name and facts on the left,
+   the summary large on the right, then two photos side by side. */
+.rows { padding-bottom: var(--space-l); }
+.row { position: relative; padding: 40px 0 72px; }
+.row::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--line); transform-origin: left; }
+
+/* Rows arrive as they scroll into view: the line draws across and the photos rise in a little (10 px, 450 ms); the
+   words are there at once, so a name never waits for anything. Project pages do the same with their photos, videos and
+   3D. Only hidden when scripts are running, so the page still shows without them; with "reduce motion", no movement. */
+.js .row::before { transform: scaleX(0); transition: transform var(--dur-l) var(--ease-out); }
+/* (0.001, not 0: looks the same, but the browser counts the first row's photo as shown once it has loaded, rather than
+   when the pile settles, so phone speed scores don't wait on the drop. An element at exactly 0 isn't counted as painted.) */
+.js .row .row-photo { opacity: 0.001; transform: translateY(10px); transition: opacity var(--dur-m) var(--ease-out), transform var(--dur-m) var(--ease-out); }
+.js .row .row-photo { transition-delay: 80ms; }
+.js .row .row-photo + .row-photo { transition-delay: 140ms; }
+.js .row.is-in::before { transform: none; }
+.js .row.is-in .row-photo { opacity: 1; transform: none; }
+/* already on the first screen when the page opens: shown at once (base.njk) */
+.js .row.is-now::before, .js .row.is-now .row-photo, .js .project-prose > .chapter.is-now > *, .js .project-prose > .chapter.is-now > .step > .step-media { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .row::before, .js .row .row-photo, .js .row .row-caption,
+  .js .project-prose > .chapter > *, .js .project-prose > .chapter > .step > .step-media { transition: none; }
 }
-@media (max-width: 639px) {
-  .project-card-image { margin-inline: calc(-1 * var(--pad)); }
+/* The name and the summary share the photos' two columns, so the summary starts exactly above the second photo. */
+.row-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px var(--gutter);
+  margin-bottom: 24px;
 }
-.project-card-image picture,
-.project-card-image img { width: 100%; height: 100%; }
-.project-card-image img {
-  object-fit: cover;
-  transition: transform 900ms var(--ease);
+.row-title { margin: 0; font-size: var(--h2); font-weight: 600; line-height: 1.15; letter-spacing: normal; text-wrap: balance; }
+.row-title a { text-decoration: underline 1px transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-s) var(--ease-out); }
+/* The whole row is one link (the title's), so the photos are clickable too. */
+.row-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.row-title a:focus-visible { outline: none; }
+.row:has(.row-title a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 8px; }
+.row-meta { margin: 6px 0 0; font-size: var(--text-s); color: var(--grey); }
+.row-summary { max-width: 40ch; margin: 0; font-size: var(--lead); line-height: 1.3; letter-spacing: normal; }
+/* The summary's first line sits on the same baseline as the project name beside it. */
+.row-head { align-items: baseline; }
+/* Summaries are one to three lines, so their lines are evened out (no short last line like "or frowns."). */
+.row-head .row-summary, .project-head .project-summary { text-wrap: balance; }
+
+.row-photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+/* One shape for every row: 5:4 at every screen size (Ciaran, round 3: "Yes, one shape"). Each photo's crop is set in
+   project.md (`system_position`, `system_second_position`), and the lead photos are the gently graded copies (`hero_graded`). */
+.row-photo { overflow: hidden; aspect-ratio: 5 / 4; background: var(--surface); }
+.row-photo picture { display: block; width: 100%; height: 100%; }
+.row-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-m) var(--ease-out); }
+/* The real photo always on the left: the Nozzle's turntable (CAD) moves to the right, like the other rows' renders and clips. */
+.row-photos > .row-model { order: 2; }
+/* The turntable: real CAD parts on a pale grey stage, sitting above the row's link so it can be dragged. */
+.row-model { position: relative; z-index: 2; margin: 0; background: var(--surface); cursor: grab; touch-action: pan-y; user-select: none; }
+.row-model.is-dragging { cursor: grabbing; }
+.row-model canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity var(--dur-m) var(--ease-out); }
+.row-model.is-ready canvas { opacity: 1; }
+.row-model-hint { position: absolute; left: 16px; bottom: 12px; margin: 0; font-size: var(--text-xs); color: var(--grey); pointer-events: none; }
+.row-model.is-failed .row-model-hint { display: none; }
+/* A still of the parts (`home_models_poster`), so the stage is never empty while the 3D loads; the live parts replace it exactly. */
+.row-model picture { position: absolute; inset: 0; }
+.row-model-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.row-model.is-ready .row-model-poster { visibility: hidden; }
+.row-model:has(.row-model-poster) canvas { transition: none; }
+/* The still doesn't take part in the rows' hover zoom: the live parts replace it at exactly the same size. */
+.row:hover .row-model .row-model-poster { transform: none; }
+
+
+/* With a mouse, every row answers the pointer the same way, so it's clear the whole row opens the project: both pictures
+   ease in a little inside their frames (450 ms), the name gets its underline, the cursor is a hand, and a press sinks the
+   pictures a touch. Nothing on touch screens. */
+:root.mouse .row { cursor: pointer; }
+:root.mouse .row:hover .row-photo :is(img, .row-loop) { transform: scale(1.03); }
+:root.mouse .row:hover .row-title a { text-decoration-color: currentColor; }
+:root.mouse .row-photos { transition: scale var(--dur-xs) var(--ease-out); }
+:root.mouse .row:has(.row-title a:active) .row-photos { scale: 0.99; }   /* not while dragging the turntable */
+
+@media (max-width: 759px) {
+  .row { padding: 28px 0 48px; }
+  .row-head { grid-template-columns: 1fr; gap: 12px; }
+  .row-photos { grid-template-columns: 1fr; gap: 12px; }
 }
-.project-card a:hover .project-card-image img { transform: scale(1.03); }
-
-.project-card-title {
-  margin: 16px 0 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.012em;
+/* A silent clip over the second photo (`second_loop`), shown only once it is really playing (home.njk). */
+.row-photo.has-loop { position: relative; }
+.row-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--dur-s) var(--ease-out), transform var(--dur-m) var(--ease-out); pointer-events: none; }
+.row-photo.is-playing .row-loop { opacity: 1; }
+/* A small plain play mark in the corner says the photo moves. With a mouse over the row it grows a touch, then fades as
+   the clip starts, and comes back when it stops. Only with scripts (the clip needs them) and never with "reduce motion". */
+.js .row-photo.has-loop::after {
+  content: ""; position: absolute; left: 18px; bottom: 16px; width: 13px; height: 15px;
+  background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%);
+  pointer-events: none; transition: opacity var(--dur-s) var(--ease-out), transform var(--dur-s) var(--ease-out);
 }
-.project-card-meta { margin: 5px 0 0; color: var(--graphite); }
+:root.mouse .row:hover .row-photo.has-loop::after { transform: scale(1.3); }
+.js .row-photo.has-loop.is-playing::after { opacity: 0; transform: scale(0.85); }
+@media (prefers-reduced-motion: reduce) { .js .row-photo.has-loop::after { display: none; } }
+/* `second_caption`: a short label under the photo, e.g. "Render". */
+.row-figure { margin: 0; min-width: 0; }
+.row-caption { margin-top: 10px; }
+.js .row .row-figure .row-photo, .js .row .row-caption { transition-delay: 140ms; }
+.js .row .row-caption { opacity: 0; transition: opacity var(--dur-m) var(--ease-out) 140ms; }
+.js .row.is-in .row-caption { opacity: 1; }
+.js .row.is-now .row-caption { transition: none; }
 
-/* ---------- Project & page headers ---------- */
+/* ---------- Project page ---------- */
 
-.project-head,
-.page-head { padding-block: clamp(32px, 7vw, 104px) var(--space-m); }
-
-.project-title,
-.page-title {
-  max-width: 14ch;
-  margin: 0;
-  font-size: clamp(2.5rem, 1.1rem + 5.6vw, 5.75rem);
-  font-weight: 720;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+/* A bold, tightly set title, then the summary as a larger lead-in in ink, then the brief,
+   then the facts as one quiet line, then the hero photo. */
+.project-top { padding-top: clamp(40px, 6.5vh, 96px); padding-bottom: var(--space-m); }
+.project-head { padding-bottom: 40px; }
+.project-title {
+  max-width: 16ch;
+  margin: 0 0 24px;
+  font-size: var(--title);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: normal;
   text-wrap: balance;
 }
-
-.project-summary {
-  max-width: 40ch;
-  margin: clamp(20px, 2.4vw, 32px) 0 0;
-  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.375rem);
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-
+.project-summary { max-width: 40ch; margin: 0; font-size: var(--lead); line-height: 1.35; color: var(--ink); }
 .project-specs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-  gap: 20px var(--gutter);
-  margin: clamp(32px, 4vw, 56px) 0 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 40px 0 0;
+  font-size: var(--text-s);
+  line-height: 1.45;
 }
-.project-specs dt { color: var(--graphite); }
-.project-specs dd { margin: 6px 0 0; font-size: 0.9375rem; line-height: 1.45; }
+.project-specs > div { display: flex; gap: 8px; min-width: 0; }   /* label and value side by side; a long value wraps beside its label */
+.project-specs dt { flex: none; font-weight: 500; color: var(--grey); }   /* labels in 500, like the brief's */
+.project-specs dd { margin: 0; }
+/* Phones: one fact per line, the labels in one narrow column and the values lined up beside them. */
+@media (max-width: 759px) {
+  .project-specs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; }
+  .project-specs > div { display: contents; }
+}
+/* Wider screens: the facts sit in columns, each label above its value. The number of columns follows the number
+   of facts, so no fact is ever left alone on a row: two columns by default (four facts make a 2 x 2 block),
+   three for three facts or for five and six, and four in one row under a full-width photo on laptops. */
+@media (min-width: 760px) {
+  .project-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px var(--gutter); }
+  .project-specs:has(> :nth-child(3):last-child),
+  .project-specs:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-specs > div { display: block; }
+  .project-specs dd { max-width: 50ch; text-wrap: pretty; }
+}
+/* Under a full-width photo, four facts share the brief's three columns, so they line up with "Problem", "What I did"
+   and "Result" above: Team and Timeline under the first (stacked, side by side from 1200 px), Context under
+   the second, Tools under the third. From 1000 px, like the brief's columns; narrower, they make the usual 2 x 2 block. */
+@media (min-width: 1000px) {
+  .project-top.is-wide .project-specs:has(> :nth-child(4):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-top.is-wide .project-specs:has(> :nth-child(4):last-child) > :nth-child(-n+2) { grid-column: 1; }
+  .project-top.is-wide .project-specs:has(> :nth-child(4):last-child) > :nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
+  .project-top.is-wide .project-specs:has(> :nth-child(4):last-child) > :nth-child(4) { grid-column: 3; grid-row: 1 / span 2; }
+}
+@media (min-width: 1200px) {
+  .project-top.is-wide .project-specs:has(> :nth-child(4):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .project-top.is-wide .project-specs:has(> :nth-child(4):last-child) > :nth-child(2) { grid-column: 2; }
+  .project-top.is-wide .project-specs:has(> :nth-child(4):last-child) > :nth-child(3) { grid-column: 3 / span 2; grid-row: 1; }
+  .project-top.is-wide .project-specs:has(> :nth-child(4):last-child) > :nth-child(4) { grid-column: 5 / span 2; grid-row: 1; }
+}
+/* The hero photo is shown whole, never cropped, and no taller than most of the screen,
+   so a tall photo keeps everything in view instead of losing its top and bottom. */
+.project-hero { width: fit-content; max-width: 100%; margin-inline: 0; }   /* on the same left edge as the title and text, never centred */
+.project-hero picture { display: block; }
+.project-hero img { display: block; width: auto; max-width: 100%; height: auto; max-height: 82svh; }
+
+/* A wide hero runs the full width under the words. */
+.project-top.is-wide .project-hero { width: 100%; }
+.project-top.is-wide .project-hero img { width: 100%; max-height: none; }
+
+/* A tall hero sits on the right, with the title, summary and facts beside it on the left,
+   starting level with the top of the photo. */
+@media (min-width: 900px) {
+  .project-top.is-tall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .project-top.is-tall .project-head { grid-column: 1 / span 6; padding-bottom: 0; }
+  /* Pull the title up by its built-in line spacing so the tops of the letters line up with the top of the photo. */
+  .project-top.is-tall .project-title { margin-top: -0.12em; }
+  .project-top.is-tall .project-hero { grid-column: 7 / -1; justify-self: end; margin: 0; }
+  /* Beside the photo the brief and facts stack in one column, so they sit a little closer (the Nozzle's facts then
+     end above the fold on a 1440 x 900 laptop). */
+  .project-top.is-tall .brief { gap: 14px; margin-top: 32px; }
+  .project-top.is-tall .project-specs { row-gap: 12px; margin-top: 32px; }
+}
+
+/* The project in ten seconds: problem, what I did and the result, stacked under the summary
+   (side by side when the photo runs full width underneath). */
+.brief { display: grid; gap: 18px var(--gutter); margin-top: 40px; }
+.brief h2 { margin: 0 0 4px; font-size: var(--text-s); font-weight: 500; line-height: 1.4; color: var(--grey); }
+.brief p { max-width: 50ch; margin: 0; line-height: 1.5; text-wrap: pretty; }
+/* Three columns only from 1000 px: on a tablet they were about 25 letters wide ("de-/stressing"), so they stack there. */
+@media (min-width: 1000px) { .project-top.is-wide .brief { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Phones: the photo comes straight after the title and summary, before the longer words. */
+@media (max-width: 899px) {
+  .project-top:has(.brief) { display: flex; flex-direction: column; }
+  .project-top:has(.brief) .project-head { display: contents; }
+  .project-top:has(.brief) :is(.project-title, .project-summary) { order: -2; }
+  .project-top:has(.brief) .project-hero { order: -1; margin-top: 32px; }
+}
+/* One opening for every project: the title, the summary and the top photo all on the first screen, the photo at the
+   top right, level with the title. A tall photo has the brief and facts beside it (above). A wide photo (Bloom Lamp,
+   Nostalgic Light) takes 8 of the 12 columns beside the title and summary, and the brief and facts follow underneath
+   in their three columns, which start on the same edges as the words and the photo. The photo stays the page's
+   view-transition target, so a ball or row click glides into a photo that's fully on screen. */
+@media (min-width: 1000px) {
+  .project-top.is-wide { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto auto; column-gap: var(--gutter); align-items: start; }
+  .project-top.is-wide .project-head { display: contents; }
+  .project-top.is-wide :is(.project-title, .project-summary) { grid-column: 1 / span 4; }
+  .project-top.is-wide .project-title { grid-row: 1; margin-top: -0.12em; }   /* the tops of the letters level with the top of the photo */
+  .project-top.is-wide .project-summary { grid-row: 2; }
+  .project-top.is-wide .project-hero { grid-column: 5 / -1; grid-row: 1 / span 3; margin: 0; }
+  .project-top.is-wide :is(.brief, .project-specs) { grid-column: 1 / -1; }
+  .project-top.is-wide .brief { grid-row: 4; margin-top: var(--space-s); }
+  .project-top.is-wide .project-specs { grid-row: 5; }
+}
+/* Between tablet and laptop a wide photo follows the title and summary straight away, as on phones. */
+@media (min-width: 900px) and (max-width: 999px) {
+  .project-top.is-wide:has(.brief) { display: flex; flex-direction: column; }
+  .project-top.is-wide:has(.brief) .project-head { display: contents; }
+  .project-top.is-wide:has(.brief) :is(.project-title, .project-summary) { order: -2; }
+  .project-top.is-wide:has(.brief) .project-hero { order: -1; margin-top: 32px; }
+}
+
+/* The write-up. On wide screens each heading sits in a narrow column on the left, and everything else (the words,
+   photos, videos, 3D viewers and the render) shares one left edge in the main column, so the text lines up with
+   the photos. On phones it's all one column. */
+.project-prose { padding-top: var(--space-l); }
+.prose.project-prose > * { grid-column: 1 / -1; margin: 0; }
+.project-prose > .chapter { display: grid; grid-template-columns: minmax(0, 1fr); padding-bottom: var(--space-l); }
+.project-prose .chapter > :where(:not(.media, .viewer)) { margin: 0 0 1em; }
+.project-prose .chapter > h2 { margin: 0 0 20px; font-size: var(--h2); font-weight: 600; line-height: 1.15; letter-spacing: normal; text-wrap: balance; }
+.project-prose .chapter > h3 { margin: 1.6em 0 0.3em; font-size: var(--h3); font-weight: 600; line-height: 1.3; }
+.project-prose .chapter > :is(p, ul, ol, h3, blockquote) { max-width: var(--measure); }
+.project-prose .chapter > :is(.media, .viewer) { margin: 32px 0; }
+/* Rows stacked on top of each other sit as close as photos side by side, so they read as one group. */
+.project-prose .chapter > :is(.media, .viewer) + :is(.media, .viewer) { margin-top: calc(var(--gutter) - 32px); }
+.project-prose .chapter > :last-child { margin-bottom: 0; }
+/* Whatever comes straight after a section heading starts level with it (beside it on wide screens, just under it on phones). */
+.project-prose .chapter > h2 + :is(.step, .media, .viewer, .still) { margin-top: 0; }
+/* Photo rows start at the text's left edge (never centred) and fill the article column, so every row ends on the same
+   right edge (Review: rows ended at 1217, 1311 and 1356 px). Photos in a row share one height (their widths follow their
+   shapes, --ar); a row that would be taller than most of the screen is trimmed top and bottom to 72% of the screen height,
+   the same for every photo in it. A single upright photo (data-shape="tall") isn't stretched: it keeps its whole shape. */
+.project-prose .chapter > .media .media-row, .step-media .media-row { margin-inline: 0; max-width: min(100%, calc(var(--row-ar, 1) * 72svh / 0.85 + var(--gaps, 0) * var(--gutter))); }   /* full width unless that would trim more than about a seventh (e.g. two upright phone clips): then a little narrower instead */
+.project-prose .media:not([data-shape="tall"]) .media-item :is(img, video) { max-height: 72svh; object-fit: cover; }
+.project-prose .media[data-shape="tall"] .media-row { max-width: min(100%, max(calc(var(--row-ar, 1) * 72svh), 14rem)); }
+/* Pace (Review 11): a pair of photos, and photos beside a step's words, stay within 60% of the screen height, as before
+   a3dfaef. They still fill the column to its one right edge, trimmed top and bottom by at most a fifth (QA: at 1280 x 800 a seventh left pairs 8 px short); a pair
+   that would need more (two upright phone clips) is a little narrower instead. Laptops and tablets only: phones stack. */
+@media (min-width: 700px) {
+  .project-prose .chapter > .media[data-count="2"] .media-row, .step-media .media-row { max-width: min(100%, calc(var(--row-ar, 1) * 60svh / 0.8 + var(--gaps, 0) * var(--gutter))); }
+  .project-prose .chapter > .media[data-count="2"] .media-item :is(img, video), .step-media .media:not([data-shape="tall"]) .media-item :is(img, video) { max-height: 60svh; }
+  .step-media .media[data-shape="tall"] .media-row { max-width: min(100%, max(calc(var(--row-ar, 1) * 60svh), 14rem)); }
+}
+/* A step (a "###" part with photos): on wide screens its words sit on the left and its photos beside them, so the
+   process reads as a compact sequence instead of a wall of big photos. On phones the photos follow the words. */
+.project-prose .chapter > .step { margin: 40px 0 0; }
+.step-text > h3 { margin: 0 0 0.3em; font-size: var(--h3); font-weight: 600; line-height: 1.3; }
+.prose .step-text > p { margin: 0 0 1em; max-width: var(--measure); }
+.step-text > :last-child { margin-bottom: 0; }
+.step-media > :is(.media, .viewer, .still) { margin: 24px 0 0; }
+.step-media .media-row { margin-inline: 0; }
+
+@media (min-width: 900px) {
+  .project-prose > .chapter { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .project-prose .chapter > * { grid-column: 4 / -1; }
+  .project-prose .chapter > h2 { grid-column: 1 / span 3; align-self: start; margin: 0; }
+  /* A heading beside words: the heading and the first line of the words share one baseline. */
+  .project-prose .chapter > h2:has(+ :is(p, h3)), .project-prose .chapter > h2 + :is(p, h3) { align-self: baseline; }
+  .project-prose .chapter > .step { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; margin-top: 56px; }
+  .step-text { grid-column: 1 / span 4; }
+  .step-media { grid-column: 5 / -1; }
+  /* Short words beside tall photos stay in view while the photos scroll past, instead of leaving white space under them;
+     a lone upright photo ends on the column's right edge; a 3D viewer beside words is at most 60% of the screen tall. */
+  .step:not(:has(.media[data-shape="wide"])) > .step-text { position: sticky; top: 96px; }
+  .step-media .media[data-shape="tall"] .media-row { margin-left: auto; }
+  .step-media .viewer .viewer-stage, .step-media .viewer[data-layout="assembly"] .viewer-stage { height: min(60svh, 520px); }
+  .step-media > :is(.media, .viewer, .still) { margin: 0; }
+  .step-media > * + * { margin-top: var(--gutter) !important; }
+  /* a wide row (three or more photos) would be too small beside the words, so it goes under them, full width */
+  .step:has(.media[data-shape="wide"]) .step-media { grid-column: 1 / -1; margin-top: 24px; }
+  .step:has(.media[data-shape="wide"]) .step-text { grid-column: 1 / -1; }   /* and its words keep the full line length */
+}
+
+/* Sections arrive as they scroll into view, the same way as the home rows: photos, videos and 3D rise in a little; the
+   heading and words are there at once. */
+.js .project-prose > .chapter > :is(.media, .viewer, .still, .bayonet),
+.js .project-prose > .chapter > .step > .step-media { opacity: 0; transform: translateY(10px); transition: opacity var(--dur-m) var(--ease-out), transform var(--dur-m) var(--ease-out); }
+.js .project-prose > .chapter.is-in > :is(.media, .viewer, .still, .bayonet),
+.js .project-prose > .chapter.is-in > .step > .step-media { opacity: 1; transform: none; }
 
 /* ---------- Photos & videos ---------- */
 
-.project,
-.page { counter-reset: fig; }
-
-.media {
+.prose > :is(.media, .viewer) { margin: var(--space-m) 0; }
+.prose > :is(.media, .viewer) + :is(.media, .viewer) { margin-top: calc(var(--gutter) - var(--space-m)); }
+.media-row {
   display: flex;
   align-items: flex-start;
   gap: var(--gutter);
-  /* A row is never taller than ~80% of the screen: its width is capped by the photos' combined shape. */
-  width: 100%;
-  /* (very tall images like posters still get at least 26rem) */
-  max-width: max(calc(var(--row-ar, 1) * 80svh + var(--gaps, 0) * var(--gutter)), 26rem);
-  margin-block: var(--space-m);
+  /* A row is never taller than ~76% of the screen: its width is capped by the photos' combined shape. */
+  max-width: min(100%, max(calc(var(--row-ar, 1) * 76svh + var(--gaps, 0) * var(--gutter)), 26rem));
   margin-inline: auto;
 }
-.media + .media { margin-top: calc(var(--gutter) - var(--space-m)); }
-.project-cover .media { margin-top: 0; }
-
 /* Items in a row share the width in proportion to their shape, so heights match. */
 .media-item { flex: var(--ar) 1 0%; min-width: 0; margin: 0; }
 .media-item img,
-.media-item video { width: 100%; background: var(--tint); }
+.media-item video { width: 100%; background: var(--surface); }   /* a pale grey box holds each photo's place while it loads (every photo is opaque, so none shows after) */
 
 figcaption {
+  max-width: var(--measure);
   margin-top: 10px;
-  font-size: 0.8125rem;
+  font-size: var(--text-xs);
   line-height: 1.45;
-  color: var(--graphite);
-  text-wrap: pretty;
-}
-.has-caption figcaption::before {
-  counter-increment: fig;
-  content: "Fig. " counter(fig, decimal-leading-zero);
-  margin-right: 0.9em;
-  color: var(--ink);
+  color: var(--grey);
 }
 
-/* Phones: photos run edge to edge and stack. Rows of 4+ become two-up. */
 @media (max-width: 699px) {
-  .media {
-    flex-direction: column;
-    gap: 12px;
-    width: auto;
-    max-width: none;
-    margin-inline: calc(-1 * var(--pad));
-  }
-  .media + .media { margin-top: calc(12px - var(--space-m)); }
+  .media-row { flex-direction: column; gap: 16px; max-width: none; }
   .media-item { flex: none; width: 100%; }
-  .media:is([data-count="4"], [data-count="5"], [data-count="6"], [data-count="7"], [data-count="8"]) {
-    flex-flow: row wrap;
-  }
-  .media:is([data-count="4"], [data-count="5"], [data-count="6"], [data-count="7"], [data-count="8"]) .media-item {
-    width: calc(50% - 6px);
-  }
-  figcaption { padding-inline: var(--pad); }
+  .media:is([data-count="4"], [data-count="5"], [data-count="6"], [data-count="7"], [data-count="8"]) .media-row { flex-flow: row wrap; gap: 16px 12px; }
+  .media:is([data-count="4"], [data-count="5"], [data-count="6"], [data-count="7"], [data-count="8"]) .media-item { width: calc(50% - 6px); }
+  .media:is([data-count="4"], [data-count="5"], [data-count="6"], [data-count="7"], [data-count="8"]) .media-item :is(img, video) { aspect-ratio: 4 / 3; height: auto; object-fit: cover; }   /* one shape in the 2-up grid, so no holes */
+  /* Three photos: the first across the screen, then two side by side at one height (not three screen-tall photos). */
+  .media[data-count="3"] .media-row { flex-flow: row wrap; gap: 16px 12px; }
+  .media[data-count="3"] .media-item { flex: var(--ar) 1 0%; width: auto; }
+  .media[data-count="3"] .media-item:first-child { flex: 0 0 100%; }
+  /* Two photos stay side by side at one height (each as wide as its shape needs, nothing cropped), instead of two
+     screen-tall photos; two wide ones (data-shape="wide") still stack, since side by side they'd be tiny. */
+  .media[data-count="2"]:not([data-shape="wide"]) .media-row { flex-flow: row nowrap; gap: 12px; }
+  .media[data-count="2"]:not([data-shape="wide"]) .media-item { flex: var(--ar) 1 0%; width: auto; }
 }
+
+/* A video with sound waits on its still picture with the home rows' small white play mark (project.njk). */
+.video-start { position: relative; display: block; }
+.video-play { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.45)); }   /* a soft edge so the white mark reads on a light still too */
+.video-play::after { content: ""; position: absolute; left: 18px; bottom: 16px; width: 13px; height: 15px; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); transition: transform var(--dur-s) var(--ease-out); }
+.video-play:is(:hover, :focus-visible)::after { transform: scale(1.3); }
+.video-play:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+/* "Play, with sound" in the caption: an inline text button like "Sound on", so it's clear the clip has sound and needs a click. */
+.play-sound { padding: 12px 4px; margin: -12px -4px; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; text-decoration: underline 1px currentColor; text-underline-offset: 0.3em; transition: text-decoration-thickness var(--dur-s) var(--ease-out), scale var(--dur-xs) var(--ease-out); }
+.play-sound:hover { text-decoration-thickness: 2px; }
+.play-sound:active { scale: 0.97; }
+
+/* Click-to-enlarge photo viewer (project pages) */
+.project .media-item img { cursor: zoom-in; }
+.sound-toggle { padding: 12px 4px; margin: -12px -4px; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }   /* a taller tap target than the caption line, without moving it */
+
+/* Nostalgic Light: a row of three buttons right under the rods loop (data-moment="rods", theme/moment-rods.js), each centred
+   under its rod: a small solid play triangle (the home play mark's shape) and the rod's name, in black at weight 500,
+   underlined on hover, keyboard focus or while playing. No box, fill or border. Phones drop " rod" so the three never meet. */
+.rod-buttons { position: relative; height: 44px; margin-top: 6px; }
+.rod-play {
+  position: absolute; top: 0; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 0.45em; height: 44px; padding: 0 6px;
+  border: 0; background: none; font: inherit; font-size: var(--text); font-weight: 500; color: var(--ink); white-space: nowrap; cursor: pointer;
+  text-decoration: underline 1px transparent; text-underline-offset: 0.3em;
+}
+.rod-play::before { content: ""; flex: none; width: 0.6em; height: 0.7em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+:root.mouse .rod-play:hover, .rod-play:focus-visible, .rod-play[aria-pressed="true"] { text-decoration-color: currentColor; }
+.rod-play:focus { outline: none; }
+.rod-play:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 599px) { .rod-play-long { display: none; } }
+/* The full clip, with sound, sits exactly over the short loop and shows (a straight cut, no fade) only while a rod plays. */
+.has-rod-full { position: relative; }
+.rod-full { position: absolute; left: 0; top: 0; width: 100%; height: auto; aspect-ratio: 16 / 9; opacity: 0; pointer-events: none; }
+.rod-full.is-on { opacity: 1; }
+.lightbox {
+  width: 100vw;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(16px, 3vw, 32px);
+  border: 0;
+  overflow: clip;   /* a modal dialog scrolls by default, so the photo flying back flashed a scrollbar */
+  background: var(--paper);
+  color: var(--ink);
+}
+.lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; animation: lb-in var(--dur-s) var(--ease-out) both; }
+.lightbox.is-flip[open] { animation: none; }   /* the photo grows from its place on the page instead (lightbox.js) */
+.lightbox::backdrop { background: transparent; }
+/* The page behind stays still while a photo is open. */
+html:has(.lightbox[open]) { overflow: hidden; }
+.lightbox-figure img { touch-action: pan-y pinch-zoom; }
+@keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
+.lightbox-close { justify-self: end; }
+.lightbox-figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; min-height: 0; margin: 0; }
+.lightbox-figure img { width: 100%; height: 100%; min-height: 0; object-fit: contain; cursor: zoom-out; }
+.lightbox-figure figcaption { margin: 0 auto; text-align: center; }
+.lightbox-nav { display: flex; justify-content: center; align-items: center; gap: 20px; }
+.lightbox button {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  font: 500 1rem/1 var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 6px;
+}
+.lightbox button:hover { text-decoration-color: currentColor; }
+.lightbox-count { font-size: var(--text-xs); color: var(--grey); }
 
 /* ---------- 3D viewer ---------- */
 
-.prose > .viewer,
-.viewer { position: relative; margin: var(--space-m) 0; }
-.media + .viewer,
-.viewer + .media { margin-top: calc(var(--gutter) - var(--space-m)); }
-
+.viewer { position: relative; }
 .viewer-stage {
   position: relative;
-  height: min(68svh, 620px);
+  height: min(64svh, 620px);
   overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 38%, #ffffff 0%, #f6f6f4 55%, #ebebe8 100%);
 }
+.viewer figcaption { text-align: left; margin-inline: 0; }   /* left, like every photo caption (and the part names) */
+.viewer[data-layout="assembly"] .viewer-stage { height: min(78svh, 760px); }   /* a tall exploded view needs more height */
 .viewer-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 .viewer-stage canvas:active { cursor: grabbing; }
-.viewer-status,
-.viewer-hint { margin: 0; font-size: 0.8125rem; color: var(--graphite); pointer-events: none; }
-.viewer-status { position: absolute; inset: 0; display: grid; place-items: center; }
+.viewer-status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: var(--text-s); color: var(--grey); pointer-events: none; }
 .viewer-status[hidden] { display: none; }
-.viewer-hint { position: absolute; top: 16px; right: 20px; font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; }
 
+/* Part buttons: plain words along the bottom of the stage; the one showing is underlined. */
 .viewer-parts {
   position: absolute;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
   display: flex;
-  gap: 4px;
-  max-width: calc(100% - 24px);
-  padding: 4px;
-  overflow-x: auto;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  flex-wrap: wrap;
+  justify-content: flex-start;   /* from the left edge, like the captions */
+  gap: 2px 22px;
 }
 .viewer-parts button {
-  padding: 9px 14px;
+  padding: 8px 2px;
   border: 0;
-  border-radius: 999px;
-  background: transparent;
-  font: 600 0.8125rem/1 var(--sans);
-  color: var(--graphite);
+  background: none;
+  font: 500 0.9375rem/1.2 var(--sans);
+  color: var(--grey);
   white-space: nowrap;
   cursor: pointer;
-  transition: background 250ms ease, color 250ms ease;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 7px;
+  transition: color var(--dur-s) var(--ease-out), text-decoration-color var(--dur-s) var(--ease-out);
 }
 .viewer-parts button:hover { color: var(--ink); }
-.viewer-parts button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.viewer-parts button[aria-pressed="true"] { color: var(--ink); text-decoration-color: var(--ink); }
 
 @media (max-width: 699px) {
-  .prose > .viewer,
-  .viewer { margin-inline: calc(-1 * var(--pad)); }
-  .viewer-stage { height: 60svh; }
-  .viewer-hint { display: none; }
-  .viewer-parts button { padding: 8px 10px; font-size: 0.75rem; }
+  .viewer-stage { height: 56svh; }
+  /* phones: all the part names on one line; on a very narrow screen the line slides sideways instead of wrapping */
+  .viewer-parts { left: 0; right: 0; flex-wrap: nowrap; justify-content: flex-start; gap: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .viewer-parts::-webkit-scrollbar { display: none; }
+  .viewer-parts button { padding-inline: 0; font-size: 0.875rem; }
 }
+
+/* ---------- Bayonet lock scene (Nozzle page, theme/bayonet.js) ---------- */
+
+/* Full width of the write-up: the captions on the left, the picture on the right, the tip names under it. It plays
+   by itself once it's half on screen and never pins the page. The captions written in project.md feed the scene and
+   aren't shown as-is. */
+.project-prose .chapter > .bayonet { grid-column: 1 / -1; margin: 32px 0 0; }
+.bayonet > p[data-tip] { display: none; }
+/* Phones: the three CAD pictures above the scene (bayonet mount, two tips) as one wide picture, then the two tips
+   side by side at one height, instead of three tall pictures stacked. */
+@media (max-width: 699px) {
+  .chapter:has(> .bayonet) > .media[data-count="3"] .media-row { flex-flow: row wrap; gap: 16px 12px; }
+  .chapter:has(> .bayonet) > .media[data-count="3"] .media-item { flex: var(--ar) 1 0%; width: auto; }
+  .chapter:has(> .bayonet) > .media[data-count="3"] .media-item:first-child { flex: 0 0 100%; }
+}
+.bayonet .bay-stage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+/* The picture reaches up into the white space above it (--bay-lift), so the room a tip needs to swing over the base
+   isn't an empty band; it lets clicks through to anything above it. */
+.bayonet { --bay-lift: 48px; }
+.bayonet .bay-view { grid-column: 4 / -1; grid-row: 1; min-width: 0; margin-top: calc(-1 * var(--bay-lift)); }
+.bayonet .bay-canvas { position: relative; height: calc(clamp(380px, 56svh, 600px) + var(--bay-lift)); pointer-events: none; }
+.bayonet .bay-canvas canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity var(--dur-m) var(--ease-out); }
+/* Twist it yourself (mouse and trackpad screens): the picture takes a sideways drag (vertical still scrolls the page) */
+.bayonet.is-twist .bay-canvas canvas { pointer-events: auto; touch-action: pan-y; }
+.bayonet.is-twist .bay-canvas canvas.is-over { cursor: grab; }   /* only over the tip that's on the base */
+.bayonet.is-twist .bay-canvas canvas.is-twisting { cursor: grabbing; }
+.bayonet .bay-canvas canvas:focus-visible { outline-offset: -2px; }
+.bayonet .bay-hint { margin: 2px auto 0; max-width: none; text-align: center; font-size: var(--text-xs); color: var(--grey); opacity: 0; transition: opacity var(--dur-m) var(--ease-out); }
+.bayonet.is-hinted .bay-hint { opacity: 1; }
+.bayonet.is-ready .bay-canvas canvas { opacity: 1; }
+/* The caption for the tip that's locked on; its first line sits level with the joint, measured from the 3D scene.
+   The captions share one spot, so the column never changes height as they swap. */
+.bayonet .bay-cap { grid-column: 1 / span 3; grid-row: 1; display: grid; align-content: start; padding-top: max(0px, calc(var(--bay-joint, 40%) - var(--bay-lift) - 0.65 * var(--h3))); }
+.bayonet .bay-cap-item { grid-area: 1 / 1; opacity: 0; translate: 0 8px; transition: opacity var(--dur-s) var(--ease-out), translate var(--dur-s) var(--ease-out); }
+.bayonet .bay-cap-item.is-on { opacity: 1; translate: 0 0; transition: opacity var(--dur-m) var(--ease-out), translate var(--dur-m) var(--ease-out); }
+.bayonet .bay-cap-item h3 { margin: 0 0 4px; font-size: var(--h3); font-weight: 600; line-height: 1.3; }   /* step-heading size, so it never reads as a new section */
+.bayonet .bay-cap-item p { margin: 0; max-width: 26ch; color: var(--grey); line-height: 1.5; }
+/* The three tips as plain words, like the part buttons under the 3D viewers. */
+.bayonet .bay-parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 22px; padding: 4px 16px 0; }
+.bayonet .bay-parts button { padding: 8px 2px; border: 0; background: none; cursor: pointer; font: 500 0.9375rem/1.2 var(--sans); color: var(--grey); white-space: nowrap; text-decoration: underline 1px transparent; text-underline-offset: 7px; transition: color var(--dur-s) var(--ease-out), text-decoration-color var(--dur-s) var(--ease-out); }
+.bayonet .bay-parts button:hover { color: var(--ink); }
+.bayonet .bay-parts button[aria-pressed="true"] { color: var(--ink); text-decoration-color: var(--ink); }
+/* Each name under its own tip's place in the row (bayonet.js measures where); a centred row if they'd touch. */
+.bayonet .bay-parts.is-placed { display: block; position: relative; height: 2.6rem; padding: 0; }
+.bayonet .bay-parts.is-placed button { position: absolute; left: 0; top: 2px; transform: translateX(calc(var(--x, 50%) - 50%)); transition: color var(--dur-s) var(--ease-out), text-decoration-color var(--dur-s) var(--ease-out), transform var(--dur-m) var(--ease-move), scale var(--dur-xs) var(--ease-out); }
+.bayonet .bay-status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: var(--text-s); color: var(--grey); pointer-events: none; }
+.bayonet .bay-status[hidden] { display: none; }
+@media (max-width: 899px) {
+  .bayonet .bay-stage { grid-template-columns: minmax(0, 1fr); }
+  .bayonet .bay-view { grid-column: 1; }
+  .bayonet { --bay-lift: 32px; }
+  .bayonet .bay-canvas { height: calc(clamp(300px, 54svh, 480px) + var(--bay-lift)); }
+  .bayonet .bay-cap { grid-column: 1; grid-row: 2; padding-top: 16px; }
+  .bayonet .bay-cap-item p { font-size: var(--text-s); }
+  .bayonet .bay-parts { gap: 0 16px; }
+  .bayonet .bay-parts button { font-size: 0.875rem; }
+}
+@media (max-width: 379px) {   /* the narrowest phones: a little smaller, and the row may wrap onto two lines */
+  .bayonet .bay-parts { gap: 0 12px; padding-inline: 8px; }
+  .bayonet .bay-parts button { font-size: 0.8125rem; }
+}
+
+/* ---------- A small single photo (e.g. a render), on the text's left edge ---------- */
+
+.project-prose .chapter > .still { width: min(100%, 480px); margin: 32px 0; }
+/* A section whose only photo is a small one (e.g. a render): words on the left, the photo on the right. */
+.project-prose .chapter > .step.is-lead { margin-top: 0; }
+.step-media > .still { width: min(100%, 480px); }
+@media (min-width: 900px) {
+  .step.is-lead .step-text { grid-column: 1 / span 5; }
+  .step.is-lead .step-media { grid-column: 6 / -1; }
+  .step-media > .still { width: 100%; }
+}
+.still :is(img, video) { display: block; width: 100%; height: auto; background: var(--surface); }
 
 /* ---------- Written content ---------- */
 
 .prose { display: grid; grid-template-columns: minmax(0, 1fr); }
-.prose > :where(:not(.media)) { margin: 0 0 1em; }
+.prose > :where(:not(.media, .viewer)) { margin: 0 0 1em; }
 .prose p,
-.prose li { max-width: 66ch; text-wrap: pretty; }
+.prose li { max-width: var(--measure); }
 
 .prose > h2 {
-  margin: var(--space-m) 0 0.5em;
-  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+  margin: var(--space-l) 0 0.6em;
+  font-size: var(--h2);
+  line-height: 1.15;
 }
-.prose > h3 { margin: 1.4em 0 0.2em; font-size: 1.125rem; font-weight: 680; }
-.prose ul,
-.prose ol { padding-left: 1.15em; }
-.prose li + li { margin-top: 0.35em; }
-.prose strong { font-weight: 680; }
-.prose a {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  transition: color 200ms ease;
-}
-.prose a:hover { color: var(--signal); }
-.prose hr { margin-block: var(--space-m); border: 0; border-top: 1px solid var(--rule); }
-.prose blockquote {
-  margin-inline: 0;
-  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-}
+.prose > h2:first-child { margin-top: 0; }
+.prose > h3 { margin: 1.6em 0 0.3em; font-size: var(--h3); font-weight: 600; line-height: 1.3; }
+.prose ul { padding-left: 1.2em; }
+.prose ol { padding-left: 1.4em; }
+.prose li { padding-left: 0.2em; }
+.prose li + li { margin-top: 0.5em; }
+.prose strong { font-weight: 600; }
+.prose a:hover { text-decoration-thickness: 2px; }
+.prose hr { margin-block: var(--space-m) 0; border: 0; }
+.prose blockquote { margin-inline: 0; font-size: clamp(1.375rem, 1rem + 1vw, 2rem); font-weight: 500; line-height: 1.3; }
 .prose blockquote p { margin: 0; }
 
-/* Wider screens: section headings sit in a narrow left column, text on the right. */
+/* Wider screens: section headings sit in a left column, text on the right; photos span the full width.
+   Words from column 4: the same edge as the write-up on the project pages, so About and the projects share one grid. */
 @media (min-width: 900px) {
   .prose { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-  .prose > * { grid-column: 5 / span 7; }
-  .prose > h2 { grid-column: 1 / span 3; margin: var(--space-m) 0 0; }
-  .prose > h2 + :not(h2, .media, .viewer) { margin-top: var(--space-m); }
+  .prose > * { grid-column: 4 / -1; }
+  /* The heading spans many (mostly empty, zero-height) rows so the text beside it starts level with it. */
+  .prose > h2 { grid-column: 1 / span 3; grid-row: span 30; align-self: start; margin-bottom: 0; padding-right: var(--gutter); }
+  .prose > h2:has(+ :is(p, h3)), .prose > h2 + :is(p, h3) { align-self: baseline; }   /* on one baseline with the words beside it */
+  .prose > h2 + * { margin-top: var(--space-l); }
+  .prose > h2:first-child + * { margin-top: 0; }
   .prose > :is(.media, .viewer) { grid-column: 1 / -1; }
 }
 
-.page .prose > p:first-of-type {
-  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.375rem);
-  line-height: 1.45;
+/* ---------- About & other pages ---------- */
+
+.page-head { padding-block: clamp(48px, 9vw, 136px) clamp(24px, 4vw, 56px); }
+.page-intro { padding-bottom: var(--space-l); }
+.page .prose.page-rest { padding-top: var(--space-m); }
+.page-title {
+  margin: 0;
+  font-size: var(--title);   /* the same size as a project's title (it was bigger than the home page's "Hi, I'm Ciaran") */
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: normal;
+}
+.page .prose { padding-bottom: var(--space-l); }
+.page .prose > p:first-child {
+  grid-column: 1 / -1;
+  max-width: 32ch;
+  margin-bottom: var(--space-m);
+  font-size: clamp(1.375rem, 1rem + 1.3vw, 2.25rem);
+  line-height: 1.3;
+}
+.page .prose > h2 { margin-top: var(--space-m); }
+.page .prose > h2 + * { margin-top: var(--space-m); }
+.page .prose > h2 + h3 { margin-top: var(--space-m); }
+/* Phones and tablets: the words follow a heading as closely as on the project pages, instead of a big gap. */
+@media (max-width: 899px) {
+  .page .prose > h2 { margin-bottom: 20px; }
+  .page .prose > :is(h2 + *, h2 + h3) { margin-top: 0; }
 }
 .page-photo { margin: 0 0 var(--space-m); max-width: 360px; }
-.page-photo img { width: 100%; background: var(--tint); }
+.page-photo img { width: 100%; }
+/* The opening on the studio band: the first paragraph large; on wide screens the photo on the left, the words beside it. */
+.page-intro > p:first-of-type { max-width: 32ch; font-size: clamp(1.375rem, 1rem + 1.3vw, 2.25rem); line-height: 1.3; }
+@media (min-width: 900px) {
+  .page-intro .page-photo { grid-column: 1 / span 3; grid-row: 1 / span 20; align-self: start; max-width: none; margin: 0; }
+  .page-intro > * { grid-column: 1 / span 8; }                    /* no photo: the words start at the left */
+  .page-intro:has(.page-photo) > p { grid-column: 4 / -1; }       /* with a photo: the words sit beside it, on the same edge as the text below */
+  /* The opening line fills the space beside the photo, out to the right edge, so the page doesn't sit to the left
+     (Ciaran, 28 Nov: "still too far left"). */
+  .page-intro:has(.page-photo) > p:first-of-type { max-width: none; font-size: clamp(1.75rem, 0.9rem + 2vw, 3rem); line-height: 1.2; text-wrap: pretty; }
+  .page-intro:has(.page-photo) > p:not(:first-of-type) { font-size: clamp(1.125rem, 0.95rem + 0.45vw, 1.375rem); max-width: 52ch; }
+}
 
 /* ---------- Next project ---------- */
 
-.next-project {
-  display: block;
-  margin-top: var(--space-l);
-  padding-top: var(--space-m);
-  border-top: 1px solid var(--rule);
-  text-decoration: none;
+/* The page ends on the studio band, as it began: "Next project" on the left, then the next project's name and summary,
+   and its photo right beside them, where the arrow points, centred with the words (Ciaran, 29 Nov: the ball was too far
+   away and cropped the work). The photo is the same 5:4 graded crop as that project's home row, so nothing important is
+   cut, and a click glides it into that project's top photo (the same file). */
+.next-project { position: relative; display: block; background: var(--studio); padding-block: var(--space-l); text-decoration: none; color: inherit; }
+.next-project:focus-visible { outline-offset: -8px; }
+.next-project-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 16px; }
+.next-project-label { grid-column: 1 / span 3; align-self: baseline; font-size: var(--text-s); font-weight: 500; color: var(--grey); }
+/* the words and the photo side by side; "Next project" sits on the title's baseline (the row's first baseline) */
+.next-project-main { grid-column: 4 / -1; align-self: baseline; display: flex; align-items: center; gap: clamp(28px, 3.5vw, 56px); }
+.next-project-text { flex: 0 1 auto; min-width: 0; max-width: 34rem; }
+.next-project-title { display: block; font-size: clamp(1.625rem, 1rem + 1.6vw, 2.5rem); font-weight: 600; line-height: 1.1; letter-spacing: normal; text-wrap: balance; }
+.next-project-summary { display: block; max-width: 40ch; margin-top: 12px; color: var(--grey); text-wrap: balance; }
+.next-project .arrow { display: inline-block; transition: transform var(--dur-m) var(--ease-out); }
+.next-project-photo { flex: 0 0 clamp(240px, 23vw, 340px); display: block; aspect-ratio: 5 / 4; overflow: hidden; background: var(--surface); transition: transform var(--dur-m) var(--ease-out); }
+.next-project-photo picture { display: block; width: 100%; height: 100%; }
+.next-project-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:root.mouse .next-project:hover .arrow { transform: translateX(6px); }
+:root.mouse .next-project:hover .next-project-photo { transform: translateY(-6px); }   /* lifts a little, mouse only */
+.next-project:active .next-project-photo { transform: translateY(-2px) scale(0.98); }
+/* Tablets: "Next project" above, then the words and the photo across the full width. */
+@media (max-width: 999px) {
+  .next-project-label, .next-project-main { grid-column: 1 / -1; }
 }
-.next-project-label { display: block; color: var(--graphite); }
-.next-project-title {
-  display: block;
-  margin-top: 12px;
-  font-size: clamp(1.75rem, 1rem + 3vw, 3.25rem);
-  font-weight: 720;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+/* Phones: the words, then the photo across the screen. */
+@media (max-width: 759px) {
+  .next-project-main { flex-direction: column; align-items: stretch; gap: 24px; }
+  .next-project-text { max-width: none; }
+  .next-project-summary { max-width: none; }
+  .next-project-photo { flex: none; width: 100%; }
 }
-.next-project-title span { display: inline-block; transition: transform 450ms var(--ease); }
-.next-project:hover .next-project-title span { transform: translateX(8px); }
+
+/* ---------- Page transition ---------- */
+/* Pages cross-fade. Opening a project from a ball or a row, that photo travels into the project page's top photo in
+   one motion (about 450 ms). Supported in Chrome, Edge and Safari; other browsers simply change page. */
+@view-transition { navigation: auto; }
+/* The two pages cross-fade evenly (always adding up to full strength), so what's the same on both, the header and the
+   grey band, stays perfectly still instead of blinking white for a moment; only what changes fades. */
+::view-transition-old(root) { animation: vt-out var(--dur-s) var(--ease-out) both; }
+::view-transition-new(root) { animation: vt-in var(--dur-s) var(--ease-out) both; }
+::view-transition-group(*) { animation-duration: var(--dur-m); animation-timing-function: var(--ease-move); }
+/* The travelling photo is clipped to its moving frame and fills it, so it never stretches. */
+::view-transition-image-pair(*) { overflow: hidden; }
+::view-transition-old(*), ::view-transition-new(*) { height: 100%; object-fit: cover; }
+/* From a ball, it starts as a circle and opens out into the rectangle. */
+:root[data-vt-from="ball"]::view-transition-image-pair(*) { animation: vt-unround var(--dur-m) var(--ease-move) both; }
+:root[data-vt-from="ball"]::view-transition-image-pair(root) { animation: none; }
+/* Also from a ball: the two pages cross-fade evenly (always adding up to full strength), so what's the same on both,
+   the header and the grey band, stays perfectly still instead of dimming for a moment. And the ball's picture hands
+   over to the project photo in the first 200 ms of the move, so two different crops never overlap for long. */
+:root[data-vt-from="ball"]::view-transition-old(root) { animation: vt-out var(--dur-s) var(--ease-out) both; }
+:root[data-vt-from="ball"]::view-transition-new(root) { animation: vt-in var(--dur-s) var(--ease-out) both; }
+:root[data-vt-from="ball"]::view-transition-old(*) { animation: vt-out var(--dur-s) linear both; }
+:root[data-vt-from="ball"]::view-transition-new(*) { animation: vt-in var(--dur-s) linear both; }
+/* A named photo with no partner on the other page (e.g. leaving a project for About) fades with the page instead
+   of lingering on top of it. */
+::view-transition-old(*):only-child { animation: vt-out var(--dur-s) var(--ease-out) both; }
+::view-transition-new(*):only-child { animation: vt-in var(--dur-m) var(--ease-out) 60ms both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+@keyframes vt-unround { from { border-radius: 50%; } to { border-radius: 0; } }
 
 /* ---------- Reduced motion ---------- */
 
+/* Pages still cross-fade (nothing travels across the screen), and everything else stops moving. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  /* No photo travels between pages; they simply cross-fade with the rest of the page. */
+  .project-hero, .next-project-photo, .row-photo { view-transition-name: none !important; }
+}
+
+/* Home: a quiet "Back to top" link at the end of the project list, right-aligned under the last photo, so it never covers
+   anything. Hidden on phones and small tablets. */
+.rows:has(+ .to-top-row) { padding-bottom: 0; }
+.to-top-row { display: flex; justify-content: flex-end; margin-top: -56px; padding-bottom: var(--space-m); }   /* under the last row, right-aligned, about three times a caption's gap below the photo so it reads as the list's end, not a caption */
+.to-top { padding: 12px 0 12px 12px; font-size: 0.875rem; color: var(--ink); }   /* 44 px tall, an easy tap target; a quiet link (see the end of this file) */
+@media (max-width: 767px) { .to-top-row { display: none; } .rows:has(+ .to-top-row) { padding-bottom: var(--space-l); } }
+
+/* ---------- Home hero: the studio ----------
+   Big type in the bottom-left corner of a light grey studio. One ball per project drops into the same space:
+   playground.js runs the physics (the balls land on the real letter shapes), balls3d.js draws them as 3D spheres.
+   The words and the balls stand on the same invisible ground, --ground above the bottom edge. */
+/* --hb-bg is the studio colour as it's shown right now. It's registered so it can ease (toward a project's colour on
+   hover, below), and the name label's outline uses it too, so the outline always matches the grey behind it exactly. */
+@property --hb-bg { syntax: "<color>"; inherits: true; initial-value: #e7ebeb; }
+.hb { position: relative; overflow: hidden; height: clamp(min(440px, 100svh - 74px), calc(76svh - 74px), 860px); --hb-bg: var(--studio); background: var(--hb-bg); transition: --hb-bg var(--dur-m) var(--ease-out); user-select: none; -webkit-user-select: none; --ground: clamp(28px, 5vh, 52px); }
+@media (prefers-reduced-motion: reduce) { .hb { transition: none; } }
+/* Tablets held upright: sized from the width like phones, so the pile and the words fill the studio (about 520 px tall at
+   768x1024, 590 at 912, 650 at 1024) and the first project shows below it. playground.js sizes the balls to match. */
+@media (orientation: portrait) and (min-width: 700px) and (max-width: 1199px) { .hb { height: clamp(440px, calc(52vw + 120px), calc(76svh - 74px)); } }
+/* Pointing at a ball (or reaching it with the keyboard) tints the studio, and the header above it, very slightly toward
+   that project's colour, eased over 600 ms: felt more than seen (Ciaran liked ?palette=work's tint "if it was really
+   subtle", 28 Nov). The colours are taken from each project's photos; each gets its own amount (--tint-k, 19 to 33% of
+   the way from the band colour) so all five shift the same small, even step: about 0.02 in OKLab, a change you notice
+   when you look for it, while Bloom's strong pink or BioNet's straw never read as a colour of their own. To tune all
+   five together, scale the five --tint-k values by the same factor. playground.js sets data-tint.
+   The quieter grey line is a step darker meanwhile, so it keeps AA contrast (5.3:1 or better on every tint). */
+:root:has(.hb) .site-header { --hb-bg: var(--studio); background: var(--hb-bg); transition: --hb-bg var(--dur-m) var(--ease-out); }
+:root[data-tint="vacuum-nozzle-system"] { --tint: #d5d6d8; --tint-k: 26%; }   /* #e8e8e7 */
+:root[data-tint="bloom-lamp"]           { --tint: #f3cbcd; --tint-k: 23%; }   /* #f0e7e6 */
+:root[data-tint="light-chimes"]         { --tint: #d8def6; --tint-k: 33%; }   /* #e7e9f0 */
+:root[data-tint="humidity-house"]       { --tint: #d1d9da; --tint-k: 27%; }   /* #e7e9e8 */
+:root[data-tint="bionet"]               { --tint: #e4d0a7; --tint-k: 19%; }   /* #ede9e0 */
+:root[data-tint] :is(.site-header, .hb) { --hb-bg: color-mix(in oklab, var(--studio), var(--tint, var(--studio)) var(--tint-k, 18%)); --grey: #5c5c5c; }
+@media (prefers-reduced-motion: reduce) { :root:has(.hb) .site-header { transition: none; } }
+.hb-floor { position: absolute; left: 0; right: 0; bottom: 0; height: var(--ground); }  /* invisible; its top edge is the ground */
+.hb-play { position: absolute; inset: 0; z-index: 1; }
+.js .hb-play { opacity: 0; }
+.js .hb-play.is-ready { opacity: 1; }
+/* Balls already at rest when the studio appears (a return visit, reduced motion) fade in over 150 ms; balls that are about
+   to drop in from above simply appear. playground.js lifts this class after 300 ms whatever happens, so a slow or busy
+   device can never leave the balls half see-through. */
+.js .hb-play.is-fade { transition: opacity var(--dur-xs) var(--ease-out); }
+.hb-shadows { position: absolute; inset: 0; pointer-events: none; }
+.hb[data-3d] .hb-shadows { display: none; }   /* the 3D drawing draws its own shadows */
+.hb-3d { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }   /* swaps in for the flat balls in one frame: no fade, so never see-through */
+.hb[data-3d] .hb-3d { opacity: 1; }
+.hb-balls { margin: 0; padding: 0; list-style: none; }
+/* Each ball is a real link. Up-and-down swipes on a phone still scroll the page (touch-action: pan-y). */
+.play-ball { position: absolute; top: 0; left: 0; width: var(--d); height: var(--d); border-radius: 50%; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-drag: none; transform-origin: 50% 100%; }
+.play-ball.is-held { cursor: grabbing; z-index: 2; }
+.play-face { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; background: var(--paper); }
+.play-face picture { display: block; width: 100%; height: 100%; }
+.play-face img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.hb[data-3d] .play-face { opacity: 0; }  /* the 3D spheres draw the balls; the links stay for clicking, dragging and the keyboard */
+.play-ball:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }   /* the keyboard ring, around the ball itself */
+.hb[data-3d] .play-ball.is-opening .play-face { opacity: 1; }   /* opening a project: its flat photo takes over for the page transition */
+.hb[data-3d] .play-ball.is-opening .play-face img { transform: scale(1.115); }   /* zoomed to match the 3D ball, whose photo wraps round the curve (balls3d.js) */
+/* Without JavaScript: the photo balls sit in a row on the ground, as plain links. */
+html:not(.js) .hb-balls { position: absolute; right: var(--pad); bottom: var(--ground); display: flex; gap: 12px; align-items: flex-end; }
+html:not(.js) .play-ball { position: static; display: block; }
+/* A soft contact shadow under each ball, on whatever it rests on; it shrinks and fades as the ball rises. */
+.play-shadow { position: absolute; top: 0; left: 0; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.34), rgb(0 0 0 / 0.12) 40%, rgb(0 0 0 / 0.04) 75%, rgb(0 0 0 / 0)); pointer-events: none; will-change: transform, opacity; }
+/* The words: bottom-left corner, the last line's baseline on the ground. */
+.hb-words { position: absolute; left: 0; right: 0; bottom: calc(var(--ground) - 9px); z-index: 2; pointer-events: none; }
+.hb-photo { display: block; width: clamp(56px, 2.5rem + 2vw, 88px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin: 0 0 20px; }
+.hb-name { margin: 0 0 0.3em; font-size: clamp(3.25rem, 1rem + 6.6vw, 8.25rem); font-weight: 600; line-height: 0.9; width: fit-content; }
+.hb-line { width: fit-content; margin: 0; font-size: clamp(1.25rem, 0.9rem + 1vw, 1.75rem); font-weight: 400; line-height: 1.3; }
+.hb-line span { display: block; width: fit-content; }
+/* The project's name floats just above the ball you're pointing at (placed by playground.js). A thin outline in the
+   studio grey keeps it readable where it crosses another ball's photo. */
+.hb-hint { position: absolute; left: 0; top: 0; z-index: 3; margin: 0; font-size: clamp(1rem, 0.9rem + 0.35vw, 1.25rem); font-weight: 500; line-height: 1.2; white-space: nowrap; -webkit-text-stroke: 4px var(--hb-bg); paint-order: stroke fill; opacity: 0; transition: opacity var(--dur-xs) var(--ease-out); pointer-events: none; will-change: transform; }
+.hb-hint.is-name { opacity: 1; }
+/* On arrival the photo, the name and the line rise into place one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .hb-words > * { animation: hb-rise var(--dur-l) var(--ease-out) both; }
+  .hb-words > :nth-child(1) { animation-delay: 80ms; }
+  .hb-words > :nth-child(2) { animation-delay: 160ms; }
+  .hb-words > :nth-child(3) { animation-delay: 240ms; }
+}
+@keyframes hb-rise { from { opacity: 0; transform: translateY(18px); } }
+/* Home, in order (home.njk marks the words "hb-seq"): the photo and the name rise first (500 ms), the balls start dropping
+   about 250 ms in, and the line and the Formlabs line wait, then rise once the first ball has landed (playground.js adds
+   "is-go"; home.njk adds it after 2.5 s in any case, so they can never stay hidden). */
+@media (prefers-reduced-motion: no-preference) {
+  .hb-words.hb-seq > :is(.hb-photo, .hb-name) { animation-duration: 500ms; }
+  .hb-words.hb-seq > .hb-photo { animation-delay: 0ms; }
+  .hb-words.hb-seq > .hb-name { animation-delay: 40ms; }
+  .hb-words.hb-seq > :is(.hb-line, .hb-trust) { animation-delay: 0ms; animation-play-state: paused; }
+  .hb-words.hb-seq > .hb-trust { animation-delay: 110ms; }
+  .hb-words.hb-seq.is-go > :is(.hb-line, .hb-trust) { animation-play-state: running; }
+}
+@media (max-width: 699px) {
+  .hb { height: clamp(min(380px, 100svh - 74px), max(calc(40svh + 30px), calc(60vw + 170px)), 440px); }   /* phones: only as tall as the words plus the pile of balls, so no empty grey above and the first project sits higher (the balls grow with the width, so the height does too: the pile keeps about 20 px clear at the top from 360 to 430 px wide) */
+  .hb-line span { display: inline; }   /* phones: the line flows as one sentence, never one word alone on a line */
+  .hb-line span + span::before { content: " "; }
+  .hb-line { text-wrap: pretty; }
+}
+
+/* A quiet grey line under the headline, with Formlabs and graduating (hero_trust in home.md; Ciaran's pick, 28 Nov).
+   The balls land on it like the other words. On phones it breaks at the dot instead of wrapping mid-phrase. */
+.hb-trust { margin: 0.9em 0 0; width: fit-content; font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.125rem); font-weight: 400; line-height: 1.35; color: var(--grey); }
+.hb-words:has(.hb-trust) { bottom: calc(var(--ground) - 6px); }   /* its smaller baseline on the ground */
+@media (prefers-reduced-motion: no-preference) { .hb-words > :nth-child(4) { animation-delay: 320ms; } }
+@media (max-width: 699px) {
+  .hb-trust span { display: block; }
+  .hb-trust .hb-sep { display: none; }
+}
+
+/* Page not found: the home studio in miniature, one project ball resting on the words (notfound.njk). */
+main:has(> .hb-404) { background: var(--studio); }   /* grey all the way down to the footer */
+.hb-404 .play-ball { --d: 118px; }   /* playground.js scales this with the screen */
+@media (max-width: 699px) { .hb-404 .play-ball { --d: 160px; } .hb-404 { height: clamp(400px, 100svh - 444px, 480px); } }   /* phones: a bigger ball, so its photo reads, and just enough studio for all five to pile up above the words (400 px at 390x844, so the first ball sits close under the header) */
+.hb-404-text p { margin: 0; }
+.hb-404-text p + p { margin-top: 0.35em; }
+.hb-404-text a { pointer-events: auto; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.hb-404-text a:hover { text-decoration-thickness: 2px; }
+/* The big letters are physical (lost.js): each can rock on its foot, and "not" can be knocked askew. */
+.lost-word, .lost-ch { display: inline-block; }
+.lost-word { transform-origin: 50% 92%; }
+.lost-ch { transform-origin: 50% 88%; }
+/* A quiet note under the links (it's part of the words, so balls rest on it and never cover it). It goes once all
+   five projects are out, keeping its space so nothing resting on the words moves. */
+.lost-hint { margin: 0.9em 0 0; font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.125rem); line-height: 1.35; color: var(--grey); width: fit-content; }
+.lost-hint.is-done { visibility: hidden; }
+.lost-hint-touch { display: none; }
+:root:not(.mouse) .lost-hint-mouse { display: none; }
+:root:not(.mouse) .lost-hint-touch { display: inline; }
+
+/* ---------- One language for hover, press and focus ----------
+   Two link styles only. Inline links (in the words, and small text buttons such as "Sound on" and "Copy") are always
+   underlined, and the line thickens on hover. Quiet links (menu, footer, row titles, "Back to top", the part names, the
+   photo viewer's buttons) have no line until you point at them or reach them with the keyboard. Every button sinks a
+   touch when pressed (150 ms). Focus is the same 2 px ring everywhere (white on the dark footer). */
+.sound-toggle, .footer-copy { text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: currentColor; text-underline-offset: 0.3em; }
+.sound-toggle:hover, .footer-copy:hover { text-decoration-thickness: 2px; }
+.to-top, .lightbox button { text-decoration: underline 1px transparent; text-underline-offset: 0.3em; }
+:is(.to-top, .lightbox button):is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.sound-toggle, .footer-copy, .play-sound, .rod-play, .to-top, .lightbox button, .viewer-parts button, .bayonet .bay-parts button {
+  transition: color var(--dur-s) var(--ease-out), text-decoration-color var(--dur-s) var(--ease-out), text-decoration-thickness var(--dur-s) var(--ease-out), scale var(--dur-xs) var(--ease-out);
+}
+:is(.sound-toggle, .footer-copy, .rod-play, .to-top, .lightbox button, .viewer-parts button, .bayonet .bay-parts button):active { scale: 0.97; }
+/* "Copy" cross-fades to "Copied" in the same spot (both words share one cell, so nothing shifts). */
+.footer-copy { display: inline-grid; justify-items: start; }
+.footer-copy > span { grid-area: 1 / 1; transition: opacity var(--dur-s) var(--ease-out); }
+.footer-copy > span + span, .footer-copy.is-copied > span:first-child { opacity: 0; }
+.footer-copy.is-copied > span + span { opacity: 1; }
+/* The name in the header is a quiet link too, and so is a project's name in "Next project". */
+.wordmark, .next-project-title { text-decoration: underline 1px transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-s) var(--ease-out); }
+.wordmark:is(:hover, :focus-visible), .next-project:is(:hover, :focus-visible) .next-project-title { text-decoration-color: currentColor; }
+/* Project photos that open the photo viewer: with a mouse, the photo eases in a little inside its frame (as the home rows
+   do), with the zoom cursor. */
+.project .media-item picture { display: block; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  :root.mouse .project .media-item picture img { transition: transform var(--dur-m) var(--ease-out); }
+  :root.mouse .project .media-item picture:hover img { transform: scale(1.02); }
 }

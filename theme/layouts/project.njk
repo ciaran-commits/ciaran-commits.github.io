@@ -1,28 +1,47 @@
 ---
 layout: base.njk
 ---
-<article class="project wrap">
-  <header class="project-head">
-    <h1 class="project-title">{{ title }}</h1>
-    {%- if summary %}
-    <p class="project-summary">{{ summary }}</p>
+<article class="project">
+  {#- A bold title with the summary underneath, then the facts, then the hero photo, shown whole.
+      A tall hero sits on the right with the words beside it on the left; a wide hero runs full width underneath.
+      The hero has the same view-transition name as the home row's photo, so it glides into place from there. #}
+  <div class="studio-band">
+  <header class="wrap project-top is-{{ heroSrc | imageShape }}">
+    <div class="project-head">
+      <h1 class="project-title">{{ title }}</h1>
+      {%- if summary %}
+      <p class="project-summary">{{ summary | typeset }}</p>
+      {%- endif %}
+      {#- The project in ten seconds: the problem, what Ciaran did and the result, from `brief:` in project.md. #}
+      {%- if brief %}
+      <div class="brief">
+        {%- if brief.problem %}<div><h2>{{ (brief.problem_label or "Problem") | typeset }}</h2><p>{{ brief.problem | typeset }}</p></div>{% endif %}
+        {%- if brief.did %}<div><h2>What I did</h2><p>{{ brief.did | typeset }}</p></div>{% endif %}
+        {%- if brief.result %}<div><h2>Result</h2><p>{{ brief.result | typeset }}</p></div>{% endif %}
+      </div>
+      {%- endif %}
+      <dl class="project-specs">
+        {%- if client and not context %}<div><dt>Client</dt><dd>{{ client | typeset }}</dd></div>{% endif %}
+        {%- if role %}<div><dt>Role</dt><dd>{{ role | typeset }}</dd></div>{% endif %}
+        {%- if team %}<div><dt>Team</dt><dd>{{ team | typeset }}</dd></div>{% endif %}
+        {%- if timeline %}<div><dt>Timeline</dt><dd>{{ timeline | typeset }}</dd></div>
+        {%- elif year %}<div><dt>Year</dt><dd>{{ year }}</dd></div>{% endif %}
+        {%- if context %}<div><dt>Context</dt><dd>{{ context | typeset }}</dd></div>{% endif %}
+        {%- if tools %}<div><dt>Tools</dt><dd>{{ tools | typeset }}</dd></div>{% endif %}
+        {%- if outcome and not (brief and brief.result) %}<div><dt>Outcome</dt><dd>{{ outcome | typeset }}</dd></div>{% endif %}
+      </dl>
+    </div>
+    {%- if heroSrc %}
+    <div class="project-hero" style="view-transition-name: {{ page.url | vtName }}">
+      <img src="{% if hero_graded %}{{ page.url }}{{ hero_graded }}{% else %}{{ heroSrc }}{% endif %}" alt="{{ hero_alt or title }}" sizes="{{ '(min-width: 900px) 50vw, 100vw' if (heroSrc | imageShape) == 'tall' else '100vw' }}" loading="eager" fetchpriority="high" decoding="sync">
+    </div>
     {%- endif %}
-    <dl class="project-specs">
-      {%- if client %}<div><dt>Client</dt><dd>{{ client }}</dd></div>{% endif %}
-      {%- if timeline %}<div><dt>Timeline</dt><dd>{{ timeline }}</dd></div>
-      {%- elif year %}<div><dt>Year</dt><dd>{{ year }}</dd></div>{% endif %}
-      {%- if role %}<div><dt>Role</dt><dd>{{ role }}</dd></div>{% endif %}
-      {%- if tools %}<div><dt>Tools</dt><dd>{{ tools }}</dd></div>{% endif %}
-      {%- if outcome %}<div><dt>Outcome</dt><dd>{{ outcome }}</dd></div>{% endif %}
-    </dl>
   </header>
-
-  <div class="project-cover">
-    {{ heroSrc | coverImage(title) | safe }}
   </div>
 
-  <div class="prose">
-    {{ content | safe }}
+  {#- Each section of the write-up becomes a row like the home page: a thin line, the heading on the left, the words on the right. #}
+  <div class="wrap prose project-prose">
+    {{ content | chapters | safe }}
     {#- No photos placed in the text? Show everything in the images folder. #}
     {%- if not (content | hasMedia) %}
     {{ page.inputPath | folderGallery(heroSrc) | safe }}
@@ -31,9 +50,112 @@ layout: base.njk
 
   {%- set next = collections.projects | nextProject(page.url) %}
   {%- if next %}
+  {#- The page ends on the studio band, as it began: the next project's name and summary, and its photo right beside them
+      (the same 5:4 graded crop as its home row). A click glides the photo into that project's top photo, the same file.
+      Without scripts it's a plain link. #}
   <a class="next-project" href="{{ next.url }}">
-    <span class="next-project-label">Next project</span>
-    <span class="next-project-title">{{ next.data.title }} <span aria-hidden="true">→</span></span>
+    <span class="wrap next-project-inner">
+      <span class="next-project-label">Next project</span>
+      <span class="next-project-main">
+        <span class="next-project-text">
+          <span class="next-project-title">{{ next.data.title }} <span class="arrow" aria-hidden="true">→</span></span>
+          {%- if next.data.summary %}<span class="next-project-summary">{{ next.data.summary | typeset }}</span>{% endif %}
+        </span>
+        {%- set nextPos = { hero_position: next.data.system_position or next.data.hero_position } | heroPosition %}
+        {%- if next.data.hero_graded or next.data.heroSrc %}
+        <span class="next-project-photo" data-vt="{{ next.url | vtName }}" aria-hidden="true"><img src="{% if next.data.hero_graded %}{{ next.url }}{{ next.data.hero_graded }}{% else %}{{ next.data.heroSrc }}{% endif %}" alt=""{% if nextPos %} style="{{ nextPos }}"{% endif %} loading="lazy" sizes="(min-width: 760px) 340px, 100vw"></span>
+        {%- endif %}
+      </span>
+    </span>
   </a>
   {%- endif %}
 </article>
+<script src="/lightbox.js" defer></script>
+{%- if content | hasMoment %}
+<script src="/moment-rods.js" defer></script>
+{%- endif %}
+<script>
+  // Opening the next project: its photo glides into that page's top photo (the name that links the two is set only at the
+  // click). Resting the mouse on it for a moment has Chrome build that page in the background (prerender), so the click
+  // opens it at once.
+  (function () {
+    var next = document.querySelector(".next-project"), face = next && next.querySelector(".next-project-photo[data-vt]");
+    if (!face) return;
+    var url = next.href, pre = 0, done = false;
+    function prerender() {
+      var c = navigator.connection;
+      if (done || !(HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) || (c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || "")))) return;
+      done = true;
+      var s = document.createElement("script");
+      s.type = "speculationrules";
+      s.textContent = JSON.stringify({ prerender: [{ source: "list", urls: [url] }] });
+      document.head.appendChild(s);
+    }
+    next.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") pre = setTimeout(prerender, 150); });
+    next.addEventListener("pointerleave", function () { clearTimeout(pre); });
+    next.addEventListener("pointerdown", function (e) { if (e.pointerType !== "touch") prerender(); });
+    next.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("startViewTransition" in document)) return;
+      face.style.viewTransitionName = face.getAttribute("data-vt");
+    });
+    addEventListener("pageshow", function (e) {
+      if (!e.persisted) return;
+      face.style.viewTransitionName = "";
+    });
+  })();
+</script>
+<script>
+  // A clip that loops silently like a GIF; its "Sound on" button lets you choose to hear it (browsers only allow
+  // sound after a click). Only one clip has sound at a time.
+  document.querySelectorAll(".sound-toggle").forEach(function (b) {
+    var v = b.closest("figure").querySelector("video");
+    function set(on) {
+      v.muted = !on;
+      b.textContent = on ? "Sound off" : "Sound on";
+      b.setAttribute("aria-pressed", String(on));
+    }
+    b.addEventListener("click", function () {
+      var on = v.muted;
+      document.querySelectorAll(".sound-toggle").forEach(function (o) { if (o !== b && o.getAttribute("aria-pressed") === "true") o.click(); });
+      set(on);
+      if (on) { v.currentTime = 0; v.play(); }
+    });
+  });
+</script>
+<script>
+  // A video with sound (e.g. Bloom Lamp's concept video) starts as its still picture with the site's small white play
+  // mark, the same as the home rows, instead of the browser's control bar, and its caption ends with a plain text button,
+  // "Play, with sound" (like "Sound on"), so it's clear it has sound and needs a click. The text button is the one the
+  // keyboard and screen readers use; the still itself is a mouse/touch target. Playing it shows the browser's controls.
+  // Without scripts the controls show as before.
+  document.querySelectorAll(".project-prose .media-item > video[controls]:not([loop])").forEach(function (v) {
+    var fig = v.parentNode, wrap = document.createElement("span"), mark = document.createElement("button"), text = document.createElement("button");
+    var cap = fig.querySelector("figcaption") || fig.appendChild(document.createElement("figcaption"));
+    wrap.className = "video-start";
+    fig.insertBefore(wrap, v);
+    wrap.appendChild(v);
+    v.controls = false;
+    mark.type = "button";
+    mark.className = "video-play";
+    mark.tabIndex = -1;
+    mark.setAttribute("aria-hidden", "true");
+    wrap.appendChild(mark);
+    text.type = "button";
+    text.className = "play-sound";
+    text.textContent = "Play, with sound";
+    var sep = cap.textContent.trim() ? cap.appendChild(document.createTextNode(" · ")) : null;
+    cap.appendChild(text);
+    function start() {
+      v.controls = true;
+      mark.remove();
+      text.remove();
+      if (sep) sep.remove();   // the " · " before it goes too
+      v.focus();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    mark.addEventListener("click", start);
+    text.addEventListener("click", start);
+  });
+</script>

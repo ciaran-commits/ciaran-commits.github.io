@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- set pageTitle = site.name if page.url == "/" else (title + " — " + site.name) %}
+  {%- set pageTitle = (site.name + " · Product designer") if page.url == "/" else (title + " · " + site.name) %}
   {%- set pageDescription = summary or description or site.description %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription }}">
@@ -12,51 +12,252 @@
   <meta property="og:description" content="{{ pageDescription }}">
   <meta property="og:url" content="{{ page.url | absoluteUrl }}">
   <meta property="og:type" content="website">
-  {% shareImage coverSrc or collections.projects[0].data.coverSrc %}
+  {%- if heroSrc or coverSrc %}
+  {% shareImage heroSrc, hero_alt or title, share_position or hero_position, coverSrc %}
+  {%- else %}
+  {#- Home, About and 404 share one card: content/share-home.jpg (1200x630), copied to /img/share-home.jpg. #}
+  <meta property="og:image" content="{{ '/img/share-home.jpg' | absoluteUrl }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hi, I’m Ciaran. A hands-on product designer making objects for people and their spaces. Five photo balls of his projects pile on and around the words, one still bouncing.">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- endif %}
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  {#- The typeface, Familjen Grotesk (Ciaran's pick, 28 Nov; SIL Open Font License, /fonts/OFL.txt), served from this site. One
+      variable file covers weights 400 to 700; the second file only loads if a page uses accented letters outside basic Latin. #}
+  <link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Familjen Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/familjen-grotesk-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Familjen Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/familjen-grotesk-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    /* While the font file is on its way (slow phone connections), the words show in a common system font scaled to
+       Familjen Grotesk's widths and heights, so lines wrap in the same places and nothing jumps when it arrives.
+       (Measured from the font files: average letter width 0.425 em against Arial's 0.447; ascent 1.025 em, descent 0.225 em.) */
+    @font-face { font-family: "Familjen Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Liberation Sans"), local("Roboto"); size-adjust: 95.06%; ascent-override: 107.82%; descent-override: 23.67%; line-gap-override: 0%; }
+  </style>
   <link rel="stylesheet" href="/style.css">
+  {#- TEMPORARY (remove before launch): ?rows=swipe loads its option styles from /try/ to compare.
+      The pick is remembered for this tab while you click around; ?rows=off goes back. #}
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search), d = document.documentElement;
+      ["rows"].forEach(function (k) {
+        var v = q.get(k);
+        try { if (v !== null) sessionStorage.setItem("try-" + k, v); v = sessionStorage.getItem("try-" + k); } catch (e) {}
+        if (v && v !== "off") { d.setAttribute("data-" + k, v); document.write('<link rel="stylesheet" href="/try/' + k + '.css">'); }
+      });
+    })();
+  </script>
+  {#- Lets the stylesheet know scripts are running, so things that animate in are only hidden when they will be shown again. #}
+  <script>
+    document.documentElement.classList.add("js");
+    // "mouse" on <html> switches on the hover effects. Some touch-screen laptops tell the browser they have no mouse or
+    // trackpad at all (hover: none) even when one is in use, so the class also goes on the first time a real mouse,
+    // trackpad or pen moves, and window.onMouse(fn) runs fn then (or straight away if it's already known). Touch never sets it.
+    (function () {
+      var d = document.documentElement, waiting = [];
+      function found() { if (d.classList.contains("mouse")) return; d.classList.add("mouse"); try { sessionStorage.setItem("mouse", "1"); } catch (e) {} waiting.splice(0).forEach(function (f) { f(); }); }
+      window.onMouse = function (fn) { if (d.classList.contains("mouse")) fn(); else waiting.push(fn); };
+      var known = false; try { known = sessionStorage.getItem("mouse") === "1"; } catch (e) {}
+      if (known || matchMedia("(hover: hover) and (pointer: fine)").matches) d.classList.add("mouse");
+      else addEventListener("pointermove", function m(e) { if (e.pointerType === "mouse" || e.pointerType === "pen") { removeEventListener("pointermove", m, true); found(); } }, true);
+    })();
+    // A page can be built in the background before it's shown (prerendered: pressing a ball on the home page starts its
+    // project). whenShown(fn) runs fn straight away on a normal visit, or once the page is really shown if it was
+    // prerendered, so clips, 3D and timers never start for a page nobody is looking at yet.
+    window.whenShown = function (fn) {
+      if (document.prerendering) document.addEventListener("prerenderingchange", function () { fn(); }, { once: true });
+      else fn();
+    };
+    // Arriving from a ball on the home page: the photo morphs from a circle into this page's top photo.
+    // The browser may skip a page transition (e.g. in a background tab); that's fine, not an error.
+    function quiet(e) {
+      var t = e.viewTransition, no = function () {};
+      if (t) ["ready", "finished", "updateCallbackDone"].forEach(function (k) { if (t[k]) t[k].catch(no); });
+    }
+    addEventListener("pageswap", quiet);
+    // If this page has already been drawn when the old page's snapshot arrives (the old page was slow to hand it
+    // over, e.g. in a background or throttled tab), Chrome skips the transition and rejects promises that are never
+    // given to any script ("Transition was aborted … Page already revealed"), so it reports them as uncaught.
+    // A skipped transition only means the page appears without the morph; silence just that report.
+    addEventListener("unhandledrejection", function (e) {
+      var r = e.reason;
+      if (r && (r.name === "InvalidStateError" || r.name === "AbortError") && /^Transition was /.test(r.message || "")) e.preventDefault();
+    });
+    // window.afterArrival: settles once this page has finished arriving (its page transition, if any, is over) and the
+    // browser has a quiet moment. The 3D scripts wait for it, so loading three.js never stutters the photo's glide.
+    (function () {
+      var arrived, idle = window.requestIdleCallback || function (f) { setTimeout(f, 1); };
+      window.afterArrival = new Promise(function (res) { arrived = function () { idle(function () { res(); }, { timeout: 500 }); }; });
+      if (!("onpagereveal" in window)) whenShown(arrived);
+      else addEventListener("pagereveal", function (e) {
+        var t = e.viewTransition;
+        if (t) t.finished.then(arrived, arrived); else arrived();
+      }, { once: true });
+      whenShown(function () { setTimeout(arrived, 2000); });   // never wait longer than this (counted from when the page is shown)
+    })();
+    addEventListener("pagereveal", function (e) {
+      try {
+        // Timing check (Chrome console on the project page): performance.getEntriesByType("navigation")[0].activationStart
+        // is above 0 when the page was prerendered; "page:reveal" is when it was first shown.
+        performance.mark("page:reveal");
+        quiet(e);
+        // The ball leaves a note: "ball <page> <time>". Only this page, within a few seconds, morphs; the note is always cleared.
+        // (pagereveal comes when the page is shown, so a prerendered page reads the note written at the click. The copy in
+        // localStorage is for a prerendered page whose session storage was copied before the click.)
+        var raw = sessionStorage.getItem("vtFrom");
+        sessionStorage.removeItem("vtFrom");
+        try { raw = raw || localStorage.getItem("vtFrom"); localStorage.removeItem("vtFrom"); } catch (y) {}
+        var note = (raw || "").split(" ");
+        if (note[0] !== "ball" || note[1] !== location.pathname || !(Date.now() - note[2] < 5000)) return;
+        if (!e.viewTransition) return;
+        document.documentElement.setAttribute("data-vt-from", "ball");
+        var done = function () { document.documentElement.removeAttribute("data-vt-from"); };
+        e.viewTransition.finished.then(done, done);   // also if the browser skips the transition
+      } catch (x) {}
+    });
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header wrap">
-    <a class="wordmark" href="/">{{ site.name }}</a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="/"{% if page.url == "/" or "/projects/" in (page.url or "") %} aria-current="page"{% endif %}>Work</a>
-      <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
-      {%- if site.resume %}
-      <a href="/{{ site.resume }}">Resume</a>
-      {%- endif %}
-    </nav>
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="wordmark" href="/">{{ site.name }}</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/"{% if page.url == "/" or "/projects/" in (page.url or "") %} aria-current="page"{% endif %}>Work</a>
+        <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+        {%- if site.resume %}
+        <a href="/{{ site.resume }}">Resume</a>
+        {%- endif %}
+      </nav>
+    </div>
   </header>
 
   <main id="main">
     {{ content | safe }}
   </main>
 
-  <footer class="site-footer wrap">
-    <p>© {{ "" | year }} {{ site.name }}</p>
-    <ul class="footer-links">
-      {%- if site.email %}<li><a href="mailto:{{ site.email }}">Email</a></li>{% endif %}
-      {%- if site.linkedin %}<li><a href="{{ site.linkedin }}">LinkedIn</a></li>{% endif %}
-      {%- if site.resume %}<li><a href="/{{ site.resume }}">Resume</a></li>{% endif %}
-    </ul>
+  <footer class="site-footer">
+    <div class="wrap site-footer-inner">
+      {%- if site.email %}<a class="footer-email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      {#- "Copy" puts the address on the clipboard (for computers with no mail app). Shown only when scripts can do it. #}
+      <button type="button" class="footer-copy" data-copy="{{ site.email }}" aria-label="Copy email address" hidden><span>Copy</span><span>Copied</span></button><span class="sr-only" role="status" aria-live="polite"></span>{% endif %}
+      <ul class="footer-links">
+        {%- if site.linkedin %}<li><a href="{{ site.linkedin }}">LinkedIn</a></li>{% endif %}
+        {%- if site.resume %}<li><a href="/{{ site.resume }}">Resume</a></li>{% endif %}
+        <li>© {{ "" | year }} {{ site.name }}</li>
+      </ul>
+    </div>
   </footer>
 
   <script>
+    // The footer's "Copy" button: copies the email address and says "Copied" for a moment.
+    (function () {
+      var b = document.querySelector(".footer-copy");
+      if (!b) return;
+      var status = b.nextElementSibling, t = 0, text = b.getAttribute("data-copy");
+      b.hidden = false;
+      function done() {
+        b.classList.add("is-copied"); status.textContent = "Email address copied";
+        clearTimeout(t);
+        t = setTimeout(function () { b.classList.remove("is-copied"); status.textContent = ""; }, 1500);
+      }
+      function fallback() {   // older browsers, or when the clipboard API is refused
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+        ta.remove(); b.focus();
+        if (ok) done();
+      }
+      b.addEventListener("click", function () {
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+        else fallback();
+      });
+    })();
+  </script>
+  <script>
     // Respect "reduce motion": stop looping videos and give them play controls instead.
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.querySelectorAll("video[autoplay]").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+    var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      document.querySelectorAll("video[autoplay]:not([data-decor]), video[data-autoplay]").forEach(function (v) { v.removeAttribute("autoplay"); v.removeAttribute("data-autoplay"); v.pause(); v.controls = true; });
     }
+
+    // The silent clips' still pictures (`data-poster`, set at build time) load about a screen and a half before the clip
+    // is seen, not all at once with the page. (A script that already gave a clip its own still keeps it.)
+    (function () {
+      var vs = document.querySelectorAll("video[data-poster]");
+      function set(v) { if (!v.getAttribute("poster")) v.setAttribute("poster", v.getAttribute("data-poster")); v.removeAttribute("data-poster"); }
+      if (!("IntersectionObserver" in window)) { vs.forEach(set); return; }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { set(e.target); io.unobserve(e.target); } });
+      }, { rootMargin: "150% 0px" });
+      vs.forEach(function (v) { io.observe(v); });
+    })();
+
+    // Silent looping clips (`data-autoplay`, set at build time) only download once they're about a screen away, then
+    // play like moving photos; they pause while off screen and carry on when they come back.
+    whenShown(function () {
+      var clips = document.querySelectorAll("video[data-autoplay]");
+      if (!clips.length) return;
+      clips.forEach(function (v) { v.controls = false; });   // built with play controls for visitors without scripts
+      function go(v) { if (!v.loop || !v.hasAttribute("data-autoplay")) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      if (!("IntersectionObserver" in window)) { clips.forEach(function (v) { v.preload = "auto"; go(v); }); return; }
+      var near = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.preload = "auto"; near.unobserve(e.target); } });
+      }, { rootMargin: "100% 0px" });
+      var seen = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) go(e.target); else if (e.target.loop && e.target.hasAttribute("data-autoplay")) e.target.pause(); });
+      });
+      clips.forEach(function (v) { near.observe(v); seen.observe(v); });
+    });
+
+    // Home rows and project sections arrive as they scroll into view: the line draws across, then the contents rise in.
+    (function () {
+      var rows = document.querySelectorAll(".row, .chapter");
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        rows.forEach(function (r) { r.classList.add("is-in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+        });
+      }, { rootMargin: "0px 0px -12% 0px" });
+      // Anything already on the first screen shows at once, with no fade: the first thing a visitor sees is never held back.
+      // Except the first project on the home page, which peeks in under the studio: its line draws in as the balls come to
+      // rest (playground.js says "studio:settled"), or after 6 s at the latest, or as soon as the page is scrolled.
+      var first = document.querySelector(".hb ~ .rows .row");
+      if (first && first.getBoundingClientRect().top >= innerHeight) first = null;   // not on the first screen: as usual
+      rows.forEach(function (r) {
+        if (r === first) return;
+        if (r.getBoundingClientRect().top < innerHeight) r.classList.add("is-in", "is-now");
+        else io.observe(r);
+      });
+      if (first) {
+        var showFirst = function () {
+          if (first.classList.contains("is-in")) return;
+          try { performance.mark("hero:row-draw"); } catch (e) {}
+          first.classList.add("is-in");
+        };
+        document.addEventListener("studio:settled", showFirst, { once: true });
+        addEventListener("scroll", showFirst, { once: true, passive: true });
+        setTimeout(showFirst, 6000);
+      }
+    })();
+  </script>
+  {%- if (content | hasViewer) or (content | hasBayonet) %}
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/three.module.min.js", "three/addons/": "/vendor/three/addons/" } }
   </script>
   {%- if content | hasViewer %}
-  <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
-  </script>
   <script type="module" src="/viewer.js"></script>
+  {%- endif %}
+  {%- if content | hasBayonet %}
+  <script type="module" src="/bayonet.js"></script>
+  {%- endif %}
   {%- endif %}
 </body>
 </html>

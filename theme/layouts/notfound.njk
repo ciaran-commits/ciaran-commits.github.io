@@ -1,0 +1,45 @@
+---
+layout: base.njk
+---
+{#- Page not found: the home studio in miniature, made a little goofy. One project ball (a different one each visit)
+    drops onto the words. The letters are physical: a hit makes a letter jolt, and a hard one knocks "not" askew.
+    Clicking empty space drops in another project, up to all five; after that a click makes them hop (lost.js).
+    playground.js runs the physics and balls3d.js draws the balls; without WebGL they're the flat photo balls, and with
+    reduced motion everything is already at rest. The words come from content/404.md. #}
+<section class="hb hb-404" aria-label="{{ title }}">
+  <div class="hb-floor" aria-hidden="true"></div>
+  <div class="hb-play" data-playground data-drop-key="lostDropped">
+    <ul class="hb-balls" aria-label="A project">
+      {%- for project in collections.projects %}
+      <li><a class="play-ball" href="{{ project.url }}" data-vt="{{ project.url | vtName }}" aria-label="{{ project.data.title }}" draggable="false">
+        <span class="play-face"><img src="{% if project.data.ball %}{{ project.url }}{{ project.data.ball }}{% else %}{{ project.data.heroSrc or project.data.coverSrc }}{% endif %}" alt="" sizes="240px" draggable="false"></span>
+      </a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <script>
+    // Shuffle the balls, so a different project comes first each visit; only that one drops in, the others wait their
+    // turn off-screen (out of the keyboard order until they're dropped in).
+    (function () {
+      var list = document.currentScript.previousElementSibling.querySelector(".hb-balls"), items = Array.prototype.slice.call(list.children);
+      for (var i = items.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = items[i]; items[i] = items[j]; items[j] = t; }
+      items.forEach(function (li, i) {
+        list.appendChild(li);
+        if (i) { var a = li.firstElementChild; a.setAttribute("data-parked", ""); a.setAttribute("tabindex", "-1"); li.setAttribute("aria-hidden", "true"); }
+      });
+    })();
+  </script>
+  <div class="wrap hb-words">
+    <h1 class="hb-name" aria-label="{{ title }}">{% for word in title.split(" ") %}{% if not loop.first %} {% endif %}<span class="lost-word" data-word="{{ word | lower }}" aria-hidden="true">{% for ch in word | list %}<span class="lost-ch">{{ ch }}</span>{% endfor %}</span>{% endfor %}</h1>
+    <div class="hb-line hb-404-text">{{ content | safe }}</div>
+    <p class="lost-hint" aria-hidden="true"><span class="lost-hint-mouse">Click</span><span class="lost-hint-touch">Tap</span> anywhere for another project</p>
+  </div>
+  <p class="hb-hint" aria-hidden="true"></p>
+</section>
+<script src="/playground.js" defer></script>
+<script src="/lost.js" defer></script>
+<script type="importmap">
+  { "imports": { "three": "/vendor/three/three.module.min.js", "three/addons/": "/vendor/three/addons/" } }
+</script>
+<link rel="modulepreload" href="/vendor/three/three.module.min.js">
+<script type="module" src="/balls3d.js"></script>

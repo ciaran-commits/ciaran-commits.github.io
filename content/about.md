@@ -1,16 +1,21 @@
 ---
 title: "About"
+description: "Ciaran Pratley is a product designer studying Experience Design at Northeastern University in Boston, most recently a print production co-op at Formlabs."
 # Optional: put a photo of yourself in this folder and write its file name here, e.g. photo: "me.jpg"
-photo: ""
+photo: "me.jpg"
 ---
 
-I'm a product and experience designer studying for a BFA in Experience Design, with a minor in Computer Science, at Northeastern University in Boston. I like work that moves between the screen and the hand: brand systems, interfaces, and physical objects I can prototype, print and test.
+I'm a product designer studying Experience Design, with a minor in Computer Science, at Northeastern University in Boston.
+
+Graduating May 2027. Looking for product design, hardware interaction and prototyping roles from July 2027, and open to moving.
+
+I love making, because it's where new ideas turn into solutions for real people. I'm interested in every part of a product, from how it's built to the brand and interface it presents. Shaping that experience excites me, because it's how we make people's lives better.
 
 ## Experience
 
 ### Formlabs · Print Production Co-op · 2026
 
-Designed and iterated a modular vacuum attachment and cleaning workflow for Fuse printers, then photographed, wrote and published the support article that shares it with customers. Printed more than 100 customer benchmark parts for the sales team.
+Designed and iterated a [modular vacuum attachment](/projects/vacuum-nozzle-system/) and cleaning workflow for Fuse printers, then photographed, wrote and published the [support article](https://formlabs.com/support/Cleaning-all-powder-out-of-a-Fuse-1/) that shares it with customers. Printed more than 100 customer benchmark parts for the sales team.
 
 ### CoachEx · Web Designer · 2025–present
 
@@ -32,7 +37,7 @@ BFA in Experience Design, minor in Computer Science. College of Arts, Media and 
 
 ## Skills
 
-Onshape, 3D printing, laser cutting, Figma, Photoshop, After Effects, Maya, HTML, CSS and Python. Strongest in visual systems, branding, layout, typography, UI design and prototyping.
+Onshape, Fusion 360, 3D printing, laser cutting, Arduino, Illustrator, Figma, Photoshop, After Effects, Maya, HTML, CSS and Python. Strongest in 3D modeling and physical prototyping, with a background in visual systems, branding and UI design.
 
 ## Contact
 

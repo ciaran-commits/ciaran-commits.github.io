@@ -1,24 +1,208 @@
 ---
 layout: base.njk
 ---
-<section class="intro wrap">
-  {{ content | safe }}
+<section class="hb" aria-label="Introduction">
+  {#- The studio: big type in the bottom-left corner, and one ball per project that drops into the same space.
+      The balls land on the words, can be thrown, and a click opens the project. #}
+  <div class="hb-floor" aria-hidden="true"></div>
+  <div class="hb-play" data-playground>
+    {#- One ball per project (real links, in project order); playground.js moves them and balls3d.js draws them in 3D. #}
+    {%- set sizes = [150, 122, 136, 112, 128, 104, 118, 96, 108, 90] %}
+    <ul class="hb-balls" aria-label="Projects">
+      {%- for project in collections.projects %}
+      <li><a class="play-ball" href="{{ project.url }}" data-vt="{{ project.url | vtName }}" style="--d: {{ sizes[loop.index0] or 90 }}px" aria-label="{{ project.data.title }}" draggable="false">
+        <span class="play-face"><img src="{% if project.data.ball %}{{ project.url }}{{ project.data.ball }}{% else %}{{ project.data.heroSrc or project.data.coverSrc }}{% endif %}" alt="" sizes="160px" loading="eager" fetchpriority="low" draggable="false"></span>
+      </a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <div class="wrap hb-words">
+    {%- if photo %}<img class="hb-photo" src="/{{ photo }}" alt="" sizes="96px" loading="eager">{% endif %}
+    <h1 class="hb-name">{{ hero_hello }}</h1>
+    <p class="hb-line">{% for part in hero_line.split(" | ") %}<span>{{ part }}</span>{% endfor %}</p>
+    {%- if hero_trust %}
+    {#- The quiet line under it: Formlabs and graduating (hero_trust in home.md). #}
+    <p class="hb-trust"><span class="hb-trust-in">{% for part in hero_trust.split(" · ") %}{% if not loop.first %}<span class="hb-sep" aria-hidden="true"> · </span>{% endif %}<span>{{ part }}</span>{% endfor %}</span></p>
+    {%- endif %}
+  </div>
+  {#- The arrival in order (style.css "hb-seq"): set here, before the first paint, so the lines under the name wait for the
+      first ball to land (playground.js). Released 2.5 s after the first paint whatever happens (counted from two animation
+      frames after the font is ready, when the name is rising). Without scripts nothing waits. #}
+  <script>(function (w) {
+    w.classList.add("hb-seq");
+    function go() { if (w.classList.contains("is-go")) return; try { performance.mark("hero:lines-rise"); } catch (e) {} w.classList.add("is-go"); }
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        try {   // the moment the name really started rising (its animation's own start time), for the timing marks
+          var a = w.querySelector(".hb-name").getAnimations()[0], d = a ? a.effect.getComputedTiming().delay || 0 : 0;
+          performance.mark("hero:name-rise", a && a.startTime !== null ? { startTime: a.startTime + d } : undefined);
+        } catch (e) {}
+        setTimeout(go, 2500);
+      }); });
+    });
+  })(document.currentScript.previousElementSibling);</script>
+  <p class="hb-hint" aria-hidden="true"></p>
 </section>
 
-<section class="work wrap" aria-label="Projects">
-  <ul class="project-grid">
-    {%- for project in collections.projects %}
-    <li class="project-card">
-      <a href="{{ project.url }}">
-        <div class="project-card-image">
-          {%- if project.data.coverSrc %}
-          <img src="{{ project.data.coverSrc }}" alt="" sizes="(min-width: 1000px) 420px, (min-width: 640px) 50vw, 100vw"{% if loop.first %} loading="eager" fetchpriority="high"{% endif %}>
-          {%- endif %}
-        </div>
-        <h2 class="project-card-title">{{ project.data.title }}</h2>
-        <p class="project-card-meta">{{ project.data | metaLine }}</p>
-      </a>
-    </li>
-    {%- endfor %}
-  </ul>
+{#- One row per project: the name and facts on the left, the summary large on the right,
+    then two photos side by side (the hero, which glides into the project page, and a second one). #}
+<section class="wrap rows" id="work" aria-label="Projects">
+  {%- for project in collections.projects %}
+  <article class="row" id="row-{{ project.url | slugify }}">
+    <div class="row-head">
+      <div>
+        <h2 class="row-title"><a href="{{ project.url }}">{{ project.data.title }}</a></h2>
+        {%- set meta = project.data | metaLine %}
+        {%- if meta %}
+        <p class="row-meta">{{ meta | typeset }}</p>
+        {%- endif %}
+      </div>
+      {%- if project.data.summary %}
+      <p class="row-summary">{{ project.data.summary | typeset }}</p>
+      {%- endif %}
+    </div>
+    <div class="row-photos">
+      {%- if project.data.home_models %}
+      {#- The real CAD parts on a turntable: they turn as the page scrolls, and can be dragged. #}
+      <figure class="row-photo row-model" data-models="{% for m in project.data.home_models %}{{ project.url }}{{ m }}{% if not loop.last %},{% endif %}{% endfor %}">
+        {%- if project.data.home_models_poster %}
+        <img class="row-model-poster" src="{{ project.url }}{{ project.data.home_models_poster }}" alt="" sizes="(min-width: 760px) 50vw, 100vw"{% if loop.first %} loading="eager" fetchpriority="high"{% endif %}>
+        {%- endif %}
+        <figcaption class="row-model-hint">3D model, drag to turn</figcaption>
+      </figure>
+      {%- endif %}
+      {%- if project.data.heroSrc %}
+      {#- The row's photo is the gently graded copy when there is one (`hero_graded`: the same picture the project page opens on,
+          so the glide into it doesn't change colour), cropped at `system_position` (or `hero_position`) in the 5:4 frame. #}
+      {%- set rowPos = { hero_position: project.data.system_position or project.data.hero_position } | heroPosition %}
+      <div class="row-photo" data-vt="{{ project.url | vtName }}" aria-hidden="true">
+        <img src="{% if project.data.hero_graded %}{{ project.url }}{{ project.data.hero_graded }}{% else %}{{ project.data.heroSrc }}{% endif %}" alt=""{% if rowPos %} style="{{ rowPos }}"{% endif %} sizes="(min-width: 760px) 50vw, 100vw"{% if loop.first %} loading="eager"{% endif %}>
+      </div>
+      {%- endif %}
+      {%- if project.data.secondSrc and not project.data.home_models %}
+      {#- `system_second_position` (or `second_position`) moves the crop; `second_loop` is a silent clip that plays over the photo on hover (row-loops below);
+          `second_caption` is a small label under it (e.g. "Render"); `second_loop_start` (seconds) is where the clip starts, at the
+          frame that matches the photo, so nothing jumps when it fades in. #}
+      {%- set secondPos = { hero_position: project.data.system_second_position or project.data.second_position } | heroPosition %}
+      {%- if project.data.second_caption %}<figure class="row-figure">{% endif %}
+      <div class="row-photo{% if project.data.second_loop %} has-loop{% endif %}">
+        <img src="{{ project.data.secondSrc }}" alt=""{% if secondPos %} style="{{ secondPos }}"{% endif %} sizes="(min-width: 760px) 50vw, 100vw">
+        {%- if project.data.second_loop %}
+        <video class="row-loop" data-src="{{ project.url }}{{ project.data.second_loop }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"{% if project.data.second_loop_start %} data-start="{{ project.data.second_loop_start }}"{% endif %}{% if secondPos %} style="{{ secondPos }}"{% endif %}></video>
+        {%- endif %}
+      </div>
+      {%- if project.data.second_caption %}<figcaption class="row-caption">{{ project.data.second_caption | typeset }}</figcaption></figure>{% endif %}
+      {%- endif %}
+    </div>
+  </article>
+  {%- endfor %}
 </section>
+
+{#- "Back to top" sits at the end of the list, right-aligned, where it never covers anything (wide screens only). #}
+<div class="wrap to-top-row"><a class="to-top" href="#top">Back to top ↑</a></div>
+<script>
+  // Home rows that have a clip (`second_loop` in project.md) play it silently over their photo: on hover with a mouse,
+  // or, on touch screens, while the photo is mostly on screen. The photo stays underneath until the clip is actually
+  // playing, so there's never a blank frame. Nothing is fetched until the row comes near, and with "reduce motion" on
+  // the clips never play. To switch this off, delete this script (the photos stay as they are).
+  (function () {
+    var vids = document.querySelectorAll("video.row-loop");
+    if (!vids.length) return;
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    var touchOnly = function () { return !document.documentElement.classList.contains("mouse"); };   // no mouse or trackpad seen yet (base.njk)
+    vids.forEach(function (v) {
+      var box = v.parentNode, row = box.closest(".row"), stopTimer = 0, retry = 0, wanted = false;
+      var start = parseFloat(v.getAttribute("data-start")) || 0;   // the clip's frame that matches the photo
+      function arm(full) {
+        if (!v.getAttribute("src")) { v.preload = "metadata"; v.src = v.getAttribute("data-src"); }
+        if (full) v.preload = "auto";
+      }
+      function cue() { if (v.readyState >= 1 && Math.abs(v.currentTime - start) > 0.08) { try { v.currentTime = start; } catch (e) {} } }
+      v.addEventListener("loadedmetadata", cue);
+      // Shown only once it is really playing at (or past) the matching frame. Checked on several events, so a seek
+      // that finishes late, or a play that starts late, still ends with the clip showing.
+      function show() {
+        if (!wanted) { v.pause(); return; }
+        if (!v.paused && !v.seeking && v.readyState >= 3 && v.currentTime >= start - 0.1) { box.classList.add("is-playing"); clearInterval(retry); }
+      }
+      ["playing", "seeked", "timeupdate", "canplay"].forEach(function (t) { v.addEventListener(t, show); });
+      function play() {
+        wanted = true;
+        if (reduce.matches) return;
+        clearTimeout(stopTimer);
+        arm(true); cue();
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+        // not playing a second later (still buffering, or the play was refused)? keep trying while the pointer is there
+        clearInterval(retry);
+        retry = setInterval(function () {
+          if (!wanted) return clearInterval(retry);
+          if (v.error) { v.load(); }
+          if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+          show();
+        }, 1000);
+      }
+      function stop() {
+        wanted = false;
+        clearInterval(retry);
+        box.classList.remove("is-playing");
+        clearTimeout(stopTimer);
+        stopTimer = setTimeout(function () { if (!wanted) { v.pause(); cue(); } }, 300);   // after the fade, back to the matching frame
+      }
+      // Load the clip when its row is about half a screen away, so a hover can start straight away.
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (e, o) { if (e[0].isIntersecting && !reduce.matches) { arm(true); o.disconnect(); } }, { rootMargin: "50% 0px" }).observe(box);
+      }
+      // A mouse (or pen) over the row plays it, whatever kind of screen it is.
+      row.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") play(); });
+      row.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") stop(); });
+      // Touch-only screens: play while the photo is mostly on screen. Everywhere: stop once it scrolls away.
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (e) {
+          if (!e[0].isIntersecting) { if (wanted) stop(); return; }
+          if (touchOnly()) { if (e[0].intersectionRatio >= 0.7) play(); else if (wanted) stop(); }
+        }, { threshold: [0, 0.7] }).observe(box);
+      }
+    });
+  })();
+</script>
+<script src="/playground.js" defer></script>
+<script>
+  // Opening a project from its row: the row's photo glides into the project page's top photo. The name that links
+  // the two is set only at that moment, so nothing else on the page competes with it.
+  (function () {
+    document.querySelectorAll(".row").forEach(function (row) {
+      row.addEventListener("click", function () {
+        var photo = row.querySelector(".row-photo[data-vt]");
+        if (photo && !matchMedia("(prefers-reduced-motion: reduce)").matches) photo.style.viewTransitionName = photo.getAttribute("data-vt");
+      }, true);
+    });
+    addEventListener("pageshow", function (e) {
+      if (e.persisted) document.querySelectorAll(".row-photo[data-vt]").forEach(function (p) { p.style.viewTransitionName = ""; });
+    });
+  })();
+</script>
+<script>
+  // TEMPORARY option ?rows=swipe (theme/try/rows.css): on phones the pictures sit above the row's link so they can be
+  // swiped sideways, so a tap on a picture opens the project here instead (a swipe never counts as a tap).
+  if (document.documentElement.getAttribute("data-rows") === "swipe") {
+    document.querySelectorAll(".row").forEach(function (row) {
+      var photos = row.querySelector(".row-photos"), link = row.querySelector(".row-title a");
+      if (photos && link) photos.addEventListener("click", function (e) { if (matchMedia("(max-width: 759px)").matches && e.target !== link) link.click(); });
+    });
+  }
+</script>
+<script>
+  // "Back to top" glides back up (straight there with "reduce motion").
+  document.querySelector(".to-top").addEventListener("click", function (ev) {
+    ev.preventDefault();
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+</script>
+<script type="importmap">
+  { "imports": { "three": "/vendor/three/three.module.min.js", "three/addons/": "/vendor/three/addons/" } }
+</script>
+<link rel="modulepreload" href="/vendor/three/three.module.min.js">
+<script type="module" src="/balls3d.js"></script>
+{%- if collections.projects | anyHomeModels %}
+<script type="module" src="/spin.js"></script>
+{%- endif %}

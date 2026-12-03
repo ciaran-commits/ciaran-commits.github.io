@@ -1,0 +1,21 @@
+/* DORMANT option (?rows=swipe; Ciaran, round 3: "I'll check on my phone after launch"). Not part of the default site.
+   How to adopt it without the try-loader: see the BACKLOG.md launch checklist. Phones only (below 760 px): each home row's two
+   pictures become a sideways swipe pair instead of being stacked; the second peeks in at the right (about 15%), and each
+   one snaps into place. The Nozzle's turntable shows its still in this mode, so dragging it never fights the swipe.
+   Tapping a picture opens the project, as before (home.njk). Desktop and tablets are unchanged. */
+@media (max-width: 759px) {
+  :root[data-rows="swipe"] .row-photos {
+    position: relative; z-index: 2;   /* above the row's link, so a sideways swipe moves the pictures */
+    display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 85%; gap: 12px;
+    margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scroll-padding-inline: var(--pad);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  :root[data-rows="swipe"] .row-photos::-webkit-scrollbar { display: none; }
+  :root[data-rows="swipe"] .row-photos > * { scroll-snap-align: start; min-width: 0; }
+  :root[data-rows="swipe"] .row-photos .row-photo { aspect-ratio: 4 / 3; }
+  /* the turntable: its still only, no dragging */
+  :root[data-rows="swipe"] .row-model { cursor: pointer; touch-action: auto; }
+  :root[data-rows="swipe"] .row-model canvas { display: none; }
+  :root[data-rows="swipe"] .row-model .row-model-poster { visibility: visible; }
+  :root[data-rows="swipe"] .row-model-hint { display: none; }
+}

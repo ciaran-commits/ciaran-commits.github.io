@@ -1,16 +1,25 @@
 ---
 layout: base.njk
 ---
-<article class="page wrap">
-  <header class="page-head">
-    <h1 class="page-title">{{ title }}</h1>
-  </header>
-  <div class="prose">
-    {%- if photo %}
-    <figure class="page-photo">
-      <img src="/{{ photo }}" alt="{{ site.name }}" sizes="(min-width: 800px) 360px, 100vw">
-    </figure>
-    {%- endif %}
-    {{ content | safe }}
+{#- The title, photo and everything before the first "## heading" sit on the studio band; the rest follows on white. #}
+{%- set parts = content | splitIntro %}
+<article class="page">
+  <div class="studio-band">
+    <header class="page-head wrap">
+      <h1 class="page-title">{{ title }}</h1>
+    </header>
+    <div class="prose wrap page-intro">
+      {%- if photo %}
+      <figure class="page-photo">
+        <img src="/{{ photo }}" alt="{{ site.name }}" sizes="(min-width: 800px) 360px, 100vw" loading="eager" fetchpriority="high">
+      </figure>
+      {%- endif %}
+      {{ parts[0] | safe }}
+    </div>
   </div>
+  {%- if parts[1] %}
+  <div class="prose wrap page-rest">
+    {{ parts[1] | safe }}
+  </div>
+  {%- endif %}
 </article>
