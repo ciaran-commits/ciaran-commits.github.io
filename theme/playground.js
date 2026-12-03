@@ -354,7 +354,18 @@
         for (var k = 0; k < walls.length; k++) hitWall(b, walls[k], last);
       }
     }
-    for (i = 0; i < balls.length; i++) afterStep(balls[i]);
+    for (i = 0; i < balls.length; i++) { escaped(balls[i]); afterStep(balls[i]); }
+  }
+
+  // A ball squeezed out of the studio (through the floor or a side, e.g. pressed by a finger into the pile)
+  // comes back: it reappears above the pile and falls in again.
+  function escaped(b) {
+    if (b.wait > 0 || b.held || b.parked) return;
+    var out = b.y > floorY + b.r * 0.5 || b.x < side - b.r || b.x > W - sideR + b.r || b.y < -3000 || b.x !== b.x || b.y !== b.y;
+    if (!out) return;
+    b.x = side + b.r + 2 + Math.random() * Math.max(0, W - side - sideR - 2 * b.r - 4);
+    b.y = -b.r - 12; b.vx = 0; b.vy = 0; b.d = b.dv = 0; b.wa = 0; b.upT = null;
+    b.restTime = 0; b.stuck = 0; b.landed = true;   // no landing name the second time
   }
 
   function afterStep(b) {
