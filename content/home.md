@@ -4,7 +4,7 @@ name: "Ciaran Pratley"
 email: "pratley.c@northeastern.edu"
 linkedin: "https://www.linkedin.com/in/ciaran-pratley"
 resume: "CiaranPratleyResume.pdf"   # the PDF file in this folder
-description: "Portfolio of Ciaran Pratley, a hands-on product designer in Boston making objects for people and their spaces."
+description: "Ciaran Pratley is a product designer in Boston who prototypes objects for people and their spaces. Projects from Formlabs and Northeastern."
 title: "Work"
 photo: "me-hero.jpg"                    # the small round photo above your name on the home page (in this folder)
 
