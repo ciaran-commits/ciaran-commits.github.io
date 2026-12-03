@@ -16,10 +16,10 @@
   {% shareImage heroSrc, hero_alt or title, share_position or hero_position, coverSrc %}
   {%- else %}
   {#- Home, About and 404 share one card: content/share-home.jpg (1200x630), copied to /img/share-home.jpg. #}
-  <meta property="og:image" content="{{ '/img/share-home.jpg' | absoluteUrl }}">
+  <meta property="og:image" content="{{ '/img/share-home.jpg' | absoluteUrl }}?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hi, I’m Ciaran. A hands-on product designer making objects for people and their spaces. Five photo balls of his projects pile on and around the words, one still bouncing.">
+  <meta property="og:image:alt" content="Hi, I’m Ciaran. A product designer who prototypes objects for people and their spaces. Five photo balls of his projects pile up on the right, one resting on his name.">
   <meta name="twitter:card" content="summary_large_image">
   {%- endif %}
   <link rel="icon" href="/favicon.ico" sizes="32x32">
