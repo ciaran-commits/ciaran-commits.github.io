@@ -18,11 +18,9 @@ brief:
   problem_label: "The question"
   problem: "How can we make mycelium more porous, so it filters more water?"
   did: "All the mold design and 3D modeling, from molds with channels to the BioNet tube. Anna did a lot of the material filling."
-  result: "Still growing. A paper on woodpile structures showed the mycelium could make the gaps itself, which led to a net of tubes."
+  result: "Six tubes grew in the new molds, but contamination meant we took them out early. A paper on woodpile structures led to the net of tubes."
 hero_alt: "Square 3D-printed molds packed with substrate on a lab bench"   # what the top photo shows, for screen readers and link previews
 ---
-
-<!-- Work in progress: add the grown tubes as they happen. -->
 
 ## Wetlands, more porous
 
@@ -97,8 +95,19 @@ Out of the molds, the tubes stack crosswise like a woodpile and grow together, a
 ![Right half](models/tube-right.glb)
 ![Rod](models/tube-rod.glb)
 
+## Out of the molds
+
+Six tubes came out, and they mostly held their shape. We had to take them out early, because mold from contamination was starting to grow through them, and some broke apart as we took them out. The room we grew them in wasn't a clean room, so we know why it happened, but there wasn't time to regrow them.
+
+![Gloved hands pulling the two halves of a black perforated mold apart](images/demold.jpg "Taking a mold apart")
+![A grown mycelium tube held in a gloved hand](images/grown-tube.jpg "A grown tube")
+![Looking down a grown tube, with the hole through the middle](images/grown-end.jpg "The hole down the middle")
+
+Since they're contaminated, we can't stack them to grow together, so we'll join them another way.
+
+![The end of a tube with green and blue mold growing on it](images/contamination.jpg "Contamination on one end")
+![Grown mycelium tubes laid out in a plastic tub](images/grown-batch.jpg "Out of the molds")
+
 ## What’s next
 
-I've made the tube molds. I'll add the tubes here once they're grown.
-
-![Several molds sitting while the mycelium grows inside](images/growing.jpg "The molds growing")
+Contamination is one of the things we'll focus on. Right now we're making a poster, and we may try the tubes in water.
