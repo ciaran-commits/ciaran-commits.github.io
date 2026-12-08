@@ -6,20 +6,19 @@ team: "Pair, with Anna"
 context: "Critical Design for Adaptive Futures class, mentored by Avantika and Manini at Biopods"
 tools: "Onshape, 3D printing, mycelium"
 summary: "In progress. More porous mycelium for wetlands, from molds with channels to a net of mycelium tubes."
-cover: "images/hero-moulds.jpg"             # thumbnail (used when sharing the link)
-hero: "images/hero-moulds.jpg"              # big photo at the top of this page and on the home page
+cover: "images/hero-tube.jpg"             # thumbnail (used when sharing the link)
+hero: "images/hero-tube.jpg"              # big photo at the top of this page and on the home page
 second: "images/cad-bionet-tube-studio.jpg" # the photo beside it on the home page (the CAD render on the turntable's light grey; original: cad-bionet-tube.jpg)
 order: 9                                    # position on the home page (1 = first)
 system_position: "50% 55%"                   # ?rows=system (5:4) crop of the hero
 system_second_position: "45% 50%"            # ?rows=system (5:4) crop of the CAD render
-hero_graded: "images/hero-moulds-graded.jpg" # ?rows=system only: a gently graded copy of the hero; the original is unchanged
 ball: "images/ball.jpg"                     # the square photo in this project's ball on the home page
 brief:
   problem_label: "The question"
   problem: "How can we make mycelium more porous, so it filters more water?"
   did: "All the mold design and 3D modeling, from molds with channels to the BioNet tube. Anna did a lot of the material filling."
   result: "Six tubes grew in the new molds, but contamination meant we took them out early. A paper on woodpile structures led to the net of tubes."
-hero_alt: "Square 3D-printed molds packed with substrate on a lab bench"   # what the top photo shows, for screen readers and link previews
+hero_alt: "A grown mycelium tube with air-hole marks on its surface, and a cut slice above it showing the hole down the middle"   # what the top photo shows, for screen readers and link previews
 ---
 
 ## Wetlands, more porous
@@ -82,7 +81,9 @@ A round mold based on a discus buoy, with spokes that leave channels from the ed
 
 From our experiments with the holes and the floating form, our teacher suggested pushing closer to 50% porosity so the difference would be more significant, but our mentors pointed out that mycelium doesn't flow like a liquid, so some forms just won't fill. The molds also had to be easy to reuse, since communities need to be able to make these themselves.
 
-Then I found a paper (Soh and Le Ferrand, 2023) where they stacked partly grown mycelium logs like a woodpile. The mycelium grew them together, connecting pieces that weren't touching at first. So the mycelium itself could make the porosity for us, with gaps between the pieces.
+Then I found a paper ([Soh and Le Ferrand, 2023](https://doi.org/10.1016/j.matdes.2022.111530)) where they stacked partly grown mycelium logs like a woodpile. The mycelium grew them together, connecting pieces that weren't touching at first. So the mycelium itself could make the porosity for us, with gaps between the pieces.
+
+![Diagram of mycelium logs stacked crosswise like a woodpile, growing into one stiff block over 28 days](images/woodpile-soh-le-ferrand-2023.jpg "The woodpile, from Soh and Le Ferrand (2023), CC BY-NC-ND 4.0")
 
 ## Like a pool noodle
 
@@ -94,6 +95,18 @@ Out of the molds, the tubes stack crosswise like a woodpile and grow together, a
 ![Left half](models/tube-left.glb)
 ![Right half](models/tube-right.glb)
 ![Rod](models/tube-rod.glb)
+
+## The goal
+
+On our poster, the net floats in the Charles River, tied between Biopods' pods.
+
+![Render of a net of mycelium logs and Biopods with wetland plants floating on the Charles River, with Boston behind](images/goal-river-render.jpg "Render of the goal, not built, made with help from Claude")
+
+### One junction
+
+Wetland plants sit in the pod, the pod floats on the water, and the logs on rope fill the gaps between pods.
+
+![Exploded view of wetland plants above a hexagonal Biopod, with mycelium logs on rope below it](images/goal-system-diagram.jpg "Exploded view, made with help from Claude. Biopods by Avantika Velho and Manini Banerjee")
 
 ## Out of the molds
 
