@@ -1,6 +1,6 @@
 # Ciaran Pratley: Portfolio
 
-**Live site:** https://ciaran-commits.github.io
+**Live site:** https://ciaranpratley.com (the old address, https://ciaran-commits.github.io, forwards to it)
 
 Everything you'll ever edit is in the **`content`** folder. When you send changes to GitHub, the site rebuilds itself and goes live in about two minutes. The `theme` folder holds the design and layout; you don't need to touch it.
 

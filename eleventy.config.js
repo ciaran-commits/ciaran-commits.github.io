@@ -10,7 +10,7 @@ import Image, { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import { stripJs, stripCss, stripHtmlCode } from "./strip-code-comments.js";
 
 const INPUT = "content";
-const SITE_URL = "https://ciaran-commits.github.io";
+const SITE_URL = "https://ciaranpratley.com";
 
 const IMAGE_EXT = /\.(jpe?g|png|gif|webp|avif)$/i;
 const VIDEO_EXT = /\.(mp4|webm|mov)$/i;

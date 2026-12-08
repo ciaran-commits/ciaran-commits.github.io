@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ciaran-commits.github.io/sitemap.xml
+Sitemap: https://ciaranpratley.com/sitemap.xml
