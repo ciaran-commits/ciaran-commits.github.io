@@ -100,13 +100,13 @@ Out of the molds, the tubes stack crosswise like a woodpile and grow together, a
 
 On our poster, the net floats in the Charles River, tied between Biopods' pods.
 
-![Render of a net of mycelium logs and Biopods with wetland plants floating on the Charles River, with Boston behind](images/goal-river-render.jpg "Render of the goal, not built yet")
+![Render of a net of mycelium logs and Biopods with wetland plants floating on the Charles River, with Boston behind](images/goal-river-render.jpg "Render of the goal, not built, made with help from Claude")
 
 ### One junction
 
 Wetland plants sit in the pod, the pod floats on the water, and the logs on rope fill the gaps between pods.
 
-![Exploded view of wetland plants above a hexagonal Biopod, with mycelium logs on rope below it](images/goal-system-diagram.jpg "Exploded view. Biopods by Avantika Velho and Manini Banerjee")
+![Exploded view of wetland plants above a hexagonal Biopod, with mycelium logs on rope below it](images/goal-system-diagram.jpg "Exploded view, made with help from Claude. Biopods by Avantika Velho and Manini Banerjee")
 
 ## Out of the molds
 
