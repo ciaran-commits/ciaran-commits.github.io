@@ -6,8 +6,8 @@ team: "Pair, with Anna"
 context: "Critical Design for Adaptive Futures class, mentored by Avantika and Manini at Biopods"
 tools: "Onshape, 3D printing, mycelium"
 summary: "In progress. More porous mycelium for wetlands, from molds with channels to a net of mycelium tubes."
-cover: "images/hero-tube.jpg"             # thumbnail (used when sharing the link)
-hero: "images/hero-tube.jpg"              # big photo at the top of this page and on the home page
+cover: "images/hero-tubes-together.jpg"             # thumbnail (used when sharing the link)
+hero: "images/hero-tubes-together.jpg"              # big photo at the top of this page and on the home page
 second: "images/cad-bionet-tube-studio.jpg" # the photo beside it on the home page (the CAD render on the turntable's light grey; original: cad-bionet-tube.jpg)
 order: 9                                    # position on the home page (1 = first)
 system_position: "50% 55%"                   # ?rows=system (5:4) crop of the hero
@@ -18,7 +18,7 @@ brief:
   problem: "How can we make mycelium more porous, so it filters more water?"
   did: "All the mold design and 3D modeling, from molds with channels to the BioNet tube. Anna did a lot of the material filling."
   result: "Six tubes grew in the new molds, but contamination meant we took them out early. A paper on woodpile structures led to the net of tubes."
-hero_alt: "A grown mycelium tube with air-hole marks on its surface, and a cut slice above it showing the hole down the middle"   # what the top photo shows, for screen readers and link previews
+hero_alt: "Six grown mycelium tubes in a tub, two standing on end to show the hole down the middle"
 ---
 
 ## Wetlands, more porous
