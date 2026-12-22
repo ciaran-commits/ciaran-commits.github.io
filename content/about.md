@@ -41,4 +41,4 @@ Onshape, Fusion 360, 3D printing, laser cutting, Arduino, Illustrator, Figma, Ph
 
 ## Contact
 
-[Email](mailto:pratley.c@northeastern.edu) · [LinkedIn](https://www.linkedin.com/in/ciaran-pratley) · [Resume (PDF)](/CiaranPratleyResume.pdf)
+[Email](mailto:ciaranpratley@gmail.com) · [LinkedIn](https://www.linkedin.com/in/ciaran-pratley) · [Resume (PDF)](/CiaranPratleyResume.pdf)

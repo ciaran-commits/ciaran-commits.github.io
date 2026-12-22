@@ -1,7 +1,7 @@
 ---
 # Your details. These appear in the header and footer of every page.
 name: "Ciaran Pratley"
-email: "pratley.c@northeastern.edu"
+email: "ciaranpratley@gmail.com"
 linkedin: "https://www.linkedin.com/in/ciaran-pratley"
 resume: "CiaranPratleyResume.pdf"   # the PDF file in this folder
 description: "Ciaran Pratley is a product designer in Boston who prototypes objects for people and their spaces. Projects from Formlabs and Northeastern."

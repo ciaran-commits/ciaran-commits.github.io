@@ -5,20 +5,20 @@ timeline: "8 weeks, Fall 2026"
 team: "Pair, with Anna"
 context: "Critical Design for Adaptive Futures class, mentored by Avantika and Manini at Biopods"
 tools: "Onshape, 3D printing, mycelium"
-summary: "In progress. More porous mycelium for wetlands, from molds with channels to a net of mycelium tubes."
-cover: "images/hero-tubes-together.jpg"             # thumbnail (used when sharing the link)
-hero: "images/hero-tubes-together.jpg"              # big photo at the top of this page and on the home page
+summary: "A net of mycelium tubes on a rope, made to float in wetlands and help clean the water."
+cover: "images/hero-tubes-on-rope.jpg"             # thumbnail (used when sharing the link)
+hero: "images/hero-tubes-on-rope.jpg"              # big photo at the top of this page and on the home page
 second: "images/cad-bionet-tube-studio.jpg" # the photo beside it on the home page (the CAD render on the turntable's light grey; original: cad-bionet-tube.jpg)
 order: 9                                    # position on the home page (1 = first)
-system_position: "50% 55%"                   # ?rows=system (5:4) crop of the hero
+system_position: "50% 45%"                   # ?rows=system (5:4) crop of the hero
 system_second_position: "45% 50%"            # ?rows=system (5:4) crop of the CAD render
 ball: "images/ball.jpg"                     # the square photo in this project's ball on the home page
 brief:
   problem_label: "The question"
   problem: "How can we make mycelium more porous, so it filters more water?"
-  did: "All the mold design and 3D modeling, from molds with channels to the BioNet tube. Anna did a lot of the material filling."
-  result: "Six tubes grew in the new molds, but contamination meant we took them out early. A paper on woodpile structures led to the net of tubes."
-hero_alt: "Six grown mycelium tubes in a tub, two standing on end to show the hole down the middle"
+  did: "I designed and 3D modeled all the molds. Anna did a lot of the material filling."
+  result: "We grew six tubes, stacked them and joined them with a rope. They got contaminated, so we had to take them out early, but they mostly held their shape."
+hero_alt: "Three grown mycelium tubes stacked like a woodpile, with a rope coming out of the hole in the top one"
 ---
 
 ## Wetlands, more porous
@@ -79,9 +79,9 @@ A round mold based on a discus buoy, with spokes that leave channels from the ed
 
 ## The woodpile
 
-From our experiments with the holes and the floating form, our teacher suggested pushing closer to 50% porosity so the difference would be more significant, but our mentors pointed out that mycelium doesn't flow like a liquid, so some forms just won't fill. The molds also had to be easy to reuse, since communities need to be able to make these themselves.
+Our teacher suggested pushing closer to 50% porosity. But mycelium doesn't flow like a liquid, so our mentors pointed out that some forms just won't fill. The molds also had to be easy to reuse, so communities could make these themselves.
 
-Then I found a paper ([Soh and Le Ferrand, 2023](https://doi.org/10.1016/j.matdes.2022.111530)) where they stacked partly grown mycelium logs like a woodpile. The mycelium grew them together, connecting pieces that weren't touching at first. So the mycelium itself could make the porosity for us, with gaps between the pieces.
+Then I found a paper ([Soh and Le Ferrand, 2023](https://doi.org/10.1016/j.matdes.2022.111530)) where they stacked mycelium logs like a woodpile, and the logs grew together. So we didn't need a complicated mold. The gaps between the logs could be the porosity.
 
 ![Diagram of mycelium logs stacked crosswise like a woodpile, growing into one stiff block over 28 days](images/woodpile-soh-le-ferrand-2023.jpg "The woodpile, from Soh and Le Ferrand (2023), CC BY-NC-ND 4.0")
 
@@ -116,11 +116,26 @@ Six tubes came out, and they mostly held their shape. We had to take them out ea
 ![A grown mycelium tube held in a gloved hand](images/grown-tube.jpg "A grown tube")
 ![Looking down a grown tube, with the hole through the middle](images/grown-end.jpg "The hole down the middle")
 
-Since they're contaminated, we can't stack them to grow together, so we'll join them another way.
+Since they were contaminated, we couldn't stack them to grow together.
 
 ![The end of a tube with green and blue mold growing on it](images/contamination.jpg "Contamination on one end")
 ![Grown mycelium tubes laid out in a plastic tub](images/grown-batch.jpg "Out of the molds")
 
-## What’s next
+### Joined with rope
 
-Contamination is one of the things we'll focus on. Right now we're making a poster, and we may try the tubes in water.
+So we stacked them like the woodpile and ran a rope through the top tubes instead.
+
+![Two stacks of three mycelium tubes on a windowsill, joined by a rope through the top tubes](images/tubes-on-rope.jpg "Two stacks, one rope")
+![Close-up of one stack of three mycelium tubes, with the rope coming out of the top one](images/tubes-on-rope-close.jpg "One stack up close")
+
+### The rod molds
+
+The blocks from the rod molds came out too, and the rods left their channels in the sides.
+
+![Four square molds full of grown mycelium, three of them with rods pushed through the walls](images/rod-blocks-in-molds.jpg "Grown, with the rods still in")
+![Four grown mycelium blocks out of their molds, with holes in their sides](images/rod-blocks-out.jpg "Out of the molds")
+![Close-up of a grown mycelium block with rows of holes in one side](images/rod-block-channels.jpg "Channels left by the rods")
+
+## What I'd do next
+
+The first thing I'd fix is the contamination, by growing them in a cleaner room. Then I'd let the tubes grow together and try them in water.
