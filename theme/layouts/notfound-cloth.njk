@@ -26,6 +26,7 @@ layout: base.njk
   <script>(function () { var a = [].slice.call(document.querySelectorAll(".lost .names a")), k = Math.floor(Math.random() * a.length); a.forEach(function (x, i) { if (i !== k) x.remove(); }); })();</script>
   <a class="more" href="/#work">View projects ↓</a>
 </section>
+<script type="module" async>import { weave } from "/cloth/weave.js?v={{ "" | clothVersion }}"; const S = matchMedia("(max-width:700px), (max-aspect-ratio:1/1)").matches ? 1024 : 2048, base = "#ddd8ca"; window.__weave = weave(S, S / 8, base);</script>{# the cloth's threads, worked out on other processor cores while the rest loads #}
 {% include "cloth/early.njk" %}
 <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.min.js", "three/addons/": "/vendor/three/addons/" } }</script>
 <link rel="modulepreload" href="/vendor/three/three.module.min.js">

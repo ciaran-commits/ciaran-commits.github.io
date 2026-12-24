@@ -11,6 +11,7 @@ layout: base.njk
   <nav class="names" aria-label="Projects">{% for project in collections.projects | byClothOrder %}{% if project.data.cloth_ball %}<a href="{{ project.url }}" data-ball="{{ project.url }}{{ project.data.cloth_ball }}">{{ project.data.short_title or project.data.title }}</a>{% endif %}{% endfor %}</nav>
   <a class="more" href="#work">View projects ↓</a>
 </section>
+<script type="module" async>import { weave } from "/cloth/weave.js?v={{ "" | clothVersion }}"; const S = matchMedia("(max-width:700px), (max-aspect-ratio:1/1)").matches ? 1024 : 2048, base = "#ddd8ca"; window.__weave = weave(S, S / 8, base);</script>{# the cloth's threads, worked out on other processor cores while the rest loads #}
 {% include "cloth/early.njk" %}
 {%- for project in collections.projects %}{% if project.data.cloth_ball %}
 <link rel="preload" as="image" href="{{ project.url }}{{ project.data.cloth_ball }}" crossorigin>{% endif %}{% endfor %}
