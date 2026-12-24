@@ -81,8 +81,27 @@ async function start(box) {
   const idle = () => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 400 }) : setTimeout(r, 16)));
   const geos = await Promise.all(srcs.map((src) => loadGeometry(THREE, loader, src)));
   const parts = [];
-  for (const geo of geos) {
+  // the slow math runs in a worker, beside the page. If that can't start, it runs here, as it used to
+  const made = await new Promise((done) => {
+    let w; const out = [], stop = (r) => { clearTimeout(late); w?.terminate(); done(r); }, late = setTimeout(() => stop(null), 20000);
+    try { w = new Worker(new URL("./shape-work.js", import.meta.url), { type: "module" }); } catch { return stop(null); }
+    w.onerror = () => stop(null);
+    w.onmessage = ({ data }) => { out[data.id] = data.out; if (out.filter(Boolean).length === geos.length) stop(out); };
+    geos.forEach((g, id) => w.postMessage({ id, pos: g.attributes.position.array, index: g.index?.array ?? [] }));
+  });
+  const attr = (a) => new THREE.BufferAttribute(a, 3);
+  for (const [i, geo] of geos.entries()) {
     await idle();
+    if (made) {
+      const [pos, nor, line, n1, n2] = made[i], g = new THREE.BufferGeometry(), l = new THREE.BufferGeometry();
+      g.setAttribute("position", attr(pos)); g.setAttribute("normal", attr(nor)); g.computeBoundingBox();
+      l.setAttribute("position", attr(line)); l.setAttribute("n1", attr(n1)); l.setAttribute("n2", attr(n2));
+      const m = new THREE.Mesh(g, nylon);
+      m.castShadow = true;
+      m.add(new THREE.LineSegments(l, lineMaterial));
+      parts.push(m);
+      continue;
+    }
     const g = toCreasedNormals(geo, Math.PI / 3);
     g.computeBoundingBox();
     const b = g.boundingBox;
@@ -142,13 +161,16 @@ async function start(box) {
     return d;
   }
 
+  let fitW = 0, fitH = 0;
   function fit() {
     const { clientWidth: w, clientHeight: h } = box;
+    if (w === fitW && h === fitH) return;
+    fitW = w; fitH = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     let a = -1, b = 1;
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 24; i++) {
       const m1 = a + (b - a) / 3, m2 = b - (b - a) / 3;
       if (need(m1, t, camera.aspect) < need(m2, t, camera.aspect)) b = m2; else a = m1;
     }

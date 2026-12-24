@@ -49,7 +49,7 @@ layout: base.njk
   </div>
 
   {%- set next = collections.projects | nextProject(page.url) %}
-  {%- if next %}
+  {%- if next and not next.data.cloth_ball %}
   {#- The page ends on the studio band, as it began: the next project's name and summary, and its photo right beside them
       (the same 5:4 graded crop as its home row). A click glides the photo into that project's top photo, the same file.
       Without scripts it's a plain link. #}
@@ -144,13 +144,13 @@ layout: base.njk
     text.type = "button";
     text.className = "play-sound";
     text.textContent = "Play, with sound";
-    var sep = cap.textContent.trim() ? cap.appendChild(document.createTextNode(" · ")) : null;
+    var sep = cap.textContent.trim() ? cap.appendChild(document.createTextNode(". ")) : null;
     cap.appendChild(text);
     function start() {
       v.controls = true;
       mark.remove();
       text.remove();
-      if (sep) sep.remove();   // the " · " before it goes too
+      if (sep) sep.remove();   // the ". " before it goes too
       v.focus();
       var p = v.play();
       if (p && p.catch) p.catch(function () {});

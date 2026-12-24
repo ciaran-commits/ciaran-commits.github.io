@@ -1,0 +1,56 @@
+/* Mock only: the cloth ending of a project page. This page is the hero's own page with different words, shown in a frame at the end of the project page mock. Loaded after cloth.css.
+   Round 4 (Ciaran, 22 Dec): "it should just have the one ball and it should be smaller... the email doesn't blend in enough... there should be an all projects button". */
+html,body{height:100%;margin:0;overflow:hidden;background:#cfc4ae}
+/* the site keeps room for a scrollbar on every page; this frame never scrolls, so that room showed as a bare strip down the right */
+html{scrollbar-gutter:auto}
+.full.lab.hero{height:100vh;height:100svh}
+.full.hero h1 .lbl{display:block;font-size:1.0625rem;font-weight:500;line-height:1.3;margin:0 0 .7rem}
+/* the words let clicks through to the ball behind them; the links in them still take clicks */
+.full.hero :is(h1,.words,.contact) a{pointer-events:auto;color:inherit;text-decoration-line:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.22em}
+.full.hero h1 a{text-decoration-thickness:3px;text-underline-offset:.1em}
+.full.hero h1:has(a:hover) a,.full.hero .contact a:hover{text-decoration-color:currentColor}
+/* All projects: a plain underlined link under the name, always underlined so it reads as something to click */
+.full.hero .words p{font-size:1.0625rem;font-weight:500;line-height:1.3;white-space:nowrap}
+.full.hero .words a{text-decoration-color:currentColor}
+.full.hero .words a:hover{text-decoration-thickness:2px}
+/* the one ball's name is already the big name on the left, so the row of names is kept for the script (it makes the ball from it) but not shown */
+.full.hero .names{visibility:hidden;height:0;overflow:hidden}
+/* contact, along the bottom. Round 6 (Ciaran: the email is "still not quite prominent enough"): three treatments to compare, ?email=a|b|c on the page.
+   a (default): the email a clear step up in size at the bottom left, LinkedIn, Resume and the copyright line small at the bottom right
+   b: the same with the email bigger again, close to how the black footer had it
+   c: as it was in round 5, everything small in one line */
+.full.hero .contact{position:absolute;z-index:3;left:var(--edge,24px);right:var(--edge,24px);bottom:18px;margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 28px;font-size:.9375rem;line-height:1.5;color:var(--ink,#111);pointer-events:none}
+.full.hero .contact .rest{display:flex;flex-wrap:wrap;gap:2px 28px}
+.full.hero .contact .mail{font-weight:500;line-height:1.2;text-decoration-color:currentColor}
+.full.hero .contact .mail:hover{text-decoration-thickness:2px}
+.em-a .full.hero .contact .mail{font-size:clamp(1.25rem,.95rem + .7vw,1.625rem)}
+.em-b .full.hero .contact .mail{font-size:clamp(1.5rem,.9rem + 1.9vw,2.5rem);text-decoration-thickness:2px}
+.em-c .full.hero .contact{justify-content:flex-start}
+.em-c .full.hero .contact .rest{flex:1}
+.em-c .full.hero .contact .rest span{margin-left:auto}
+@media(max-width:700px),(max-aspect-ratio:1/1){
+.full.hero h1{font-size:clamp(2rem,9.6vw,3rem)}
+.full.hero h1 .lbl{margin:0 auto .5rem}
+.full.hero .contact{left:16px;right:16px;bottom:14px;flex-direction:column;align-items:center;gap:0;font-size:.875rem}
+.full.hero .contact .rest{justify-content:center;gap:0 20px}
+.full.hero .contact .rest span{flex-basis:100%;text-align:center;margin-left:0}
+/* room for a thumb: each link is 43 px tall or more */
+.full.hero .contact a{padding:11px 0}
+.em-a .full.hero .contact .mail{font-size:1.125rem}
+.em-b .full.hero .contact .mail{font-size:clamp(1.25rem,6vw,1.5rem)}
+.full.hero .words a{display:inline-block;padding:11px 0}
+.full.t-4b.hero .words{bottom:140px}
+}
+/* the hero's "View projects" link has no place here; it stays in the page for the script but never shows */
+.full.hero .more{display:none}
+/* If the 3D never starts (old phone, graphics switched off) the script has not placed the words. Then the ending is one plain column on the cloth's flat color: name, All projects, and the contact line where it always is. */
+.full.hero.slow:not(.live){display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;box-sizing:border-box;padding:0 var(--edge,24px) 70px}
+.full.hero.slow:not(.live) :is(canvas,.name,.tag,.names){display:none}
+.full.hero.slow:not(.live) :is(h1,.words){position:static;transform:none;width:auto;margin:0;opacity:1}
+.full.hero.slow:not(.live) .words .wrap{padding:0;margin:0;max-width:none}
+@media(max-width:700px),(max-aspect-ratio:1/1){
+.full.hero.slow:not(.live){align-items:center;text-align:center;gap:6px;padding:0 16px 130px}
+}
+
+/* v428: the small clock belongs to the first screen. Here it sat on top of the email */
+.full.hero .clock { display: none; }

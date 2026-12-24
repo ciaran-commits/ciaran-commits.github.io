@@ -13,6 +13,9 @@ order: 9                                    # position on the home page (1 = fir
 system_position: "50% 45%"                   # ?rows=system (5:4) crop of the hero
 system_second_position: "45% 50%"            # ?rows=system (5:4) crop of the CAD render
 ball: "images/ball.jpg"                     # the square photo in this project's ball on the home page
+cloth_ball: "images/cloth-ball.webp"
+cloth_order: 6
+cloth_weave: "dfeae3-6fae9f-6"
 brief:
   problem_label: "The question"
   problem: "How can we make mycelium more porous, so it filters more water?"
@@ -23,7 +26,7 @@ hero_alt: "Three grown mycelium tubes stacked like a woodpile, with a rope comin
 
 ## Wetlands, more porous
 
-Our mentors, Avantika and Manini at [Biopods](https://biopods.co), grow mycelium forms that hold native wetland plants, to bring wetlands back and help clean the water.
+Our mentors, Avantika and Manini at [Biopods](https://www.biopodco.org), grow mycelium forms that hold native wetland plants, to bring wetlands back and help clean the water.
 
 ![Square 3D-printed molds being filled with substrate on a lab bench](images/lab-team.jpg "Packing the molds in the lab")
 ![A hand pressing substrate into a round 3D-printed mold](images/lab-packing.jpg "Packing a round mold")

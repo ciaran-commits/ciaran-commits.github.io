@@ -1,20 +1,20 @@
 /* Portfolio theme: "Studio".
    White pages with near-black ink and one grey for quieter text. The top of the home page is a light grey "studio"
-   where the project balls play. One typeface (Familjen Grotesk, Ciaran's pick 28 Nov) throughout. */
+   where the project balls play. One typeface (Instrument Sans) throughout. */
 
 :root {
   --paper: #ffffff;        /* page background */
   --ink: #111111;          /* main text, and the dark panels */
-  --grey: #6b6b6b;         /* captions, labels, quieter words (5.3:1 on white) */
+  --grey: #5c5c5c;         /* captions, labels, quieter words (5.3:1 on white) */
   --line: #e6e6e6;         /* the thin line above each project row */
   --surface: #f2f2f2;      /* behind photos and videos while they load */
   --studio: #e7ebeb;       /* the "studio" band behind the home hero, the header and every page top: a light slate (Ciaran's pick, 29 Nov; was #efefed) */
 
-  --sans: "Familjen Grotesk", "Familjen Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Instrument Sans", "Instrument Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Type scale: one size per job, used everywhere. Weights are 400 (reading), 500 (navigation and the small grey labels
      above a value) and 600 (titles). */
-  --text: 1.125rem;        /* reading text (18 px; Familjen is narrower, so a touch bigger) */
+  --text: 1.125rem;        /* reading text (18 px) */
   --text-s: 0.9375rem;     /* facts, labels and small links (15 px) */
   --text-xs: 0.875rem;     /* captions and hints (14 px) */
   --h3: var(--text);       /* step headings inside a section: the reading size in 600, not a near-equal 19 px */
@@ -1001,3 +1001,57 @@ main:has(> .hb-404) { background: var(--studio); }   /* grey all the way down to
   :root.mouse .project .media-item picture img { transition: transform var(--dur-m) var(--ease-out); }
   :root.mouse .project .media-item picture:hover img { transform: scale(1.02); }
 }
+
+/* a photo that is still on its way: the same line of stitches as on the first screen */
+.row-photo { position: relative; }
+.js .row-photo.wait::after { content: ""; position: absolute; left: 50%; top: 50%; width: 121px; height: 4px; margin: -2px 0 0 -60px; background: repeating-linear-gradient(90deg, #a34a33 0 17px, transparent 17px 26px); animation: row-sew 2.4s .4s infinite both; }
+@keyframes row-sew { 0% { clip-path: inset(0 100% 0 0); } 45%, 55% { clip-path: inset(0); } 100% { clip-path: inset(0 0 0 100%); } }
+@media (prefers-reduced-motion: reduce) { .js .row-photo.wait::after { animation: none; } }
+
+/* a finger gets 46 px on the name and the menu, on every page (home has this in cloth.css) */
+@media (pointer: coarse) { .site-nav a, .site-header .wordmark, .footer-email { position: relative; } .site-nav a::after, .site-header .wordmark::after, .footer-email::after { content: ""; position: absolute; left: -10px; right: -10px; top: 50%; height: 46px; transform: translateY(-50%); } }
+
+/* beside a tall photo the longest title (Modular Vacuum Nozzle System) needs a slightly smaller size to sit on two lines. The facts under it then fit on a 1440 by 900 screen */
+@media (min-width: 1000px) { .project-top.is-tall .project-title { font-size: min(var(--title), 5.3vw, 76px); } }
+
+/* phones: the part names under a 3D model wrap onto a second line. They ran off the right edge with nothing to show it, and the Living Hinge page hid its Final clip there */
+@media (max-width: 699px) { .viewer-parts { flex-wrap: wrap; gap: 0 16px; overflow-x: visible; } }
+@media (max-width: 699px) { .bayonet .bay-parts.is-placed button { font-size: min(0.875rem, 3.75vw); } } /* names under the bayonet parts stay inside the screen with enlarged text */
+@media (min-width: 375px) and (max-width: 699px) { .project-title { font-size: min(var(--title), 12vw); } } /* with enlarged phone text a long title stays inside the screen */
+
+/* 1. The ending of a project page (22 Dec, third try). Ciaran on the still strip: "it needs to move, the ball needs to move in this bottom section... it doesn't blend well", and the black footer under it "is a clashing end segment". So the page now ends the way the home page starts: on the live cloth, with the other projects as balls and the contact links as plain text on the cloth. No strip and no black block. To blend, the cloth is fixed under the page and the white page lifts off it as you reach the end, so the edge between white and cloth is the bottom edge of the page itself. ?reveal=no puts the cloth after the page in the ordinary way. */
+/* round 4: shorter ("it should be smaller"). 500 px is the least height at which the name and All projects stack as one block on the left */
+:root{--endh:min(100svh,max(484px,56svh))} /* round 5: "smaller, but just a little bit" (was 62svh, at least 500 px). 481 px is the least for the stacked name */
+/* a phone stacks the name, the ball, All projects and three lines of contact, so it needs a little more height */
+@media(max-width:700px){:root{--endh:min(100svh,max(540px,66svh))}}
+.end-cloth{position:fixed;left:0;right:0;bottom:0;height:var(--endh);background:#cfc4ae;z-index:0}
+.end-cloth iframe{display:block;width:100%;height:100%;border:0}
+body:has(.end-cloth) main{position:relative;z-index:1;background:var(--paper);margin-bottom:var(--endh)}
+.no-reveal .end-cloth{position:relative}
+.no-reveal body:has(.end-cloth) main{margin-bottom:0}
+
+/* 2. About, laid out on two edges. Ciaran: "the text is too close to the picture... it's a little bit weird how it's organized". Before: the photo took 3 of 12 columns and 43 px text started 24 px from it. Now the photo is a third of the page on the left, one column stays empty, and every line of text on the page (bio, then Experience, Education, Skills, Contact) starts on the same edge at column 6, with the section names under the photo's edge. The opening line is a size smaller so it reads as a sentence, and its capitals line up with the top of the photo. */
+@media(min-width:900px){
+.page-intro .page-photo{grid-column:1 / span 4}
+.page-intro:has(.page-photo) > p{grid-column:6 / -1}
+.page-intro:has(.page-photo) > p:first-of-type{font-size:clamp(1.5rem,.8rem + 1.6vw,2.25rem);line-height:1.25;margin-top:-.16em;margin-bottom:.9em}
+.page .page-rest > *{grid-column:6 / -1}
+.page .page-rest > h2{grid-column:1 / span 4}
+}
+/* Ciaran, 22 Dec: "move everything up a little bit". The space above the title was up to 136 px and is now up to 64 px, and the title sits closer to the photo. */
+.page-head{padding-block:clamp(28px,4.4vw,64px) clamp(18px,2.4vw,32px)}
+/* on a phone the photo was the full width of the screen and the text sat tight under it */
+@media(max-width:899px){
+.page-photo{max-width:min(240px,62vw);margin-bottom:28px}
+}
+
+/* the new typeface is wider: on the smallest phones the longest title line (Nozzle System) still fits */
+@media (max-width: 374px) { .project-title { font-size: min(2.5rem, 12.2vw); } .site-nav { gap: 14px; } }
+@media (max-width: 356px) { :is(.wordmark, .site-nav a) { font-size: .875rem; } .site-nav { gap: 10px; } }
+/* the frayed edge hangs about 35 px into the white, so the first project starts that much lower */
+.hero ~ .rows { padding-top: 32px; }
+.hero ~ .rows .row:first-child::before { display: none; }
+
+/* the first screen is the work already, so its menu does not underline Work */
+:root:has(.hero.full) .site-nav a[aria-current] { text-decoration-color: transparent; }
+:root.mouse:has(.hero.full) .site-nav a[aria-current]:hover, :root:has(.hero.full) .site-nav a[aria-current]:focus-visible { text-decoration-color: currentColor; }

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 // Site configuration. You shouldn't need to edit this file:
 // all of the words and photos live in the `content` folder.
 
@@ -187,6 +188,7 @@ export default function (eleventyConfig) {
       if (data.draft) return false;
       if (isProject(data)) return `/${rel}/`;
       if (data.page.fileSlug === "home" && rel === "") return "/";
+      if (data.endFor) return `/end/${data.endFor.url.split("/").filter(Boolean).pop()}/index.html`;   // the cloth ending shown at the foot of a project page
       if (data.address) return data.address; // a page can set its own address, e.g. `address: /404.html`
       return undefined;
     },
@@ -194,7 +196,7 @@ export default function (eleventyConfig) {
       if (data.standalone) return false; // `standalone: true` pages (e.g. the sitemap) are built without the site layout
       if (isProject(data)) return "project.njk";
       if (data.page.fileSlug === "home" && pageDir(data.page.inputPath) === "") return "home.njk";
-      if (data.page.fileSlug === "404" && pageDir(data.page.inputPath) === "") return "notfound.njk"; // one project ball resting on the words
+      if (data.page.fileSlug === "404" && pageDir(data.page.inputPath) === "") return "notfound-cloth.njk"; // the cloth, already torn, with one project ball on it
       return "page.njk";
     },
     // `cover` is the home page thumbnail; `hero` (optional) is the big photo at the top of the project page.
@@ -309,6 +311,8 @@ export default function (eleventyConfig) {
   // A unique name per project photo, so the browser can glide a card's photo into that project's cover.
   eleventyConfig.addFilter("vtName", (url = "") => "cover-" + (String(url).split("/").filter(Boolean).pop() || "home"));
   eleventyConfig.addFilter("metaLine", (data) => [data.client, data.year].filter(Boolean).join(" · "));
+  eleventyConfig.addFilter("clothVersion", () => { const dir = new URL("./theme/cloth/", import.meta.url); const hash = createHash("sha1"); for (const f of fs.readdirSync(dir).sort()) hash.update(fs.readFileSync(new URL(f, dir))); return hash.digest("hex").slice(0, 8); });   // changes whenever a cloth file changes, so nobody gets an old script with a new page
+  eleventyConfig.addFilter("byClothOrder", (projects) => [...projects].sort((a, b) => (a.data.cloth_order ?? 99) - (b.data.cloth_order ?? 99)));   // the order of the names and balls on the cloth
   eleventyConfig.addFilter("nextProject", (projects, url) => {
     if (!projects || projects.length < 2) return null;
     const i = projects.findIndex((p) => p.url === url);
@@ -373,21 +377,23 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy(`${INPUT}/**/*.{pdf,mp4,webm,mov,glb}`);
   eleventyConfig.addPassthroughCopy(`${INPUT}/**/*-poster.jpg`);   // a clip's still picture
   eleventyConfig.addPassthroughCopy({ [`${INPUT}/share-home.jpg`]: "img/share-home.jpg" });   // link-preview card for Home, About and 404
+  eleventyConfig.addPassthroughCopy({ "theme/cloth/*.{js,css}": "cloth" });
+  eleventyConfig.addPassthroughCopy(`${INPUT}/**/cloth-ball.webp`);
   eleventyConfig.addPassthroughCopy({ "theme/clay.js": "clay.js" });   // the clay look and outlines shared by the 3D scripts
   eleventyConfig.addPassthroughCopy({ "theme/try": "try" });   // TEMPORARY font/colour options (remove before launch)
-  eleventyConfig.addPassthroughCopy({ "theme/style.css": "style.css", "theme/favicon.svg": "favicon.svg", "theme/favicon.ico": "favicon.ico", "theme/apple-touch-icon.png": "apple-touch-icon.png", "theme/robots.txt": "robots.txt", "theme/viewer.js": "viewer.js", "theme/lightbox.js": "lightbox.js", "theme/spin.js": "spin.js", "theme/playground.js": "playground.js", "theme/balls3d.js": "balls3d.js", "theme/bayonet.js": "bayonet.js", "theme/lost.js": "lost.js", "theme/moment-rods.js": "moment-rods.js" });
-  // three.js (the 3D) and the Familjen Grotesk font are served from the site itself, not from other websites.
+  eleventyConfig.addPassthroughCopy({ "theme/style.css": "style.css", "theme/favicon.svg": "favicon.svg", "theme/favicon.ico": "favicon.ico", "theme/apple-touch-icon.png": "apple-touch-icon.png", "theme/robots.txt": "robots.txt", "theme/viewer.js": "viewer.js", "theme/lightbox.js": "lightbox.js", "theme/spin.js": "spin.js", "theme/shape-work.js": "shape-work.js", "theme/playground.js": "playground.js", "theme/balls3d.js": "balls3d.js", "theme/bayonet.js": "bayonet.js", "theme/lost.js": "lost.js", "theme/moment-rods.js": "moment-rods.js" });
+  // three.js (the 3D) and the Instrument Sans font are served from the site itself, not from other websites.
   // They come from node_modules (installed by `npm ci`, versions fixed in package.json); only the files used are copied.
   // These copies are left exactly as published (the comment stripping below doesn't touch them).
   const THREE_DIR = "node_modules/three";
-  const FONT_DIR = "node_modules/@fontsource-variable/familjen-grotesk";
+  const FONT_DIR = "node_modules/@fontsource-variable/instrument-sans";
   const threeAddons = ["loaders/GLTFLoader.js", "controls/OrbitControls.js", "utils/BufferGeometryUtils.js", "libs/meshopt_decoder.module.js"];
   eleventyConfig.addPassthroughCopy({
     [`${THREE_DIR}/build/three.module.min.js`]: "vendor/three/three.module.min.js",
     [`${THREE_DIR}/LICENSE`]: "vendor/three/LICENSE.txt",
     ...Object.fromEntries(threeAddons.map((f) => [`${THREE_DIR}/examples/jsm/${f}`, `vendor/three/addons/${f}`])),
-    [`${FONT_DIR}/files/familjen-grotesk-latin-wght-normal.woff2`]: "fonts/familjen-grotesk-latin.woff2",
-    [`${FONT_DIR}/files/familjen-grotesk-latin-ext-wght-normal.woff2`]: "fonts/familjen-grotesk-latin-ext.woff2",
+    [`${FONT_DIR}/files/instrument-sans-latin-wght-normal.woff2`]: "fonts/instrument-sans-latin.woff2",
+    [`${FONT_DIR}/files/instrument-sans-latin-ext-wght-normal.woff2`]: "fonts/instrument-sans-latin-ext.woff2",
     [`${FONT_DIR}/LICENSE`]: "fonts/OFL.txt",
   });
   eleventyConfig.addWatchTarget("theme/");
@@ -489,7 +495,7 @@ export default function (eleventyConfig) {
     }
   });
   eleventyConfig.on("eleventy.after", () => {
-    for (const file of ["style.css", "viewer.js", "lightbox.js", "spin.js", "playground.js", "balls3d.js", "bayonet.js", "clay.js", "lost.js", "moment-rods.js"]) {
+    for (const file of ["cloth/cloth.css", "style.css", "viewer.js", "lightbox.js", "spin.js", "shape-work.js", "playground.js", "balls3d.js", "bayonet.js", "clay.js", "lost.js", "moment-rods.js"]) {
       const out = path.join(eleventyConfig.directories.output, file);
       if (!fs.existsSync(out)) continue;
       const text = fs.readFileSync(out, "utf8");

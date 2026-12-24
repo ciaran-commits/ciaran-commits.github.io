@@ -19,6 +19,9 @@ system_position: "60% 50%"                   # ?rows=system (5:4) crop of the he
 system_second_position: "50% 40%"            # ?rows=system (5:4) crop of the render and its clip
 hero_graded: "images/hero-open-graded.jpg"   # ?rows=system only: a gently graded copy of the hero; the original is unchanged
 ball: "images/ball.jpg"                     # the square photo in this project's ball on the home page
+cloth_ball: "images/cloth-ball.webp"
+cloth_order: 2
+cloth_weave: "dce6d9-8bab8f-7"
 # The project in ten seconds, shown beside the photo. Written from Ciaran's voice memo.
 brief:
   problem_label: "The idea"

@@ -14,6 +14,10 @@ order: 1                                    # position on the home page (1 = fir
 system_position: "50% 60%"                   # ?rows=system (5:4) crop of the hero: all four nozzles, base top to shelf
 hero_graded: "images/final-system-lineup-graded.jpg"# ?rows=system only: a gently graded copy of the hero; the original is unchanged
 ball: "images/ball.jpg"                     # the square photo in this project\'s ball on the home page
+cloth_ball: "images/cloth-ball.webp"
+cloth_order: 1
+cloth_weave: "f3e4c8-e3c48e-4"
+short_title: "Vacuum Nozzle"
 # Extras for this project:
 client: "Formlabs"                          # optional: delete this line if there isn't one
 home_models:                                # optional: 3D parts that turn as you scroll, beside the photo on the home page (used instead of `second`)

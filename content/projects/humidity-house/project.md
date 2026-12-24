@@ -15,6 +15,9 @@ system_position: "50% 38%"                   # ?rows=system (5:4) crop of the co
 system_second_position: "50% 40%"            # ?rows=system (5:4) crop of the second photo
 hero_graded: "images/house-front-graded.jpg" # ?rows=system only: a gently graded copy of the cover; the original is unchanged
 ball: "images/ball.jpg"                     # the square photo in this project's ball on the home page
+cloth_ball: "images/cloth-ball.webp"
+cloth_order: 4
+cloth_weave: "e3eaee-87a2b8-5"
 # The project in ten seconds, shown beside the photo. Written from Ciaran's voice memo.
 brief:
   problem: "We learn what room temperature is as kids, but not room humidity, even though it's really important."

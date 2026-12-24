@@ -24,8 +24,10 @@ content/
 |---|---|
 | Change words on a project | Open `content/projects/<name>/project.md` and edit the text under the `---` lines. |
 | Hide a project | Add the line `draft: true` at the top section. Delete the line to show it again. |
-| Change the order | Change `order:` in each `project.md` (1 = first). The home page balls follow the same order. |
+| Change the order | Change `order:` in each `project.md` (1 = first). On the cloth, the names and balls follow `cloth_order:`. |
 | Change the home headline | `hero_hello` and `hero_line` in `content/home.md`. A vertical bar in the line marks where it breaks on wide screens. |
+| Change the Formlabs line on the cloth | `hero_proof` in `content/home.md`. A vertical bar starts a new line. |
+| Change how the cloth looks | `cloth:` in `content/home.md`. It is one long line of settings, so ask Claude. |
 | Edit About | `content/about.md`. Your photo is the `photo:` line. |
 | New resume | Replace `CiaranPratleyResume.pdf` with your new file, same name. |
 
@@ -35,6 +37,7 @@ content/
 2. **Put your photos in its `images` folder** (see "Photos" below).
 3. **Edit `project.md`**, then delete the `draft: true` line when it is ready.
 4. **Add `images/ball.jpg`**: a square photo for the project's ball on the home page, plus the line `ball: "images/ball.jpg"`.
+   For the cloth on the home page, also add `images/cloth-ball.webp` (square, 768 px, the object on one flat color) and these lines: `cloth_ball: "images/cloth-ball.webp"`, `cloth_order: 7` (its place among the names), `cloth_weave: "e3eaee-87a2b8-5"` (the cloth it sits on at the end of the page before it, in the colors of its ball: ground color, stripe color, pattern; 0 plain, 2 thin window check, 4 stripes, 5 gingham, 6 wide stripes, 7 plaid). If the title is long, add `short_title:` for the name on the cloth. A project without `cloth_ball` is left off the cloth and still shows in the list below. The cloth has been tested with six balls, so check it by eye with more.
 
 ## The top section of project.md
 

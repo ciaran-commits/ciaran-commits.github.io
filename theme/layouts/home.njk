@@ -1,48 +1,19 @@
 ---
 layout: base.njk
 ---
-<section class="hb" aria-label="Introduction">
-  {#- The studio: big type in the bottom-left corner, and one ball per project that drops into the same space.
-      The balls land on the words, can be thrown, and a click opens the project. #}
-  <div class="hb-floor" aria-hidden="true"></div>
-  <div class="hb-play" data-playground>
-    {#- One ball per project (real links, in project order); playground.js moves them and balls3d.js draws them in 3D. #}
-    {%- set sizes = [150, 122, 136, 112, 128, 104, 118, 96, 108, 90] %}
-    <ul class="hb-balls" aria-label="Projects">
-      {%- for project in collections.projects %}
-      <li><a class="play-ball" href="{{ project.url }}" data-vt="{{ project.url | vtName }}" style="--d: {{ sizes[loop.index0] or 90 }}px" aria-label="{{ project.data.title }}" draggable="false">
-        <span class="play-face"><img src="{% if project.data.ball %}{{ project.url }}{{ project.data.ball }}{% else %}{{ project.data.heroSrc or project.data.coverSrc }}{% endif %}" alt="" sizes="160px" loading="eager" fetchpriority="low" draggable="false"></span>
-      </a></li>
-      {%- endfor %}
-    </ul>
-  </div>
-  <div class="wrap hb-words">
-    {%- if photo %}<img class="hb-photo" src="/{{ photo }}" alt="" sizes="96px" loading="eager">{% endif %}
-    <h1 class="hb-name">{{ hero_hello }}</h1>
-    <p class="hb-line">{% for part in hero_line.split(" | ") %}<span>{{ part }}</span>{% endfor %}</p>
-    {%- if hero_trust %}
-    {#- The quiet line under it: Formlabs and graduating (hero_trust in home.md). #}
-    <p class="hb-trust"><span class="hb-trust-in">{% for part in hero_trust.split(" · ") %}{% if not loop.first %}<span class="hb-sep" aria-hidden="true"> · </span>{% endif %}<span>{{ part }}</span>{% endfor %}</span></p>
-    {%- endif %}
-  </div>
-  {#- The arrival in order (style.css "hb-seq"): set here, before the first paint, so the lines under the name wait for the
-      first ball to land (playground.js). Released 2.5 s after the first paint whatever happens (counted from two animation
-      frames after the font is ready, when the name is rising). Without scripts nothing waits. #}
-  <script>(function (w) {
-    w.classList.add("hb-seq");
-    function go() { if (w.classList.contains("is-go")) return; try { performance.mark("hero:lines-rise"); } catch (e) {} w.classList.add("is-go"); }
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
-      requestAnimationFrame(function () { requestAnimationFrame(function () {
-        try {   // the moment the name really started rising (its animation's own start time), for the timing marks
-          var a = w.querySelector(".hb-name").getAnimations()[0], d = a ? a.effect.getComputedTiming().delay || 0 : 0;
-          performance.mark("hero:name-rise", a && a.startTime !== null ? { startTime: a.startTime + d } : undefined);
-        } catch (e) {}
-        setTimeout(go, 2500);
-      }); });
-    });
-  })(document.currentScript.previousElementSibling);</script>
-  <p class="hb-hint" aria-hidden="true"></p>
+<link rel="stylesheet" href="/cloth/cloth.css?v={{ "" | clothVersion }}">
+<section class="hero plate lab t-4b full" data-back="oat" data-picks="{{ cloth }}" aria-label="Introduction">
+  {#- The name, the line and the project links are real text and links. cloth.js draws the cloth and the balls behind them, and reads the list of projects from the links. #}
+  <h1 aria-label="{{ hero_hello }}">{% if photo %}<img class="face" src="/{{ photo }}" alt="" sizes="96px" loading="eager" draggable="false">{% endif %}{% set hw = hero_hello.split(" ") %}<span class="hi" aria-hidden="true">{{ hw.slice(0, -1).join(" ") }}</span> <span class="nm" aria-hidden="true">{{ hw.slice(-1)[0] }}</span></h1>
+  <canvas aria-hidden="true"></canvas>
+  <div class="words"><div class="wrap"><p>{{ hero_line | replace(" | ", " ") }}</p><p class="t">{% for part in hero_proof.split(" | ") %}{% if loop.first %}{{ part }}{% else %}<span class="gr">{{ part }}</span>{% endif %}{% endfor %}</p></div></div>
+  <div class="name"><a href="#work" tabindex="-1" aria-hidden="true"></a><span class="tilt"></span><strong aria-hidden="true"></strong></div><div class="tag"></div>
+  <nav class="names" aria-label="Projects">{% for project in collections.projects | byClothOrder %}{% if project.data.cloth_ball %}<a href="{{ project.url }}" data-ball="{{ project.url }}{{ project.data.cloth_ball }}">{{ project.data.short_title or project.data.title }}</a>{% endif %}{% endfor %}</nav>
+  <a class="more" href="#work">View projects ↓</a>
 </section>
+{% include "cloth/early.njk" %}
+{%- for project in collections.projects %}{% if project.data.cloth_ball %}
+<link rel="preload" as="image" href="{{ project.url }}{{ project.data.cloth_ball }}" crossorigin>{% endif %}{% endfor %}
 
 {#- One row per project: the name and facts on the left, the summary large on the right,
     then two photos side by side (the hero, which glides into the project page, and a second one). #}
@@ -165,7 +136,6 @@ layout: base.njk
     });
   })();
 </script>
-<script src="/playground.js" defer></script>
 <script>
   // Opening a project from its row: the row's photo glides into the project page's top photo. The name that links
   // the two is set only at that moment, so nothing else on the page competes with it.
@@ -202,7 +172,17 @@ layout: base.njk
   { "imports": { "three": "/vendor/three/three.module.min.js", "three/addons/": "/vendor/three/addons/" } }
 </script>
 <link rel="modulepreload" href="/vendor/three/three.module.min.js">
-<script type="module" src="/balls3d.js"></script>
+<script type="module" src="/cloth/cloth.js?v={{ "" | clothVersion }}"></script>
 {%- if collections.projects | anyHomeModels %}
 <script type="module" src="/spin.js"></script>
 {%- endif %}
+
+<script>
+(function () {
+  var im = [].slice.call(document.querySelectorAll(".row-photo img")), hero = document.querySelector(".hero"), c = navigator.connection, t0 = Date.now();
+  im.forEach(function (i) { if (i.complete && i.naturalWidth) return; var b = i.closest(".row-photo"), ok = function () { b.classList.remove("wait"); }; b.classList.add("wait"); i.addEventListener("load", ok); i.addEventListener("error", ok); });
+  if (c && c.saveData) return;
+  var next = function () { var i = im.filter(function (i) { return i.loading === "lazy" && !i.complete; })[0]; if (!i) return; var go = function () { setTimeout(next, 60); }; i.addEventListener("load", go, { once: true }); i.addEventListener("error", go, { once: true }); i.fetchPriority = "low"; i.loading = "eager"; };
+  var w = setInterval(function () { if (!hero || hero.matches(".ready,.no3d") || Date.now() - t0 > 6000) { clearInterval(w); setTimeout(next, 1200); } }, 250);
+})();
+</script>

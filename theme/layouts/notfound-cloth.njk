@@ -1,0 +1,31 @@
+---
+layout: base.njk
+---
+<link rel="stylesheet" href="/cloth/cloth.css?v={{ "" | clothVersion }}">
+<style>
+.lost.hero .words a { pointer-events: auto; color: inherit; white-space: nowrap; text-underline-offset: .22em; }
+.lost.hero .more { display: none; }
+.lost.hero .words p + p { margin-top: 16px; }
+/* the project's name shows only while you point at its ball or tab to it: at rest it read as if that project were the missing page */
+.lost.hero.js:not(.no3d) .names { pointer-events: none; }
+.lost.hero.js:not(.no3d) .names a { opacity: 0; transition: opacity .18s ease; }
+.lost.hero.js:not(.no3d) .names a:is(.on, .going, :focus-visible) { opacity: 1; }
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+  .lost.t-4b.hero h1 { font-size: min(11vw, 4rem); text-align: center; }
+  .lost.hero .names { display: block; text-align: center; }
+  .lost.hero .names a { display: inline-block; }
+}
+</style>
+<section class="hero plate lab t-4b full lost" data-back="oat" data-picks="light=warm&type=b&hl=dim&credit=dark&pnames=grid&dent=more&tone=neutral&arrive=side&finger=grab&font=instrument&weave=real&shade=oat&nm=small&surf=glazelite&mutual=soft&pull=1&wear=1&pic=open&go=pick&phone=top&egg=last,tag&label=linen&tag=1&look=clock&nite=sky&lite=1&say=lost&sizes=equal&ball=1.15&rip=mid&ruin=1&hold=web" aria-label="{{ title }}">
+  {% set tw = title.split(" ") %}<h1 aria-label="{{ title }}"><span class="hi" aria-hidden="true">{{ tw.slice(0, -1).join(" ") }}</span> <span class="nm" aria-hidden="true">{{ tw.slice(-1)[0] }}</span></h1>
+  <canvas aria-hidden="true"></canvas>
+  <div class="words"><div class="wrap">{{ content | safe }}</div></div>
+  <div class="name"><a href="#main" tabindex="-1" aria-hidden="true"></a><span class="tilt"></span><strong aria-hidden="true"></strong></div><div class="tag"></div>
+  <nav class="names" aria-label="A project">{% for project in collections.projects | byClothOrder %}{% if project.data.cloth_ball %}<a href="{{ project.url }}" data-ball="{{ project.url }}{{ project.data.cloth_ball }}">{{ project.data.short_title or project.data.title }}</a>{% endif %}{% endfor %}</nav>
+  {#- keep one project, a different one each visit #}
+  <script>(function () { var a = [].slice.call(document.querySelectorAll(".lost .names a")), k = Math.floor(Math.random() * a.length); a.forEach(function (x, i) { if (i !== k) x.remove(); }); })();</script>
+  <a class="more" href="/#work">View projects ↓</a>
+</section>
+{% include "cloth/early.njk" %}
+<script type="importmap">{ "imports": { "three": "/vendor/three/three.module.min.js", "three/addons/": "/vendor/three/addons/" } }</script>
+<script type="module" src="/cloth/cloth.js?v={{ "" | clothVersion }}"></script>

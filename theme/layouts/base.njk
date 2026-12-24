@@ -16,26 +16,16 @@
   {% shareImage heroSrc, hero_alt or title, share_position or hero_position, coverSrc %}
   {%- else %}
   {#- Home, About and 404 share one card: content/share-home.jpg (1200x630), copied to /img/share-home.jpg. #}
-  <meta property="og:image" content="{{ '/img/share-home.jpg' | absoluteUrl }}?v=3">
+  <meta property="og:image" content="{{ '/img/share-home.jpg' | absoluteUrl }}?v=4">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hi, I’m Ciaran. A product designer who prototypes objects for people and their spaces. Five photo balls of his projects pile up on the right, one resting on his name.">
+  <meta property="og:image:alt" content="Hi, I’m Ciaran. A product designer who prototypes objects for people and their spaces. Six photo balls of his projects rest in a dip in sunlit linen.">
   <meta name="twitter:card" content="summary_large_image">
   {%- endif %}
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  {#- The typeface, Familjen Grotesk (Ciaran's pick, 28 Nov; SIL Open Font License, /fonts/OFL.txt), served from this site. One
-      variable file covers weights 400 to 700; the second file only loads if a page uses accented letters outside basic Latin. #}
-  <link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <style>
-    @font-face { font-family: "Familjen Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/familjen-grotesk-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-    @font-face { font-family: "Familjen Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/familjen-grotesk-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-    /* While the font file is on its way (slow phone connections), the words show in a common system font scaled to
-       Familjen Grotesk's widths and heights, so lines wrap in the same places and nothing jumps when it arrives.
-       (Measured from the font files: average letter width 0.425 em against Arial's 0.447; ascent 1.025 em, descent 0.225 em.) */
-    @font-face { font-family: "Familjen Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Liberation Sans"), local("Roboto"); size-adjust: 95.06%; ascent-override: 107.82%; descent-override: 23.67%; line-gap-override: 0%; }
-  </style>
+  {% include "font.njk" %}
   <link rel="stylesheet" href="/style.css">
   {#- TEMPORARY (remove before launch): ?rows=swipe loads its option styles from /try/ to compare.
       The pick is remembered for this tab while you click around; ?rows=off goes back. #}
@@ -139,6 +129,11 @@
     {{ content | safe }}
   </main>
 
+  {%- set nextUp = (collections.projects | nextProject(page.url)) if "/projects/" in (page.url or "") else null %}
+  {%- if nextUp and nextUp.data.cloth_ball %}
+  <div class="end-cloth"><iframe title="Next project and contact" data-src="/end/{{ (nextUp.url | vtName).slice(6) }}/"></iframe></div>
+  {% raw %}<script>(function(){var e=document.querySelector(".end-cloth"),f=e.querySelector("iframe"),q=new URLSearchParams(location.search),flat=q.get("reveal")==="no",src=f.dataset.src,on=null;["email","ball"].forEach(function(k){if(q.get(k))src=src.replace(new RegExp("&"+k+"=[^&]*"),"")+"&"+k+"="+encodeURIComponent(q.get(k))});if(flat)document.documentElement.classList.add("no-reveal");function seen(){var r=e.getBoundingClientRect(),vh=innerHeight;return flat?vh-r.top:scrollY+vh-(document.documentElement.scrollHeight-r.height)}function eng(){try{var w=f.contentWindow;return w&&w.clothHold&&f.contentDocument.querySelector(".hero.ready")?w:null}catch(x){return null}}function go(){var s=seen(),h=e.offsetHeight;if(!f.getAttribute("src")&&s>-innerHeight*1.5)f.src=src;var H=eng();if(!H)return;var want=s>h*.25?true:s<=0?false:on===null?false:on;if(want!==on){on=want;H.clothHold(!want)}}addEventListener("scroll",go,{passive:true});addEventListener("resize",go);setInterval(go,300);addEventListener("load",function(){if(location.hash==="#next")scrollTo(0,document.documentElement.scrollHeight);go()})})()</script>{% endraw %}
+  {%- else %}
   <footer class="site-footer">
     <div class="wrap site-footer-inner">
       {%- if site.email %}<a class="footer-email" href="mailto:{{ site.email }}">{{ site.email }}</a>
@@ -151,6 +146,7 @@
       </ul>
     </div>
   </footer>
+  {%- endif %}
 
   <script>
     // The footer's "Copy" button: copies the email address and says "Copied" for a moment.
