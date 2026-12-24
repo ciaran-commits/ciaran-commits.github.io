@@ -151,6 +151,7 @@ html:has(.full.hero.tall){scroll-behavior:smooth}
 .full.lab.hero:is(.ink-warm,.ink-white) :is(h1,.words p,.words .t,.names a,.more){color:var(--ink)}
 :root:has(.full.hero.ink-warm) .site-header :is(.wordmark,.site-nav a){color:#2c2014}
 :root:has(.full.hero.ink-white) .site-header :is(.wordmark,.site-nav a){color:#fff}
+:root:has(.full.hero.ink-white) .site-header :focus-visible{outline-color:#fff}
 .full.hero.live:not(.no3d) :is(h1,.words){pointer-events:none}
 @media(min-width:701px) and (min-aspect-ratio:1/1) and (min-height:481px){
 .ty-h.hero h1{font-weight:500;transform:none}
@@ -202,13 +203,13 @@ html:has(.full.hero.tall){scroll-behavior:smooth}
 }
 .full.hero .egg-hit{position:absolute;z-index:3;margin:0;padding:0;border:0;background:none;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
 .full.hero .egg-hit.on{cursor:grabbing}
-.full.hero .egg-hit:focus-visible{outline:2px solid #111;outline-offset:2px}
+.full.hero .egg-hit:focus-visible{outline:2px solid var(--ink,#111);outline-offset:2px}
 .full.hero .egg-say{position:absolute;z-index:3;margin:0;font-size:18px;font-weight:500;line-height:1.3;white-space:nowrap;pointer-events:none;color:var(--ink,#111)}
 .full.hero:has(.egg-say) .rip-hint{display:none}
 @media(max-width:700px),(max-aspect-ratio:1/1){
 .full.hero .egg-say{font-size:15px}
 }
-.full.hero .clock{position:absolute;z-index:3;left:20px;bottom:20px;margin:0;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;line-height:1.3;white-space:nowrap;pointer-events:none;color:var(--ink,#111)}
+.full.hero .clock{position:absolute;z-index:3;left:var(--edge,20px);bottom:20px;margin:0;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;line-height:1.3;white-space:nowrap;pointer-events:none;color:var(--ink,#111)}
 .full.hero .clock i{font-style:normal}
 .full.hero .clock svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:opacity .3s}
 .full.hero .clock:has(.cut) svg{opacity:0}

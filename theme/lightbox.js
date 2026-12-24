@@ -8,9 +8,9 @@
   box.setAttribute("aria-label", "Photo viewer");
   box.innerHTML =
     '<button type="button" class="lightbox-close" aria-label="Close">Close</button>' +
-    '<figure class="lightbox-figure"><img alt=""><figcaption></figcaption></figure>' +
+    '<figure class="lightbox-figure"><img alt=""><figcaption aria-live="polite"></figcaption></figure>' +
     '<div class="lightbox-nav"><button type="button" data-step="-1" aria-label="Previous photo">←</button>' +
-    '<span class="lightbox-count"></span>' +
+    '<span class="lightbox-count" aria-live="polite"></span>' +
     '<button type="button" data-step="1" aria-label="Next photo">→</button></div>';
   document.body.appendChild(box);
   var big = box.querySelector("img"), cap = box.querySelector("figcaption"), count = box.querySelector(".lightbox-count");

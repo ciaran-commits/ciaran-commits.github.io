@@ -552,6 +552,7 @@ async function start(track, { TURN, models }) {
     else if (moves.length) {                                    // all done: fold the moves into where each tip now rests
       rest = rest.map((r, k) => (stateAt(k, clock, pos, quat) & 4 ? "seat" : "home"));
       moves = [];
+      if (TWIST) track.querySelector(".bay-hint").textContent = rest.includes("seat") ? "Drag to twist" : "Pick a tip to lock it on";
       if (TWIST && !hinted && rest.includes("seat")) {          // twist: the first time, one small wiggle and the hint
         hinted = true;
         track.classList.add("is-hinted");

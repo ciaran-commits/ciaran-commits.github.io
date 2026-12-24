@@ -22,23 +22,15 @@
   <meta property="og:image:alt" content="Hi, I’m Ciaran. A product designer who prototypes objects for people and their spaces. Six photo balls of his projects rest in a dip in sunlit linen.">
   <meta name="twitter:card" content="summary_large_image">
   {%- endif %}
+  {%- if page.url == "/" %}
+  {#- For search engines: who the site belongs to, from facts already on it. #}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"{{ site.name }}","url":"{{ '/' | absoluteUrl }}","image":"{{ '/img/share-home.jpg' | absoluteUrl }}","affiliation":{"@type":"CollegeOrUniversity","name":"Northeastern University"},"sameAs":["{{ site.linkedin }}"]}</script>
+  {%- endif %}
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   {% include "font.njk" %}
   <link rel="stylesheet" href="/style.css">
-  {#- TEMPORARY (remove before launch): ?rows=swipe loads its option styles from /try/ to compare.
-      The pick is remembered for this tab while you click around; ?rows=off goes back. #}
-  <script>
-    (function () {
-      var q = new URLSearchParams(location.search), d = document.documentElement;
-      ["rows"].forEach(function (k) {
-        var v = q.get(k);
-        try { if (v !== null) sessionStorage.setItem("try-" + k, v); v = sessionStorage.getItem("try-" + k); } catch (e) {}
-        if (v && v !== "off") { d.setAttribute("data-" + k, v); document.write('<link rel="stylesheet" href="/try/' + k + '.css">'); }
-      });
-    })();
-  </script>
   {#- Lets the stylesheet know scripts are running, so things that animate in are only hidden when they will be shown again. #}
   <script>
     document.documentElement.classList.add("js");
@@ -121,6 +113,7 @@
         {%- if site.resume %}
         <a href="/{{ site.resume }}">Resume</a>
         {%- endif %}
+        <a href="/about/#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -132,7 +125,7 @@
   {%- set nextUp = (collections.projects | nextProject(page.url)) if "/projects/" in (page.url or "") else null %}
   {%- if nextUp and nextUp.data.cloth_ball %}
   <div class="end-cloth"><iframe title="Next project and contact" data-src="/end/{{ (nextUp.url | vtName).slice(6) }}/"></iframe></div>
-  {% raw %}<script>(function(){var e=document.querySelector(".end-cloth"),f=e.querySelector("iframe"),q=new URLSearchParams(location.search),flat=q.get("reveal")==="no",src=f.dataset.src,on=null;["email","ball"].forEach(function(k){if(q.get(k))src=src.replace(new RegExp("&"+k+"=[^&]*"),"")+"&"+k+"="+encodeURIComponent(q.get(k))});if(flat)document.documentElement.classList.add("no-reveal");function seen(){var r=e.getBoundingClientRect(),vh=innerHeight;return flat?vh-r.top:scrollY+vh-(document.documentElement.scrollHeight-r.height)}function eng(){try{var w=f.contentWindow;return w&&w.clothHold&&f.contentDocument.querySelector(".hero.ready")?w:null}catch(x){return null}}function go(){var s=seen(),h=e.offsetHeight;if(!f.getAttribute("src")&&s>-innerHeight*1.5)f.src=src;var H=eng();if(!H)return;var want=s>h*.25?true:s<=0?false:on===null?false:on;if(want!==on){on=want;H.clothHold(!want)}}addEventListener("scroll",go,{passive:true});addEventListener("resize",go);setInterval(go,300);addEventListener("load",function(){if(location.hash==="#next")scrollTo(0,document.documentElement.scrollHeight);go()})})()</script>{% endraw %}
+  {% raw %}<script>(function(){var e=document.querySelector(".end-cloth"),f=e.querySelector("iframe"),q=new URLSearchParams(location.search),flat=q.get("reveal")==="no",src=f.dataset.src,on=null;["email","ball"].forEach(function(k){if(q.get(k))src=src.replace(new RegExp("&"+k+"=[^&]*"),"")+"&"+k+"="+encodeURIComponent(q.get(k))});if(flat)document.documentElement.classList.add("no-reveal");function seen(){var r=e.getBoundingClientRect(),vh=innerHeight;return flat?vh-r.top:scrollY+vh-(document.documentElement.scrollHeight-r.height)}function eng(){try{var w=f.contentWindow;return w&&w.clothHold&&f.contentDocument.querySelector(".hero.ready")?w:null}catch(x){return null}}function go(){var s=seen(),h=e.offsetHeight;if(!f.getAttribute("src")&&s>-innerHeight*1.5)f.src=src;var H=eng();if(!H)return;var want=s>h*.25?true:s<=0?false:on===null?false:on;if(want!==on){on=want;H.clothHold(!want)}}f.addEventListener("load",function(){try{f.contentDocument.addEventListener("focusin",function(v){if(v.target.matches(":focus-visible"))scrollTo(0,document.documentElement.scrollHeight)})}catch(x){}});addEventListener("scroll",go,{passive:true});addEventListener("resize",go);setInterval(go,300);addEventListener("load",function(){if(location.hash==="#next")scrollTo(0,document.documentElement.scrollHeight);go()})})()</script>{% endraw %}
   {%- else %}
   <footer class="site-footer">
     <div class="wrap site-footer-inner">
@@ -199,8 +192,20 @@
       var clips = document.querySelectorAll("video[data-autoplay]");
       if (!clips.length) return;
       clips.forEach(function (v) { v.controls = false; });   // built with play controls for visitors without scripts
-      function go(v) { if (!v.loop || !v.hasAttribute("data-autoplay")) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      function go(v) { if (v.held || !v.loop || !v.hasAttribute("data-autoplay")) return; var p = v.play(); if (p && p.catch) p.catch(function (e) { if (e.name === "NotAllowedError") v.controls = true; }); }   // a phone saving power may refuse to play clips by itself: then they get a play button
       if (!("IntersectionObserver" in window)) { clips.forEach(function (v) { v.preload = "auto"; go(v); }); return; }
+      // A click (or Enter/Space) pauses a silent clip and a second one plays it; it stays paused while you scroll.
+      // The rods clip keeps its own clicks (moment-rods.js).
+      clips.forEach(function (v) {
+        if (v.hasAttribute("data-moment")) return;
+        function flip() { if (v.controls) return; v.held = !v.paused; if (v.held) v.pause(); else go(v); }
+        v.tabIndex = 0;
+        v.style.cursor = "pointer";
+        v.setAttribute("role", "button");
+        v.setAttribute("aria-label", (v.getAttribute("aria-label") || "Clip") + ". Pause or play");
+        v.addEventListener("click", flip);
+        v.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+      });
       var near = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.preload = "auto"; near.unobserve(e.target); } });
       }, { rootMargin: "100% 0px" });

@@ -152,16 +152,6 @@ layout: base.njk
   })();
 </script>
 <script>
-  // TEMPORARY option ?rows=swipe (theme/try/rows.css): on phones the pictures sit above the row's link so they can be
-  // swiped sideways, so a tap on a picture opens the project here instead (a swipe never counts as a tap).
-  if (document.documentElement.getAttribute("data-rows") === "swipe") {
-    document.querySelectorAll(".row").forEach(function (row) {
-      var photos = row.querySelector(".row-photos"), link = row.querySelector(".row-title a");
-      if (photos && link) photos.addEventListener("click", function (e) { if (matchMedia("(max-width: 759px)").matches && e.target !== link) link.click(); });
-    });
-  }
-</script>
-<script>
   // "Back to top" glides back up (straight there with "reduce motion").
   document.querySelector(".to-top").addEventListener("click", function (ev) {
     ev.preventDefault();
@@ -172,6 +162,7 @@ layout: base.njk
   { "imports": { "three": "/vendor/three/three.module.min.js", "three/addons/": "/vendor/three/addons/" } }
 </script>
 <link rel="modulepreload" href="/vendor/three/three.module.min.js">
+<link rel="modulepreload" href="/cloth/gobo.js?v={{ "" | clothVersion }}">
 <script type="module" src="/cloth/cloth.js?v={{ "" | clothVersion }}"></script>
 {%- if collections.projects | anyHomeModels %}
 <script type="module" src="/spin.js"></script>

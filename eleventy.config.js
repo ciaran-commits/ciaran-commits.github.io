@@ -94,8 +94,10 @@ function mediaRow(items, { eager = false } = {}) {
   // Download sizes: a lone upright photo is at most about 72% of a laptop screen tall, so it's never drawn wider than
   // about 650 px x its shape; a pair of photos is about a third of a laptop screen each, and half a phone screen.
   const sizes = count === 1
-    ? (rowAr < 1.2 ? `(min-width: 700px) ${Math.round(650 * rowAr)}px, 100vw` : "(min-width: 1320px) 1240px, 100vw")
+    ? (rowAr < 1.2 ? `(min-width: 700px) ${Math.round(650 * rowAr)}px, 100vw` : "100vw")
     : count === 2 && rowAr < 2.2 ? "(min-width: 900px) 36vw, 50vw" : `(min-width: 700px) ${Math.round(100 / count)}vw, 100vw`;
+  // On laptops a row fills the article column (at most 960 px), and each photo gets a share of it that follows its shape.
+  const sizesFor = (ar) => (count === 1 && rowAr < 1.2 ? sizes : `(min-width: 1320px) ${Math.round((960 * ar) / rowAr)}px, (min-width: 900px) ${Math.round((75 * ar) / rowAr)}vw, ${sizes.replace("(min-width: 900px) 36vw, ", "")}`);
   const figures = found.map(({ src, alt = "", caption = "", ar }) => {
     // Silent clips play on a loop like moving photos; videos with sound get play controls instead.
     // Videos get their real width and height, so the page doesn't jump when they load.
@@ -105,7 +107,7 @@ function mediaRow(items, { eager = false } = {}) {
       ? vi.sound
         ? `<video src="${escapeHtml(src)}"${dims} controls playsinline preload="metadata"${alt ? ` aria-label="${escapeHtml(alt)}"` : ""}></video>`
         : `<video src="${escapeHtml(src)}"${dims} autoplay muted loop playsinline preload="metadata"${alt ? ` aria-label="${escapeHtml(alt)}"` : ""}></video>`
-      : `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" sizes="${sizes}"${eager ? ' loading="eager" fetchpriority="high"' : ""}>`;
+      : `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" sizes="${sizesFor(ar)}"${eager ? ' loading="eager" fetchpriority="high"' : ""}>`;
     const cap = caption ? `<figcaption>${escapeHtml(typeset(caption))}</figcaption>` : "";
     return `<figure class="media-item${caption ? " has-caption" : ""}" style="--ar: ${ar.toFixed(4)}">${media}${cap}</figure>`;
   });
@@ -117,6 +119,14 @@ function mediaRow(items, { eager = false } = {}) {
 }
 
 // An interactive 3D viewer. Several models get buttons to show each one, plus "All parts".
+// On phones a 3D view is only as tall as its parts need (viewer.js works that out once they load). These are those heights,
+// measured, so the page holds the right room from the start and the words below don't jump. A model that isn't listed
+// still works; its view just settles when it loads.
+const PHONE_HEIGHT = {
+  "vacuum-nozzle-system/models/base.glb": "calc(252px + 22vw)",
+  "living-hinge/models/slot-test.glb": "260px",
+  "living-hinge/models/middle-clip.glb": "260px",
+};
 function viewerBlock(items) {
   const models = items.map(({ src, alt }) => ({ src, name: alt || "Model" }));
   // ![Part](models/part.glb "assembly") on any line: the parts keep their positions from the CAD file (an exploded view).
@@ -128,7 +138,8 @@ function viewerBlock(items) {
           .join("")}</div>`
       : "";
   const label = models.length > 1 ? "3D model of the parts" : `3D model: ${models[0].name}`;
-  return `<figure class="viewer has-caption"${assembly ? ' data-layout="assembly"' : ""} data-models="${escapeHtml(JSON.stringify(models))}" aria-label="${escapeHtml(label)}"><div class="viewer-stage"><p class="viewer-status">Loading 3D model…</p>${buttons}</div><figcaption>3D model, drag to turn</figcaption></figure>
+  const room = PHONE_HEIGHT[models[0].src.split("/").slice(-3).join("/")];
+  return `<figure class="viewer has-caption"${room ? ` style="--phone-h: ${room}"` : ""}${assembly ? ' data-layout="assembly"' : ""} data-models="${escapeHtml(JSON.stringify(models))}" aria-label="${escapeHtml(label)}"><div class="viewer-stage"><p class="viewer-status">Loading 3D model…</p>${buttons}</div><figcaption>3D model, drag to turn</figcaption></figure>
 `;
 }
 
@@ -248,6 +259,8 @@ export default function (eleventyConfig) {
   });
   // `| typeset` in the layouts: curly quotes and unbreakable number–unit pairs for the fields at the top of each page.
   eleventyConfig.addFilter("typeset", (s) => (s == null ? s : typeset(s)));
+  // `| inlineLinks | safe`: [words](https://…) becomes a link in a plain text field; everything else is escaped.
+  eleventyConfig.addFilter("inlineLinks", (s) => escapeHtml(s || "").replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>'));
 
   // Template helpers used by the layouts in theme/.
   // Split a page at its first "## heading": the opening (on the studio band) and the rest.
@@ -298,6 +311,7 @@ export default function (eleventyConfig) {
     const ar = src && fs.existsSync(path.join(INPUT, src)) ? aspectRatio(src) : null;
     return ar && ar < 1.2 ? "tall" : "wide";
   });
+  eleventyConfig.addFilter("imageAr", (src) => ((src && aspectRatio(src)) || 1).toFixed(4));   // width / height
   eleventyConfig.addFilter("anyHomeModels", (projects = []) => projects.some((p) => p.data.home_models && p.data.home_models.length));
   eleventyConfig.addFilter("hasViewer",(html = "") => /class="viewer[\s"]/.test(html));
   eleventyConfig.addFilter("hasBayonet", (html = "") => /class="bayonet[\s"]/.test(html));
@@ -380,7 +394,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "theme/cloth/*.{js,css}": "cloth" });
   eleventyConfig.addPassthroughCopy(`${INPUT}/**/cloth-ball.webp`);
   eleventyConfig.addPassthroughCopy({ "theme/clay.js": "clay.js" });   // the clay look and outlines shared by the 3D scripts
-  eleventyConfig.addPassthroughCopy({ "theme/try": "try" });   // TEMPORARY font/colour options (remove before launch)
   eleventyConfig.addPassthroughCopy({ "theme/style.css": "style.css", "theme/favicon.svg": "favicon.svg", "theme/favicon.ico": "favicon.ico", "theme/apple-touch-icon.png": "apple-touch-icon.png", "theme/robots.txt": "robots.txt", "theme/viewer.js": "viewer.js", "theme/lightbox.js": "lightbox.js", "theme/spin.js": "spin.js", "theme/shape-work.js": "shape-work.js", "theme/playground.js": "playground.js", "theme/balls3d.js": "balls3d.js", "theme/bayonet.js": "bayonet.js", "theme/lost.js": "lost.js", "theme/moment-rods.js": "moment-rods.js" });
   // three.js (the 3D) and the Instrument Sans font are served from the site itself, not from other websites.
   // They come from node_modules (installed by `npm ci`, versions fixed in package.json); only the files used are copied.

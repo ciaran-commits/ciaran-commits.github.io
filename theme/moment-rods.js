@@ -19,7 +19,7 @@
   ];
   var sound = cap.querySelector(".sound-toggle");
   var current = null, raf = 0;
-  function soundOn() { return !!sound && sound.getAttribute("aria-pressed") === "true"; }
+  function soundOn() { return !!sound && sound.hasAttribute("data-on"); }
 
   // The full clip sits exactly over the loop and only shows while a rod is playing.
   var full = document.createElement("video");
@@ -83,8 +83,9 @@
     if (e.target !== sound) return;
     e.stopPropagation();
     var on = !soundOn();
-    if (on) document.querySelectorAll(".sound-toggle").forEach(function (o) { if (o !== sound && o.getAttribute("aria-pressed") === "true") o.click(); });
-    sound.textContent = on ? "Sound off" : "Sound on"; sound.setAttribute("aria-pressed", String(on));
+    if (on) document.querySelectorAll(".sound-toggle").forEach(function (o) { if (o !== sound && o.hasAttribute("data-on")) o.click(); });
+    sound.textContent = on ? "Sound off" : "Sound on"; sound.toggleAttribute("data-on", on);
+    sound.setAttribute("aria-label", sound.textContent + (v.getAttribute("aria-label") ? ", " + v.getAttribute("aria-label") : ""));
     if (current) { full.muted = !on; return; }
     if (!on) return;
     var t = v.currentTime % (v.duration || 9.9);

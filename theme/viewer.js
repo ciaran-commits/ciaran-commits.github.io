@@ -109,6 +109,7 @@ async function start(box) {
   let bounds = null;   // the space the parts take up as they sway or turn (used to frame them)
 
   const controls = new OrbitControls(camera, renderer.domElement);
+  renderer.domElement.style.touchAction = "pan-y";   // OrbitControls switches touch scrolling off; a swipe up or down on the parts should still scroll the page
   controls.enableZoom = false;
   controls.enablePan = false;
   controls.enableDamping = true;
@@ -266,7 +267,7 @@ async function start(box) {
     // so the page never jumps when someone picks a part).
     const phone = matchMedia("(max-width: 699px)").matches;
     if (!phone && stage.style.height) { stage.style.height = ""; sized = false; return; }   // turned sideways or wider: back to the CSS height
-    if (!sized && mode === "all" && phone) {
+    if (!sized && mode === "all" && phone && !box.style.getPropertyValue("--phone-h")) {   // --phone-h: the page already holds the right height
       sized = true;
       const want = Math.max(260, Math.min(h, Math.round(((y1 - y0) / 2) * h / fillY + reserve + 10)));
       if (h - want > 3) { stage.style.height = `${want}px`; return; }   // the resize brings it back here

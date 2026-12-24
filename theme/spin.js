@@ -29,6 +29,15 @@ document.querySelectorAll(".row-model").forEach((box) => {
   scrolled.then(() => { if (!started) near.observe(box); });
   seen.observe(box);
   box.addEventListener("pointerdown", begin, { once: true });
+  // A press that doesn't drag opens the project, like every other picture on the home page.
+  let px = 0, py = 0, moved = 0;
+  box.addEventListener("pointerdown", (e) => { px = e.clientX; py = e.clientY; moved = 0; });
+  box.addEventListener("pointermove", (e) => { moved = Math.max(moved, Math.hypot(e.clientX - px, e.clientY - py)); });
+  box.addEventListener("click", (e) => {
+    const link = box.closest(".row")?.querySelector(".row-title a");
+    if (!link || moved > 6) return;
+    link.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, altKey: e.altKey }));
+  });
 });
 
 async function start(box) {

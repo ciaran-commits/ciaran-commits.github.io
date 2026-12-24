@@ -27,6 +27,8 @@ pagination: { data: collections.projects, size: 1, alias: endFor }
 {% include "cloth/early.njk" %}
 </main>
 <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.min.js", "three/addons/": "/vendor/three/addons/" } }</script>
+<link rel="modulepreload" href="/vendor/three/three.module.min.js">
+<link rel="modulepreload" href="/cloth/gobo.js?v={{ "" | clothVersion }}">
 <script type="module" src="/cloth/cloth.js?v={{ "" | clothVersion }}"></script>
 </body>
 </html>

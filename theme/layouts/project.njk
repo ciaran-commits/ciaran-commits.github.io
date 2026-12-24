@@ -17,7 +17,7 @@ layout: base.njk
       <div class="brief">
         {%- if brief.problem %}<div><h2>{{ (brief.problem_label or "Problem") | typeset }}</h2><p>{{ brief.problem | typeset }}</p></div>{% endif %}
         {%- if brief.did %}<div><h2>What I did</h2><p>{{ brief.did | typeset }}</p></div>{% endif %}
-        {%- if brief.result %}<div><h2>Result</h2><p>{{ brief.result | typeset }}</p></div>{% endif %}
+        {%- if brief.result %}<div><h2>Result</h2><p>{{ brief.result | typeset | inlineLinks | safe }}</p></div>{% endif %}
       </div>
       {%- endif %}
       <dl class="project-specs">
@@ -32,7 +32,7 @@ layout: base.njk
       </dl>
     </div>
     {%- if heroSrc %}
-    <div class="project-hero" style="view-transition-name: {{ page.url | vtName }}">
+    <div class="project-hero" style="view-transition-name: {{ page.url | vtName }}; --ar: {{ heroSrc | imageAr }}">
       <img src="{% if hero_graded %}{{ page.url }}{{ hero_graded }}{% else %}{{ heroSrc }}{% endif %}" alt="{{ hero_alt or title }}" sizes="{{ '(min-width: 900px) 50vw, 100vw' if (heroSrc | imageShape) == 'tall' else '100vw' }}" loading="eager" fetchpriority="high" decoding="sync">
     </div>
     {%- endif %}
@@ -113,11 +113,13 @@ layout: base.njk
     function set(on) {
       v.muted = !on;
       b.textContent = on ? "Sound off" : "Sound on";
-      b.setAttribute("aria-pressed", String(on));
+      b.toggleAttribute("data-on", on);
+      b.setAttribute("aria-label", b.textContent + (v.getAttribute("aria-label") ? ", " + v.getAttribute("aria-label") : ""));
     }
+    set(false);
     b.addEventListener("click", function () {
       var on = v.muted;
-      document.querySelectorAll(".sound-toggle").forEach(function (o) { if (o !== b && o.getAttribute("aria-pressed") === "true") o.click(); });
+      document.querySelectorAll(".sound-toggle").forEach(function (o) { if (o !== b && o.hasAttribute("data-on")) o.click(); });
       set(on);
       if (on) { v.currentTime = 0; v.play(); }
     });

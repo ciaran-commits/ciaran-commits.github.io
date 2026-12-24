@@ -3,18 +3,18 @@ title: "Living Hinge"
 year: "2026"
 timeline: "1 month, Fall 2026"
 team: "Pair, with Zula"
-context: "Digital and Physical Fabrication class"
-tools: "Laser cutting, 3D printing, LED noodle, web"
+context: "Physical and Digital Fabrication class"
+tools: "Onshape, laser cutting, 3D printing, LED noodle, web"
 summary: "A wood lamp you can bend into different shapes, to open up to the person next to you or close yourself off."
 cover: "images/hero-lamp.jpg"
 hero: "images/hero-lamp.jpg"
 second: "images/hero-lit.jpg"
-order: 3.5
+order: 2
 system_position: "50% 22%"
 system_second_position: "50% 55%"
 ball: "images/ball.jpg"
 cloth_ball: "images/cloth-ball.webp"
-cloth_order: 3
+cloth_order: 2
 cloth_weave: "f1ead8-a8713c-2"
 brief:
   problem_label: "The prompt"
@@ -28,7 +28,7 @@ hero_alt: "The wood lamp rolled up on a table, glowing orange inside, with a mou
 
 You can close it off as a divider between two people, or open it up and light the space for each other.
 
-![Someone working on a laptop in the dark beside the lit divider](images/in-use.mp4 "The divider beside a laptop")
+![Me working on a laptop in the dark beside the lit divider](images/in-use.mp4 "The divider beside a laptop")
 
 ## Ways to stand it
 
@@ -65,7 +65,7 @@ The mountains and horses are a placeholder. They let us test a bunch of differen
 
 ## Building the clips
 
-The clips hold the two pieces of wood together at each end. I started with a comb with 11 slots, from 2.5 to 3.5 mm wide, to get the tolerance right.
+The clips hold the two pieces of wood together at each end. I started with a comb with 11 slots, from 2.5 to 3.5 mm wide, to get the tolerance right. The 3 mm slot won, the same width as the laser-cut wood.
 
 ![Slot test](models/slot-test.glb)
 ![First clip](models/clip-1.glb)
@@ -73,7 +73,7 @@ The clips hold the two pieces of wood together at each end. I started with a com
 ![Shorter, rounded](models/clip-3.glb)
 ![Final clip](models/end-clip.glb)
 
-From there I added round pockets for washers, to weigh it down, and slots underneath for anti-slip pads, so the lamp keeps its shape. There are magnets inside too, so the two ends can clip together.
+From there I gave the feet a wider base to keep it upright, and to make it look and feel nicer while using material efficiently. I added round pockets for washers, to weigh it down, and slots underneath for anti-slip pads, so the lamp keeps its shape. There are magnets inside too, so the two ends can clip together.
 
 ## Holding the light
 

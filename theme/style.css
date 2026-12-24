@@ -331,6 +331,9 @@ main :where(p, li, dd, figcaption):not(.hb *) { text-wrap: pretty; }
 .project-hero { width: fit-content; max-width: 100%; margin-inline: 0; }   /* on the same left edge as the title and text, never centred */
 .project-hero picture { display: block; }
 .project-hero img { display: block; width: auto; max-width: 100%; height: auto; max-height: 82svh; }
+/* An upright hero's box has its final size before the photo arrives (--ar is the photo's shape, set in project.njk), so nothing jumps. */
+.project-top.is-tall .project-hero { width: min(100%, calc(82svh * var(--ar))); }
+.project-top.is-tall .project-hero img { width: 100%; }
 
 /* A wide hero runs the full width under the words. */
 .project-top.is-wide .project-hero { width: 100%; }
@@ -470,6 +473,7 @@ main :where(p, li, dd, figcaption):not(.hb *) { text-wrap: pretty; }
 }
 /* Items in a row share the width in proportion to their shape, so heights match. */
 .media-item { flex: var(--ar) 1 0%; min-width: 0; margin: 0; }
+@media (min-width: 700px) { .media[data-count="1"] .media-item { flex-grow: 1; } }   /* a lone upright photo fills its row (a share under 1 would leave part of it empty) */
 .media-item img,
 .media-item video { width: 100%; background: var(--surface); }   /* a pale grey box holds each photo's place while it loads (every photo is opaque, so none shows after) */
 
@@ -588,7 +592,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 /* Part buttons: plain words along the bottom of the stage; the one showing is underlined. */
 .viewer-parts {
   position: absolute;
-  left: 16px;
+  left: -2px;   /* the buttons have 2px of padding, so the words start on the captions' edge */
   right: 16px;
   bottom: 14px;
   display: flex;
@@ -612,7 +616,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .viewer-parts button[aria-pressed="true"] { color: var(--ink); text-decoration-color: var(--ink); }
 
 @media (max-width: 699px) {
-  .viewer-stage { height: 56svh; }
+  .viewer-stage { height: min(56svh, var(--phone-h, 56svh)); }   /* --phone-h: eleventy.config.js, PHONE_HEIGHT */
   /* phones: all the part names on one line; on a very narrow screen the line slides sideways instead of wrapping */
   .viewer-parts { left: 0; right: 0; flex-wrap: nowrap; justify-content: flex-start; gap: 0 12px; overflow-x: auto; scrollbar-width: none; }
   .viewer-parts::-webkit-scrollbar { display: none; }
@@ -1055,3 +1059,18 @@ body:has(.end-cloth) main{position:relative;z-index:1;background:var(--paper);ma
 /* the first screen is the work already, so its menu does not underline Work */
 :root:has(.hero.full) .site-nav a[aria-current] { text-decoration-color: transparent; }
 :root.mouse:has(.hero.full) .site-nav a[aria-current]:hover, :root:has(.hero.full) .site-nav a[aria-current]:focus-visible { text-decoration-color: currentColor; }
+
+/* Printing a project, or saving it as a PDF: every photo shows, and the cloth ending stays off the paper. */
+@media print {
+  .js .project-prose > .chapter > :is(.media, .viewer, .still, .bayonet),
+  .js .project-prose > .chapter > .step > .step-media,
+  .js .row * { opacity: 1 !important; transform: none !important; }
+  .end-cloth, .viewer, .bayonet { display: none; }
+  body:has(.end-cloth) main { margin-bottom: 0; }
+}
+/* Four links beside the name: a little smaller on phones so they fit on one line. */
+@media (max-width: 440px) { :root .site-header-inner { gap: 12px; } :root :is(.site-header .wordmark, .site-nav a) { font-size: .875rem; } :root .site-nav { gap: 14px; } }
+@media (max-width: 374px) { :root:root:root .site-nav { gap: 11px; } }
+@media (max-width: 340px) { :root .site-header-inner { gap: 8px; } :root:root:root :is(.site-header .wordmark, .site-nav a) { font-size: .8125rem; } :root:root:root .site-nav { gap: 6px; } }
+/* A very tall sheet (Humidity House's persona) is shown whole on phones, not cropped to the screen's height. */
+@media (max-width: 699px) { .project-prose .media:not([data-shape="tall"]) .media-item[style*="--ar: 0.3"] img { max-height: none; } }

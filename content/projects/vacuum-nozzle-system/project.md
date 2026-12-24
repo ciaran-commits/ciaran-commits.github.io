@@ -30,17 +30,17 @@ colour: "#FF6B2C"                           # this project's colour (home panel,
 # The project in ten seconds, shown beside the photo.
 brief:
   problem: "Fine powder gets into spots on the Fuse printer that the stock vacuum nozzle can't reach, so cleaning between materials was slow."
-  did: "Designed a base that stays on the hose and three swappable tips, each shaped for a specific job, locked on with a bayonet mount. Printed and tested 20+ versions."
-  result: "Reached spots the stock nozzle couldn't, so cleaning no longer needed extra tools like compressed air. Published on Formlabs' support site as part of the official Fuse powder-cleaning procedure."
+  did: "Designed a base that stays on the hose and three swappable tips, each for a specific job, locked on with a twist-to-lock bayonet mount. Printed and tested 20+ versions."
+  result: "Reached spots the stock nozzle couldn't, and in my testing I barely needed compressed air. Published on [Formlabs' support site](https://formlabs.com/support/Cleaning-all-powder-out-of-a-Fuse-1/) as part of the official Fuse powder-cleaning procedure."
 hero_alt: "The nozzle base and its three tips, printed in black nylon, standing in a row on a wooden shelf"   # what the top photo shows, for screen readers and link previews
 ---
 
 ## The problem
 
-At Formlabs I cleaned powder out of the Fuse, our SLS 3D printer, every time we changed materials. The powder gets into every crevice, and spots like the powder troughs and the gaps between the hopper agitator blades were almost impossible to reach with the stock nozzle. Customers had asked about the same problem on the [Formlabs forum](https://forum.formlabs.com/t/sls-vacuum-attachments/44354).
+At Formlabs I cleaned powder out of the Fuse, our SLS 3D printer, every time we changed materials. The powder gets into every crevice, and spots like the powder troughs and the gaps between the hopper agitator blades were almost impossible to reach with the stock nozzle, a single curved shape that customers print from [Formlabs' support site](https://formlabs.com/support/Printable-parts-for-Formlabs-devices/). Customers had asked about the same problem on the [Formlabs forum](https://forum.formlabs.com/t/sls-vacuum-attachments/44354).
 
-![Fine white powder caked on the inside of the printer's powder chamber](images/printer-powder-chamber.jpg "Fine powder settles into every crevice")
-![The printer's auger and agitator blades with powder between them](images/printer-auger.jpg "The gaps between the hopper agitator blades")
+![The stock nozzle stopping above a powder trough inside the printer](images/stock-nozzle-trough.jpg "The stock nozzle can't get down into the powder troughs")
+![The stock nozzle caught on the agitator blades in the hopper](images/stock-nozzle-blades.jpg "The stock nozzle can't get between the hopper agitator blades")
 
 ## Early ideas
 
@@ -67,20 +67,21 @@ I realized no single shape could reach every part of the machine well, so I swit
 
 ## Designing the connection
 
-The tips had to lock on firmly on every customer's printer, not just mine. I tested other connection styles and chose a bayonet mount. It locks mechanically, so it fits well whatever the settings and tuning.
+The tips had to lock on firmly on every customer's printer, not just mine. An interference fit was never consistent, because of the printer settings, so I chose a bayonet mount. It locks mechanically, so it fits well whatever the settings and tuning.
 
 ![CAD close-up of the bayonet mount between base and tip](images/cad-bayonet-mount.png "The bayonet mount")
 ![CAD view of the default tip with an alignment arrow](images/cad-default-tip.png "Alignment arrows on each tip")
-![CAD view of the hook tip](images/cad-hook-tip.png "The hook tip in CAD")
 
 <!-- Bayonet scene: the tips wait in a row beside the base; once in view, each one in turn flies on, twists to lock and swaps out (once). The tip names under it replay a tip. data-turn is the twist in degrees and data-direction is "clockwise" or "anticlockwise", seen from the hose end. Both come from the STEP files (about 30 degrees to the click, clockwise from the hose end). Models: the base first, then the tips in the same order as the lines below. -->
 <div class="bayonet" data-turn="30" data-direction="clockwise" data-models="models/base.glb, models/default-tip.glb, models/hook-tip.glb, models/precision-tip.glb" role="group" aria-label="3D scene: each tip lowers onto the base and twists to lock with the bayonet mount">
-<p data-tip="Default tip">General cleaning. Testing showed it already worked, so I kept it.</p>
+<p data-tip="Default tip">General cleaning. It has the same shape as the stock nozzle, remade to fit the modular system.</p>
 <p data-tip="Hook tip">Curves into the powder troughs.</p>
 <p data-tip="Precision tip">Narrow enough to reach between the hopper agitator blades.</p>
 </div>
 
 ## Iterating the tips
+
+I thought the Y-tip would be good for bulk powder cleanup, but the vacuum is strong enough that the default tip can do the same job. The shape and curve of the first hook were arbitrary, so I reshaped the final one to follow the actual curve of the troughs.
 
 ![Overhead view of many printed prototypes laid out together](images/iterations-overhead.jpg "20+ printed prototypes")
 ![An early set of printed tips side by side](images/prototype-tip-set.jpg "An early set of tips, including the Y-tip")
@@ -97,12 +98,14 @@ One manager helped me brainstorm the mechanism and the modular idea. Testing wit
 
 I printed the parts in Nylon 12 and Nylon 12 Tough, since users already have them. The bayonet sometimes worked loose, so I tightened the tolerance and added small bumps that lock it in place.
 
-![The stock nozzle cleaning the printer](images/in-use-default-nozzle.mp4 "Before: the stock nozzle")
-![The default tip cleaning the printer](images/in-use-default-tip.mp4 "Default tip")
-![The hook tip reaching into a powder trough](images/in-use-hook-tip.mp4 "Hook tip")
-![The precision tip cleaning a tight spot](images/in-use-precision-tip.mp4 "Precision tip")
+![The stock nozzle stopping above a powder trough](images/in-use-default-tip.mp4 "Before: the stock nozzle at the troughs")
+![The hook tip reaching into a powder trough](images/in-use-hook-tip.mp4 "After: the hook tip")
+![The stock nozzle caught on the agitator blades](images/in-use-default-nozzle.mp4 "Before: the stock nozzle at the blades")
+![The precision tip cleaning between the agitator blades](images/in-use-precision-tip.mp4 "After: the precision tip")
 
 ## Shipping it
+
+It's published on Formlabs' support site, as part of the official Fuse powder-cleaning procedure.
 
 - [Printable parts for Formlabs devices](https://formlabs.com/support/Printable-parts-for-Formlabs-devices/)
 - [Cleaning all powder out of a Fuse 1 generation printer](https://formlabs.com/support/Cleaning-all-powder-out-of-a-Fuse-1/)

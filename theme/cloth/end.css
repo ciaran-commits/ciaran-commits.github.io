@@ -29,7 +29,8 @@ html{scrollbar-gutter:auto}
 .em-c .full.hero .contact .rest{flex:1}
 .em-c .full.hero .contact .rest span{margin-left:auto}
 @media(max-width:700px),(max-aspect-ratio:1/1){
-.full.hero h1{font-size:clamp(2rem,9.6vw,3rem)}
+/* the extra classes keep the home page's rule for short phones from winning here: it pushed the longer names off the screen */
+.full.lab.t-4b.hero h1{font-size:clamp(1.75rem,9.6vw,3rem)}
 .full.hero h1 .lbl{margin:0 auto .5rem}
 .full.hero .contact{left:16px;right:16px;bottom:14px;flex-direction:column;align-items:center;gap:0;font-size:.875rem}
 .full.hero .contact .rest{justify-content:center;gap:0 20px}
