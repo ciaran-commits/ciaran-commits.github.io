@@ -393,7 +393,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ [`${INPUT}/share-home.jpg`]: "img/share-home.jpg" });   // link-preview card for Home, About and 404
   eleventyConfig.addPassthroughCopy({ "theme/cloth/*.{js,css}": "cloth" });
   eleventyConfig.addPassthroughCopy(`${INPUT}/**/cloth-ball.webp`);
-  eleventyConfig.addPassthroughCopy({ "theme/clay.js": "clay.js" });   // the clay look and outlines shared by the 3D scripts
+  eleventyConfig.addPassthroughCopy({ "theme/clay.js": "clay.js", "theme/counter.js": "counter.js" });   // the clay look and outlines shared by the 3D scripts
   eleventyConfig.addPassthroughCopy({ "theme/style.css": "style.css", "theme/favicon.png": "favicon.png", "theme/favicon.ico": "favicon.ico", "theme/apple-touch-icon.png": "apple-touch-icon.png", "theme/robots.txt": "robots.txt", "theme/viewer.js": "viewer.js", "theme/lightbox.js": "lightbox.js", "theme/spin.js": "spin.js", "theme/shape-work.js": "shape-work.js", "theme/playground.js": "playground.js", "theme/balls3d.js": "balls3d.js", "theme/bayonet.js": "bayonet.js", "theme/lost.js": "lost.js", "theme/moment-rods.js": "moment-rods.js" });
   // three.js (the 3D) and the Instrument Sans font are served from the site itself, not from other websites.
   // They come from node_modules (installed by `npm ci`, versions fixed in package.json); only the files used are copied.

@@ -34,6 +34,15 @@
   {#- Lets the stylesheet know scripts are running, so things that animate in are only hidden when they will be shown again. #}
   <script>
     document.documentElement.classList.add("js");
+    // A labeled link (ciaranpratley.com/?ref=resume) says where a visit came from: keep the label for the visitor counter
+    // (counter.js) and take it off the address, so the page behaves exactly as it does without one.
+    (function () {
+      var q = new URLSearchParams(location.search), ref = q.get("ref");
+      if (ref === null) return;
+      if (/^[a-z0-9-]{1,30}$/i.test(ref)) window.linkLabel = ref.toLowerCase();
+      q.delete("ref");
+      try { history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } catch (e) {}
+    })();
     // "mouse" on <html> switches on the hover effects. Some touch-screen laptops tell the browser they have no mouse or
     // trackpad at all (hover: none) even when one is in use, so the class also goes on the first time a real mouse,
     // trackpad or pen moves, and window.onMouse(fn) runs fn then (or straight away if it's already known). Touch never sets it.
@@ -260,5 +269,6 @@
   <script type="module" src="/bayonet.js"></script>
   {%- endif %}
   {%- endif %}
+  <script src="/counter.js" defer></script>
 </body>
 </html>
