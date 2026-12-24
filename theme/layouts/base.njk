@@ -26,9 +26,9 @@
   {#- For search engines: who the site belongs to, from facts already on it. #}
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"{{ site.name }}","url":"{{ '/' | absoluteUrl }}","image":"{{ '/img/share-home.jpg' | absoluteUrl }}","affiliation":{"@type":"CollegeOrUniversity","name":"Northeastern University"},"sameAs":["{{ site.linkedin }}"]}</script>
   {%- endif %}
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   {% include "font.njk" %}
   <link rel="stylesheet" href="/style.css">
   {#- Lets the stylesheet know scripts are running, so things that animate in are only hidden when they will be shown again. #}
