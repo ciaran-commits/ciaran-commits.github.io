@@ -18,8 +18,8 @@ box=document.createElement("div");const cr=cv.getBoundingClientRect(),hr=hero.ge
 const u=new URL(cur.url,location.href),slug=u.pathname.split("/").filter(Boolean).pop();box.style.viewTransitionName="cover-"+slug;b.go.hide=true;b.mesh.visible=false;
 const note="ball "+u.pathname+" "+Date.now();try{sessionStorage.setItem("vtFrom",note);localStorage.setItem("vtFrom",note);} catch{}
 K.redraw();if(!S.stay) leave();},
-back(){clearTimeout(late);box?.remove();box=null;if(!cur) return;mark(-1);const b=cur.b,c=cur;cur=null;b.go=null;b.on=true;b.p.set(c.p0.x,c.p0.y+5.5,c.p0.z);b.v.set(0,-7,0);b.w.set(0,0,0);K.wake(4);}};
+back(asWas){clearTimeout(late);box?.remove();box=null;if(!cur) return;mark(-1);const b=cur.b,c=cur;cur=null;b.go=null;b.on=true;if(asWas&&K.again?.()){b.mesh.visible=true;K.wake(4);return;} b.p.set(c.p0.x,c.p0.y+5.5,c.p0.z);b.v.set(0,-7,0);b.w.set(0,0,0);K.wake(4);}};
 list.addEventListener("click",e=>{const a=e.target.closest("a");if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented) return;if(S.on){e.preventDefault();return;} const b=balls[[...list.children].indexOf(a)];if(!b?.on||K.busy()) return;e.preventDefault();S.open(b,a.href);});
-addEventListener("pageshow",e=>{try{sessionStorage.removeItem("vtFrom");localStorage.removeItem("vtFrom");} catch{} if(e.persisted) S.back();});
+addEventListener("pageshow",e=>{try{sessionStorage.removeItem("vtFrom");localStorage.removeItem("vtFrom");} catch{} if(e.persisted) S.back(true);});
 return S;
 }
