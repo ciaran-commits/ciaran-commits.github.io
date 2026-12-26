@@ -23,7 +23,7 @@ cloth_weave: "38426a-55628e-4-1"
 brief:
   problem_label: "The brief"
   problem: "A sensory wall that uses touch to bring out a feeling. We went for nostalgia."
-  did: "Led the product vision, modeled the rods that hold the LED strips and copper tape, helped map out the wiring, and tuned the touch sensitivity in the code. I handed the rods to Anna, who soldered and wired them, Zula built the box, and Paige worked on the code and the initial system, with input from all of us."
+  did: "Led the product vision, modeled every part of the rods that hold the LED strips and copper tape, helped map out the wiring, and tuned the touch sensitivity in the code. I handed the rods to Anna, who soldered and wired them, Zula built the box, and Paige worked on the code and the initial system, with input from all of us."
   result: "Each rod lights up and plays its own tune when you touch it. The copper sensors were unreliable, so most of our code went into telling a real touch from noise."
 hero_alt: "A hand touching a glowing rod in a box, with a black-and-white photo of children behind it"   # what the top photo shows, for screen readers and link previews
 ---
