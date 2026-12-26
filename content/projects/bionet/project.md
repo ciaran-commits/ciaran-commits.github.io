@@ -19,7 +19,7 @@ cloth_weave: "dfeae3-6fae9f-6"
 brief:
   problem_label: "The question"
   problem: "How can we make mycelium more porous, so it filters more water?"
-  did: "I designed and 3D modeled all the molds. Anna did a lot of the material filling."
+  did: "I designed and 3D modeled all the molds."
   result: "We grew six tubes. They got contaminated, so we took them out of the molds early, but they mostly held their shape. Then we stacked them and joined them with a rope. Trying them in water is the next step."
 hero_alt: "Three grown mycelium tubes stacked like a woodpile, with a rope through the top one"
 ---

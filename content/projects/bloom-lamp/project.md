@@ -26,7 +26,7 @@ cloth_weave: "dce6d9-8bab8f-7"
 brief:
   problem_label: "The idea"
   problem: "We talk a lot about de-stressing and habits we want to build, but they're hard to stick to. What if the objects around us could encourage them?"
-  did: "Led the design and build. Modeled and printed all the parts, and built the motor mechanism, its electronics, most of the code and the enclosure. Ava started the light sensor circuit, and I helped get it working. When the room gets dark, a light sensor triggers a servo that moves the petal ring."
+  did: "Led the design and build. Modeled and printed all the parts, and built the motor mechanism, its electronics, most of the code and the enclosure. I also helped get the light sensor working. When the room gets dark, a light sensor triggers a servo that moves the petal ring."
   result: "In my own tests the petals moved with the light, but not as consistently as I'd hoped. Pulling them closed instead of pushing them open made it a little more consistent."
 hero_alt: "Bloom Lamp with its red petals open and its light on"   # what the top photo shows, for screen readers and link previews
 ---

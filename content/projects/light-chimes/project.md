@@ -23,7 +23,7 @@ cloth_weave: "38426a-55628e-4-1"
 brief:
   problem_label: "The brief"
   problem: "A sensory wall that uses touch to bring out a feeling. We went for nostalgia."
-  did: "Led the product vision, modeled every part of the rods that hold the LED strips and copper tape, helped map out the wiring, and tuned the touch sensitivity in the code. I handed the rods to Anna, who soldered and wired them, Zula built the box, and Paige worked on the code and the initial system, with input from all of us."
+  did: "Led the product vision, modeled every part of the rods that hold the LED strips and copper tape, helped map out the wiring, and tuned the touch sensitivity in the code."
   result: "Each rod lights up and plays its own tune when you touch it. The copper sensors were unreliable, so most of our code went into telling a real touch from noise."
 hero_alt: "A hand touching a glowing rod in a box, with a black-and-white photo of children behind it"   # what the top photo shows, for screen readers and link previews
 ---
@@ -40,7 +40,7 @@ The song loops while you hold a rod, and the light fades when you let go. One bu
 
 ## Lighting up a moment
 
-In our brainstorm I proposed a wall of hanging strips that light up and chime when you touch them, and Zula came up with nostalgia, so as a team we combined the two. Touching a rod is like lighting up a moment from your past, so the tunes are ones people grew up with, from the old Nokia ringtone to Tetris.
+In our brainstorm I proposed a wall of hanging strips that light up and chime when you touch them, and as a team we combined it with the idea of nostalgia. Touching a rod is like lighting up a moment from your past, so the tunes are ones people grew up with, from the old Nokia ringtone to Tetris.
 
 ## Tube, caps, copper tape
 
